@@ -95,108 +95,108 @@
   ============================================= */
   &:where([data-size="3xs"]) {
     --button-size: var(--control-size-3xs);
-    --button-gutter: var(--control-gutter-2xs);
+    --button-gutter: spacing(2.5);
     --button-font-size: var(--control-font-size-sm);
     --button-icon-size: var(--control-icon-size-xs);
-    --button-gap: var(--button-gap-sm);
-    --button-radius: var(--control-radius-sm);
-    --button-icon-offset: -1px;
+    --button-gap: var(--button-gap-md);
+    --button-radius: var(--radius-sm);
+    --button-icon-offset: -4px;
     --indicator-size: 11px;
     --circular-progress-size: 11px;
   }
 
   &:where([data-size="2xs"]) {
     --button-size: var(--control-size-2xs);
-    --button-gutter: var(--control-gutter-xs);
+    --button-gutter: spacing(3);
     --button-font-size: var(--control-font-size-sm);
     --button-icon-size: var(--control-icon-size-sm);
     --button-gap: var(--button-gap-md);
-    --button-radius: var(--control-radius-sm);
-    --button-icon-offset: -1px;
+    --button-radius: var(--radius-sm);
+    --button-icon-offset: -4px;
     --indicator-size: 12px;
     --circular-progress-size: 12px;
   }
 
   &:where([data-size="xs"]) {
     --button-size: var(--control-size-xs);
-    --button-gutter: var(--control-gutter-xs);
+    --button-gutter: spacing(3);
     --button-font-size: var(--control-font-size-md);
     --button-icon-size: var(--control-icon-size-sm);
     --button-gap: var(--button-gap-md);
-    --button-radius: var(--control-radius-sm);
-    --button-icon-offset: -1px;
+    --button-radius: var(--radius-sm);
+    --button-icon-offset: -4px;
     --indicator-size: 13px;
     --circular-progress-size: 14px;
   }
 
   &:where([data-size="sm"]) {
     --button-size: var(--control-size-sm);
-    --button-gutter: var(--control-gutter-sm);
+    --button-gutter: spacing(3.5);
     --button-font-size: var(--control-font-size-md);
     --button-icon-size: var(--control-icon-size-md);
-    --button-gap: var(--button-gap-md);
-    --button-radius: var(--control-radius-sm);
-    --button-icon-offset: -1px;
+    --button-gap: var(--button-gap-lg);
+    --button-radius: var(--radius-md);
+    --button-icon-offset: -5px;
     --indicator-size: 15px;
     --circular-progress-size: 15px;
   }
 
   &:where([data-size="md"]) {
     --button-size: var(--control-size-md);
-    --button-gutter: var(--control-gutter-md);
+    --button-gutter: spacing(4);
     --button-font-size: var(--control-font-size-md);
-    --button-icon-size: var(--control-icon-size-md);
+    --button-icon-size: var(--control-icon-size-lg);
     --button-gap: var(--button-gap-lg);
-    --button-radius: var(--control-radius-md);
-    --button-icon-offset: -1px;
+    --button-radius: var(--radius-md);
+    --button-icon-offset: -6px;
     --indicator-size: 16px;
     --circular-progress-size: 16px;
   }
 
   &:where([data-size="lg"]) {
     --button-size: var(--control-size-lg);
-    --button-gutter: var(--control-gutter-md);
+    --button-gutter: spacing(4.5);
     --button-font-size: var(--control-font-size-md);
-    --button-icon-size: var(--control-icon-size-md);
+    --button-icon-size: var(--control-icon-size-lg);
     --button-gap: var(--button-gap-lg);
-    --button-radius: var(--control-radius-md);
-    --button-icon-offset: -1px;
+    --button-radius: var(--radius-md);
+    --button-icon-offset: -6px;
     --indicator-size: 16px;
     --circular-progress-size: 16px;
   }
 
   &:where([data-size="xl"]) {
     --button-size: var(--control-size-xl);
-    --button-gutter: var(--control-gutter-lg);
+    --button-gutter: spacing(5);
     --button-font-size: var(--control-font-size-md);
-    --button-icon-size: var(--control-icon-size-md);
+    --button-icon-size: var(--control-icon-size-lg);
     --button-gap: var(--button-gap-lg);
-    --button-radius: var(--control-radius-lg);
-    --button-icon-offset: -1px;
+    --button-radius: var(--radius-lg);
+    --button-icon-offset: -6px;
     --indicator-size: 18px;
     --circular-progress-size: 18px;
   }
 
   &:where([data-size="2xl"]) {
     --button-size: var(--control-size-2xl);
-    --button-gutter: var(--control-gutter-lg);
+    --button-gutter: spacing(5.5);
     --button-font-size: var(--control-font-size-lg);
-    --button-icon-size: var(--control-icon-size-lg);
+    --button-icon-size: var(--control-icon-size-xl);
     --button-gap: var(--button-gap-lg);
-    --button-radius: var(--control-radius-xl);
-    --button-icon-offset: -2px;
+    --button-radius: var(--radius-lg);
+    --button-icon-offset: -8px;
     --indicator-size: 18px;
     --circular-progress-size: 18px;
   }
 
   &:where([data-size="3xl"]) {
     --button-size: var(--control-size-3xl);
-    --button-gutter: var(--control-gutter-xl);
+    --button-gutter: spacing(6);
     --button-font-size: var(--control-font-size-lg);
-    --button-icon-size: var(--control-icon-size-lg);
+    --button-icon-size: var(--control-icon-size-2xl);
     --button-gap: var(--button-gap-lg);
-    --button-radius: var(--control-radius-xl);
-    --button-icon-offset: -2px;
+    --button-radius: var(--radius-lg);
+    --button-icon-offset: -8px;
     --indicator-size: 20px;
     --circular-progress-size: 20px;
   }
