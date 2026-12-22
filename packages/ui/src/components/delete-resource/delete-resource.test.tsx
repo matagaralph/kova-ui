@@ -135,6 +135,7 @@ describe("DeleteResource", () => {
       open: false,
     }
     rerender(<DeleteResource {...props} />)
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull())
     rerender(<DeleteResource {...props} open />)
 
     expect(getConfirmInput()).toHaveValue("")
