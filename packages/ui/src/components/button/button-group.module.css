@@ -1,0 +1,39 @@
+/* Buttons are matched by data-slot and sibling order, not :first-child or :last-child, since an open Menu.Content renders as the group's last child */
+.ButtonGroup {
+  position: relative;
+  display: inline-flex;
+  flex-direction: row;
+  width: max-content;
+  isolation: isolate;
+
+  > [data-slot="button"] ~ [data-slot="button"] {
+    border-end-start-radius: 0;
+    border-start-start-radius: 0;
+    /* Overlaps the outlines so neighbours share one seam */
+    margin-inline-start: -1px;
+  }
+
+  > [data-slot="button"]:has(~ [data-slot="button"]) {
+    border-end-end-radius: 0;
+    border-start-end-radius: 0;
+  }
+
+  /* Solid buttons have no outline to share, so a hairline divides them */
+  > :is([data-variant="primary"], [data-variant="destructive"])
+    ~ :is([data-variant="primary"], [data-variant="destructive"])::before {
+    box-shadow: inset 1px 0 0 alpha(var(--button-text-color), 25%);
+  }
+
+  > :is([data-variant="primary"], [data-variant="destructive"])
+    ~ :is([data-variant="primary"], [data-variant="destructive"]):dir(rtl)::before {
+    box-shadow: inset -1px 0 0 alpha(var(--button-text-color), 25%);
+  }
+
+  > [data-slot="button"]:hover {
+    z-index: 1;
+  }
+
+  > [data-slot="button"]:focus-visible {
+    z-index: 2;
+  }
+}

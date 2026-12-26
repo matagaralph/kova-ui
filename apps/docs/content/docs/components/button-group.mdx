@@ -1,0 +1,75 @@
+---
+title: Button Group
+description: Join a few closely related buttons into one control, like a split button.
+---
+
+Use a button group for a few buttons that act on the same thing, most often a split button: a main action with a menu of related ones. The group joins their edges and corners into one shape. Each button keeps its own variant and size. For a choice between options, use a [Segmented Control](/docs/components/segmented-control).
+
+<Preview name="button-group/basic" />
+
+## Usage
+
+```tsx
+import { ChevronDown } from "@kova-ui/icons"
+import { Button, ButtonGroup, Menu } from "kova-ui/components"
+
+function Example() {
+  return (
+    <ButtonGroup aria-label="Publish">
+      <Button onClick={() => publish()}>Publish</Button>
+      <Menu onAction={(value) => publishAs(value)}>
+        <Menu.Trigger aria-label="More publish options" render={<Button uniform />}>
+          <ChevronDown aria-hidden />
+        </Menu.Trigger>
+        <Menu.Content>
+          <Menu.Item value="draft">Save as draft</Menu.Item>
+        </Menu.Content>
+      </Menu>
+    </ButtonGroup>
+  )
+}
+```
+
+## Variants
+
+Give every button in the group the same `variant`. Outlined buttons share one border where they meet, and solid buttons are divided by a hairline.
+
+<Preview name="button-group/variants" />
+
+## Sizes
+
+Give every button in the group the same `size`.
+
+<Preview name="button-group/sizes" />
+
+## Disabled
+
+Disable the whole group by disabling each button, or disable only the menu trigger while the main action stays available.
+
+<Preview name="button-group/disabled" />
+
+## Actions
+
+A group can also hold a few independent actions on the same item.
+
+<Preview name="button-group/actions" />
+
+## API Reference
+
+### ButtonGroup
+
+Renders a `<div>` with the `group` role, which it always keeps. It takes every `<div>` attribute except `role`.
+
+| Prop       | Type        | Default | Description                                              |
+| ---------- | ----------- | ------- | -------------------------------------------------------- |
+| `children` | `ReactNode` |         | The buttons to join, like a `Button` and a menu trigger. |
+
+### Data attributes
+
+The group has `data-slot="button-group"`. It joins the children that have `data-slot="button"`, which every `Button`, `ButtonLink` and menu trigger rendered as a `Button` has, so an open menu doesn't change its corners.
+
+## Accessibility
+
+- Name the group with `aria-label`, after the action it holds, like "Publish".
+- Give the menu trigger its own `aria-label`, like "More publish options", since it usually only has an icon.
+- Every button stays in the tab order. For a row of many controls that should take one tab stop and move with the arrow keys, use a toolbar instead.
