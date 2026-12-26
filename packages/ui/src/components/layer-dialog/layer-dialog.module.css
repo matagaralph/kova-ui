@@ -1,0 +1,213 @@
+.LayerDialogContent {
+  --layer-dialog-inset: 6px;
+  --layer-dialog-gutter: 20px;
+
+  overflow: hidden;
+  display: grid;
+  padding: var(--layer-dialog-inset);
+  border: 0;
+  background-color: var(--color-surface-secondary);
+  box-shadow:
+    var(--shadow-hairline),
+    var(--elevation-400-geo) oklch(var(--shadow-color) / var(--shadow-alpha-400)),
+    0 40px 80px oklch(var(--shadow-color) / calc(var(--shadow-alpha-400) * 2));
+  color: var(--color-text);
+  font-size: var(--font-text-sm-size);
+  grid-template:
+    "handle" auto
+    "header" auto
+    "body" minmax(0, 1fr)
+    "actions" auto
+    / minmax(0, 1fr);
+  line-height: var(--font-text-sm-line-height);
+  outline: none;
+
+  /* The inset card, drawn behind the header and body so the actions sit on the tray below it */
+  &::before {
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+    box-shadow: 0 0 0 1px var(--color-border);
+    content: "";
+    grid-column: 1;
+    grid-row: header-start / body-end;
+  }
+
+  &::backdrop {
+    background: transparent;
+  }
+
+  /* A sheet positions and moves itself, so only the centered dialog is placed and animated here */
+  &:where(:not([data-presentation="sheet"])) {
+    position: fixed;
+    inset: 0;
+    width: var(--layer-dialog-width);
+    max-width: calc(100dvw - 32px);
+    height: fit-content;
+    max-height: calc(100dvh - 48px);
+    border-radius: var(--radius-xl);
+    margin: auto;
+
+    &[data-align="top"] {
+      max-height: calc(100dvh - 88px);
+      margin-top: 64px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        opacity 200ms var(--cubic-enter),
+        translate 200ms var(--cubic-enter);
+
+      &:is([data-starting-style], [data-ending-style]) {
+        opacity: 0;
+        translate: 0 8px;
+      }
+
+      &[data-ending-style] {
+        transition-duration: 150ms;
+        transition-timing-function: var(--cubic-exit);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: opacity 150ms var(--cubic-enter);
+
+      &:is([data-starting-style], [data-ending-style]) {
+        opacity: 0;
+      }
+    }
+  }
+
+  &[data-presentation="sheet"] {
+    --layer-dialog-gutter: 16px;
+
+    width: 100%;
+    max-height: min(85dvh, var(--available-height, 85dvh));
+    padding-bottom: calc(var(--layer-dialog-inset) + env(safe-area-inset-bottom));
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  }
+
+  &[data-size="sm"] {
+    --layer-dialog-width: 448px;
+  }
+
+  &[data-size="md"] {
+    --layer-dialog-width: 576px;
+  }
+
+  &[data-size="lg"] {
+    --layer-dialog-width: 672px;
+  }
+
+  &[data-size="xl"] {
+    --layer-dialog-width: 768px;
+  }
+}
+
+.LayerDialogHandle {
+  width: 40px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  margin: 2px auto 10px;
+  background-color: var(--color-border-strong);
+  grid-area: handle;
+}
+
+.LayerDialogHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px var(--layer-dialog-gutter) 16px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  grid-area: header;
+  transition: box-shadow 200ms var(--cubic-enter);
+
+  [data-scrolled] & {
+    box-shadow: 0 1px 0 var(--color-border);
+  }
+}
+
+.LayerDialogHeading {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.LayerDialogTitle {
+  margin: 0;
+  font-size: var(--font-text-md-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-text-md-line-height);
+  text-wrap: pretty;
+}
+
+/* Folds by its grid row, so the description stays in the page and keeps describing the dialog */
+.LayerDialogDescriptionFrame {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 200ms ease-out,
+    opacity 200ms ease-out;
+
+  > * {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  [data-scrolled] & {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.LayerDialogDescription {
+  padding-top: 4px;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-text-sm-size);
+  line-height: var(--font-text-sm-line-height);
+  text-wrap: pretty;
+}
+
+.LayerDialogClose {
+  flex-shrink: 0;
+  margin-block: -4px;
+  margin-inline-end: -8px;
+}
+
+.LayerDialogBody {
+  min-height: 0;
+  padding: 0 var(--layer-dialog-gutter) var(--layer-dialog-gutter);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  grid-area: body;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.LayerDialogBody .LayerDialogSeparator {
+  align-self: stretch;
+  width: auto;
+  margin: 16px calc(var(--layer-dialog-gutter) * -1);
+}
+
+.LayerDialogActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: calc(var(--layer-dialog-inset) + 2px) 0 0;
+  grid-area: actions;
+}
+
+.LayerDialogActionsEnd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}

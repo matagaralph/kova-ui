@@ -1,0 +1,169 @@
+---
+title: Layer Dialog
+description: A dialog with its content on an inset card, that becomes a sheet on a phone.
+---
+
+A layer dialog holds a short task, like renaming a collection or confirming a delete. Its title, description and body sit on an inset card inside a tray, and its actions sit in the tray below the card. The title stays put while the body scrolls, and the description folds away once it does. On a small touch screen it opens as a sheet from the bottom, which can be swiped away. For a dialog you lay out yourself, use [Dialog](/docs/components/dialog).
+
+<Preview name="layer-dialog/basic" />
+
+## Usage
+
+```tsx
+import { Button, LayerDialog } from "kova-ui/components"
+
+function Example() {
+  return (
+    <LayerDialog>
+      <LayerDialog.Trigger render={<Button />}>Rename collection</LayerDialog.Trigger>
+      <LayerDialog.Content>
+        <LayerDialog.Header>
+          <LayerDialog.Title>Rename collection</LayerDialog.Title>
+          <LayerDialog.Description>The new name shows everywhere.</LayerDialog.Description>
+        </LayerDialog.Header>
+        <LayerDialog.Body>{/* Fields */}</LayerDialog.Body>
+        <LayerDialog.Actions>
+          <LayerDialog.Close value="rename" render={<Button />}>
+            Rename
+          </LayerDialog.Close>
+        </LayerDialog.Actions>
+      </LayerDialog.Content>
+    </LayerDialog>
+  )
+}
+```
+
+Put the header, body and actions directly inside `LayerDialog.Content`. The header and body share the card, and the actions sit on the tray below it.
+
+## Without actions
+
+Leave out `LayerDialog.Actions` for a dialog that only shows information. A close button appears beside the title instead. Scroll the list to see the description fold away and the header gain a divider.
+
+<Preview name="layer-dialog/informational" />
+
+## Forms
+
+Put a native form in the body, and point a submit button in the actions at it with the `form` attribute. `dismissLabel` renames the dismiss button, here to "Cancel".
+
+<Preview name="layer-dialog/form" />
+
+## Dividing the body
+
+`LayerDialog.Separator` draws a line across the full width of the card.
+
+<Preview name="layer-dialog/separator" />
+
+## Split action
+
+Put a [Button Group](/docs/components/button-group) in the actions to offer related actions in a menu.
+
+<Preview name="layer-dialog/split-action" />
+
+## Confirmation
+
+`LayerDialog.Alert` opens an alert dialog for a destructive or irreversible action. It's always modal, an outside press doesn't close it, its dismiss button says "Cancel", and it never opens as a sheet.
+
+<Preview name="layer-dialog/alert" />
+
+## Pending work
+
+Return a Promise from a `LayerDialog.Close` part's `action` to keep the dialog open until it settles. Meanwhile the button shows a spinner, and the dismiss and close buttons, Escape and outside presses can't close it. Pass `dismissible={false}` to the root to block them for work you track yourself.
+
+<Preview name="layer-dialog/pending" />
+
+## Sizes and placement
+
+`size` sets the width on a wide screen, and `align="top"` moves the dialog toward the top. A sheet always fills the width.
+
+<Preview name="layer-dialog/sizes" />
+
+## API Reference
+
+### LayerDialog
+
+Shares state between the parts. Renders no element. It takes every [Dialog](/docs/components/dialog#dialog) prop, with a different default for `presentation`.
+
+| Prop           | Type                            | Default  | Description                                                                                 |
+| -------------- | ------------------------------- | -------- | ------------------------------------------------------------------------------------------- |
+| `presentation` | `"dialog" \| "sheet" \| "auto"` | `"auto"` | `"auto"` opens a sheet on small touch screens. `"sheet"` always does.                        |
+| `dismissible`  | `boolean`                       | `true`   | Whether Escape, outside presses, swipes and the dismiss and close buttons can close it.     |
+
+### LayerDialog.Alert
+
+The root for an alert dialog. It takes every [AlertDialog](/docs/components/dialog) prop, including `dismissible`, and the same parts.
+
+### LayerDialog.Trigger
+
+Renders a `<button>` that opens the dialog. Use `render={<Button />}` for Kova's button styles.
+
+### LayerDialog.Content
+
+Renders the dialog in the browser's top layer, with a backdrop behind it. It takes every `Dialog.Content` prop, like `initialFocus`, except `children` as a function.
+
+| Prop          | Type                             | Default                      | Description                                                       |
+| ------------- | -------------------------------- | ---------------------------- | ----------------------------------------------------------------- |
+| `size`  | `"sm" \| "md" \| "lg" \| "xl"` | `"md"`     | The width on a wide screen: 448px, 576px, 672px or 768px. |
+| `align` | `"center" \| "top"`            | `"center"` | Where it sits on a wide screen.                           |
+
+### LayerDialog.Header
+
+Renders a `<div>` at the top of the card that holds the title and description, with a close button beside them. It stays put while the body scrolls, and gains a divider once it does.
+
+| Prop          | Type      | Default                  | Description                              |
+| ------------- | --------- | ------------------------ | ---------------------------------------- |
+| `closeButton` | `boolean` | `true` without `Actions` | Renders a close button beside the title. |
+| `closeLabel`  | `string`  | `"Close"`                | The close button's accessible name.      |
+
+### LayerDialog.Title
+
+Renders an `<h2>` that names the dialog.
+
+### LayerDialog.Description
+
+Renders a `<p>` that describes the dialog. It stays in the page while it's folded away.
+
+### LayerDialog.Body
+
+Renders a `<div>` in the card below the header, that holds the main content and scrolls when it's taller than the dialog.
+
+### LayerDialog.Separator
+
+Renders a [Separator](/docs/components/separator) across the full width of the card. Use it inside the body.
+
+### LayerDialog.Actions
+
+Renders a `<div>` on the tray below the card, with a dismiss button at the start and its children at the end. The dismiss button is a ghost button, or a secondary one in a sheet.
+
+| Prop           | Type     | Default                        | Description              |
+| -------------- | -------- | ------------------------------ | ------------------------ |
+| `dismissLabel` | `string` | `"Close"`, `"Cancel"` in Alert | The dismiss button's text. |
+
+### LayerDialog.Close
+
+Renders a `<button>` that closes the dialog. Use `render={<Button />}` for Kova's button styles.
+
+| Prop     | Type                          | Default | Description                                                                                       |
+| -------- | ----------------------------- | ------- | ------------------------------------------------------------------------------------------------- |
+| `value`  | `string`                      |         | Reported as `details.returnValue` in `onOpenChange`.                                              |
+| `action` | `(event, details) => unknown` |         | Runs before it closes. A returned Promise keeps the dialog open and the button pending until it settles. |
+
+### Data attributes
+
+The content carries its state as data attributes, like `data-open` and `data-presentation`, and the `dialog-content` slot. See [data attributes](https://ui-sdk.dev/docs/react/components/dialog#data-attributes) for the full list and the CSS variables.
+
+Kova adds, on the content:
+
+| Attribute       | Values                         | Description                                                |
+| --------------- | ------------------------------ | ---------------------------------------------------------- |
+| `data-size`     | `"sm" \| "md" \| "lg" \| "xl"` | Its `size`.                                                |
+| `data-align`    | `"center" \| "top"`            | Its `align`.                                               |
+| `data-scrolled` |                                | The body has scrolled far enough to fold the description. |
+
+## Accessibility
+
+It follows the [WAI-ARIA modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/). See the [accessibility reference](https://ui-sdk.dev/docs/react/components/dialog#accessibility) for every key and the tested behavior.
+
+- Always render a `LayerDialog.Title`, and keep it short. Add a `LayerDialog.Description` when the purpose needs one more sentence.
+- Keep the actions to the dismiss button and one primary action. Put the rest in a split action's menu.
+- Give a field in the body a label, or an `aria-label` when it has none, like a search field.
+- The sheet's handle is decoration and hidden from screen readers. People who can't swipe use the dismiss or close button.
