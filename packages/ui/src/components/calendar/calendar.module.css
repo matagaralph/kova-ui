@@ -36,7 +36,7 @@
   height: var(--control-size-sm);
   padding: 0;
   border: 0;
-  border-radius: var(--control-radius-sm);
+  border-radius: var(--control-radius-md);
   background: transparent;
   color: var(--color-text-secondary-ghost);
   cursor: pointer;
@@ -78,7 +78,7 @@
   height: var(--control-size-sm);
   padding: 0 spacing(1);
   border: 0;
-  border-radius: var(--control-radius-sm);
+  border-radius: var(--control-radius-md);
   background: transparent;
   color: var(--color-text);
   cursor: pointer;

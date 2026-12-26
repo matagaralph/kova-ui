@@ -99,7 +99,7 @@
     --button-font-size: var(--control-font-size-sm);
     --button-icon-size: var(--control-icon-size-xs);
     --button-gap: var(--button-gap-md);
-    --button-radius: var(--radius-sm);
+    --button-radius: var(--control-radius-sm);
     --button-icon-offset: -4px;
     --indicator-size: 11px;
     --circular-progress-size: 11px;
@@ -111,7 +111,7 @@
     --button-font-size: var(--control-font-size-sm);
     --button-icon-size: var(--control-icon-size-sm);
     --button-gap: var(--button-gap-md);
-    --button-radius: var(--radius-sm);
+    --button-radius: var(--control-radius-sm);
     --button-icon-offset: -4px;
     --indicator-size: 12px;
     --circular-progress-size: 12px;
@@ -123,7 +123,7 @@
     --button-font-size: var(--control-font-size-md);
     --button-icon-size: var(--control-icon-size-sm);
     --button-gap: var(--button-gap-md);
-    --button-radius: var(--radius-sm);
+    --button-radius: var(--control-radius-sm);
     --button-icon-offset: -4px;
     --indicator-size: 13px;
     --circular-progress-size: 14px;
@@ -135,7 +135,7 @@
     --button-font-size: var(--control-font-size-md);
     --button-icon-size: var(--control-icon-size-md);
     --button-gap: var(--button-gap-lg);
-    --button-radius: var(--radius-md);
+    --button-radius: var(--control-radius-md);
     --button-icon-offset: -5px;
     --indicator-size: 15px;
     --circular-progress-size: 15px;
@@ -147,7 +147,7 @@
     --button-font-size: var(--control-font-size-md);
     --button-icon-size: var(--control-icon-size-lg);
     --button-gap: var(--button-gap-lg);
-    --button-radius: var(--radius-md);
+    --button-radius: var(--control-radius-md);
     --button-icon-offset: -6px;
     --indicator-size: 16px;
     --circular-progress-size: 16px;
@@ -159,7 +159,7 @@
     --button-font-size: var(--control-font-size-md);
     --button-icon-size: var(--control-icon-size-lg);
     --button-gap: var(--button-gap-lg);
-    --button-radius: var(--radius-md);
+    --button-radius: var(--control-radius-md);
     --button-icon-offset: -6px;
     --indicator-size: 16px;
     --circular-progress-size: 16px;
@@ -171,7 +171,7 @@
     --button-font-size: var(--control-font-size-md);
     --button-icon-size: var(--control-icon-size-lg);
     --button-gap: var(--button-gap-lg);
-    --button-radius: var(--radius-lg);
+    --button-radius: var(--control-radius-lg);
     --button-icon-offset: -6px;
     --indicator-size: 18px;
     --circular-progress-size: 18px;
@@ -183,7 +183,7 @@
     --button-font-size: var(--control-font-size-lg);
     --button-icon-size: var(--control-icon-size-xl);
     --button-gap: var(--button-gap-lg);
-    --button-radius: var(--radius-lg);
+    --button-radius: var(--control-radius-xl);
     --button-icon-offset: -8px;
     --indicator-size: 18px;
     --circular-progress-size: 18px;
@@ -195,7 +195,7 @@
     --button-font-size: var(--control-font-size-lg);
     --button-icon-size: var(--control-icon-size-2xl);
     --button-gap: var(--button-gap-lg);
-    --button-radius: var(--radius-lg);
+    --button-radius: var(--control-radius-xl);
     --button-icon-offset: -8px;
     --indicator-size: 20px;
     --circular-progress-size: 20px;

@@ -463,8 +463,8 @@
     --control-gutter-lg: 0.875rem; /* 14px */
     --control-gutter-xl: 1rem; /* 16px */
     --control-gutter-pill-scaling: 1.33;
-    --control-radius-sm: var(--radius-md);
-    --control-radius-md: var(--radius-lg);
+    --control-radius-sm: var(--radius-sm);
+    --control-radius-md: var(--radius-md);
     --control-radius-lg: var(--radius-lg);
     --control-radius-xl: var(--radius-lg);
     --control-font-size-sm: var(--font-text-xs-size);
