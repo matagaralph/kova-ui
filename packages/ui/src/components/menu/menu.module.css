@@ -1,7 +1,7 @@
 .MenuContent {
   overflow: auto;
   width: var(--menu-width, auto);
-  min-width: var(--menu-min-width, 300px);
+  min-width: var(--menu-min-width, 160px);
   max-width: var(--available-width);
   max-height: min(var(--available-height), var(--menu-max-height, 1200px));
   padding: var(--menu-gutter);

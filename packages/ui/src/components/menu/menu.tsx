@@ -64,7 +64,7 @@ const sizeVariables = ({ width, minWidth, maxHeight }: MenuSizeProps) =>
 
 export type MenuContentProps = ComponentProps<typeof MenuContentPrimitive> &
   MenuSizeProps & {
-    /** @default 300 */
+    /** @default 160 */
     minWidth?: number | "auto"
   }
 
