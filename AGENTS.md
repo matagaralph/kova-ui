@@ -17,7 +17,7 @@ Kova components are built on [ui-sdk](https://ui-sdk.dev/docs) (`@ui-sdk/react` 
 A pnpm workspace:
 
 - `packages/ui` publishes `kova-ui`: tokens, styles, and components.
-- `packages/icons` publishes `@kova-ui/icons`. `kova-ui` depends on it.
+- `packages/icons` publishes `@kova-ui/icons`. It is optional: `kova-ui` must not import it outside tests.
 - `packages/markdown` publishes `@kova-ui/markdown`: `Markdown` and `CodeBlock`, with their parsing and highlighting dependencies. It peers on `kova-ui`.
 - `apps/docs` is the documentation site (TanStack Start and Fumadocs). It is private.
 
@@ -32,7 +32,7 @@ Inside `packages/ui/src`:
 
 ## Dependencies
 
-Keep them few. `kova-ui` depends on `@ui-sdk/react`, `@ui-sdk/core` and `@kova-ui/icons`, and nothing else at runtime. Don't add Base UI, Radix, `clsx`, date libraries or other UI packages. Tooling-only dependencies go in the root `package.json`, and heavy ones go in their own package, like `@kova-ui/markdown`.
+Keep them few. `kova-ui` depends on `@ui-sdk/react` and `@ui-sdk/core`, and nothing else at runtime. The few icons its components draw are copied into `packages/ui/src/lib/icons.tsx`. Don't add Base UI, Radix, `clsx`, date libraries or other UI packages. Tooling-only dependencies go in the root `package.json`, and heavy ones go in their own package, like `@kova-ui/markdown`.
 
 ## Components
 

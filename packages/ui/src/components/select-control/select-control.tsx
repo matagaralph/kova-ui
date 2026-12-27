@@ -1,9 +1,9 @@
 "use client"
 
-import { ChevronDownWide, ChevronUpDownLg, X } from "@kova-ui/icons"
 import type { ComponentProps, ComponentType, SVGProps } from "react"
 import { cn } from "../../lib/cn.js"
 import { handlePressableMouseEnter } from "../../lib/helpers.js"
+import { ChevronDownWide, ChevronUpDownLg, X } from "../../lib/icons.js"
 import type { ControlSize, Variants } from "../../types.js"
 import { LoadingIndicator } from "../indicator/index.js"
 import s from "./select-control.module.css"

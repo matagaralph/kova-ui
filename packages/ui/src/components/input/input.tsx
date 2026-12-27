@@ -1,6 +1,5 @@
 "use client"
 
-import { X } from "@kova-ui/icons"
 import {
   Input as InputPrimitive,
   InputClear as InputClearPrimitive,
@@ -15,6 +14,7 @@ import {
   useRef,
 } from "react"
 import { mergeClassName } from "../../lib/cn.js"
+import { X } from "../../lib/icons.js"
 import { mergeRefs } from "../../lib/merge-refs.js"
 import { type ControlSize, type Sizes, type Variants } from "../../types.js"
 import s from "./input.module.css"

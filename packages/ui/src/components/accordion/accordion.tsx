@@ -1,6 +1,5 @@
 "use client"
 
-import { ChevronDown } from "@kova-ui/icons"
 import {
   Accordion as AccordionPrimitive,
   AccordionHeader as AccordionHeaderPrimitive,
@@ -10,6 +9,7 @@ import {
 } from "@ui-sdk/react/accordion"
 import type { ComponentProps } from "react"
 import { mergeClassName } from "../../lib/cn.js"
+import { ChevronDown } from "../../lib/icons.js"
 import s from "./accordion.module.css"
 
 export type AccordionProps = ComponentProps<typeof AccordionPrimitive>

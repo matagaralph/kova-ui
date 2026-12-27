@@ -1,8 +1,8 @@
 "use client"
 
-import { Check, Copy } from "@kova-ui/icons"
 import { useEffect, useState } from "react"
 import { copyText } from "../../lib/copy-to-clipboard.js"
+import { Check, Copy } from "../../lib/icons.js"
 import {
   Tooltip,
   type TooltipContentProps,

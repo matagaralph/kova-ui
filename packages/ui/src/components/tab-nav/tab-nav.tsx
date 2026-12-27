@@ -1,6 +1,5 @@
 "use client"
 
-import { ChevronDown } from "@kova-ui/icons"
 import {
   NavigationMenu as NavigationMenuPrimitive,
   NavigationMenuContent as NavigationMenuContentPrimitive,
@@ -25,6 +24,7 @@ import {
   useState,
 } from "react"
 import { mergeClassName } from "../../lib/cn.js"
+import { ChevronDown } from "../../lib/icons.js"
 import { LoadingDots } from "../indicator/index.js"
 import { useLinkComponent } from "../kova-provider/internal.js"
 import { Counter } from "../tabs/counter.js"

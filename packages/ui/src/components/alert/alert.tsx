@@ -1,8 +1,8 @@
 "use client"
 
-import { CheckCircle, Info, Warning } from "@kova-ui/icons"
 import { type ComponentProps, type ReactNode, useEffect, useRef, useState } from "react"
 import { cn } from "../../lib/cn.js"
+import { CheckCircle, Info, Warning } from "../../lib/icons.js"
 import { mergeRefs } from "../../lib/merge-refs.js"
 import { useResizeObserver } from "../../lib/usehooks-ts/index.js"
 import { type SemanticColors, type Variants } from "../../types.js"

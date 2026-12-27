@@ -1,6 +1,5 @@
 "use client"
 
-import { X } from "@kova-ui/icons"
 import {
   FileInput as FileInputPrimitive,
   FileInputDropzone as FileInputDropzonePrimitive,
@@ -11,6 +10,7 @@ import {
 } from "@ui-sdk/react/file-input"
 import type { ComponentProps } from "react"
 import { mergeClassName } from "../../lib/cn.js"
+import { X } from "../../lib/icons.js"
 import s from "./file-input.module.css"
 
 export type FileInputProps = ComponentProps<typeof FileInputPrimitive>

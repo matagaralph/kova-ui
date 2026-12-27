@@ -387,9 +387,6 @@ importers:
 
   packages/ui:
     dependencies:
-      '@kova-ui/icons':
-        specifier: workspace:^
-        version: link:../icons
       '@ui-sdk/core':
         specifier: 0.1.0-beta.26
         version: 0.1.0-beta.26
@@ -400,6 +397,9 @@ importers:
         specifier: ^4.0.10
         version: 4.3.5
     devDependencies:
+      '@kova-ui/icons':
+        specifier: workspace:*
+        version: link:../icons
       '@types/react':
         specifier: ^19.3.4
         version: 19.3.4

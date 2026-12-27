@@ -1,6 +1,5 @@
 "use client"
 
-import { X } from "@kova-ui/icons"
 import {
   Combobox as ComboboxPrimitive,
   ComboboxChip as ComboboxChipPrimitive,
@@ -20,6 +19,7 @@ import {
   useState,
 } from "react"
 import { cn, mergeClassName } from "../../lib/cn.js"
+import { X } from "../../lib/icons.js"
 import type { Sizes } from "../../types.js"
 import s from "./tag-input.module.css"
 

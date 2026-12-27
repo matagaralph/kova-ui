@@ -1,6 +1,5 @@
 "use client"
 
-import { ChevronLeft, ChevronRight } from "@kova-ui/icons"
 import {
   Calendar as CalendarPrimitive,
   CalendarDay as CalendarDayPrimitive,
@@ -16,6 +15,7 @@ import {
 } from "@ui-sdk/react/calendar"
 import type { ComponentProps } from "react"
 import { cn, mergeClassName } from "../../lib/cn.js"
+import { ChevronLeft, ChevronRight } from "../../lib/icons.js"
 import s from "./calendar.module.css"
 
 export type CalendarProps = ComponentProps<typeof CalendarPrimitive>

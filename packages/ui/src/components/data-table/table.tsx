@@ -1,6 +1,5 @@
 "use client"
 
-import { ArrowDownSm, ArrowUpSm } from "@kova-ui/icons"
 import { Button as ButtonPrimitive } from "@ui-sdk/react/button"
 import {
   type ComponentPropsWithoutRef,
@@ -14,6 +13,7 @@ import {
   use,
 } from "react"
 import { cn } from "../../lib/cn.js"
+import { ArrowDownSm, ArrowUpSm } from "../../lib/icons.js"
 import type { CellAlignment, Column } from "./column.js"
 import type { UniqueRow } from "./row.js"
 import { ScrollableRegion } from "./scrollable-region.js"

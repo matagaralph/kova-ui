@@ -1,6 +1,5 @@
 "use client"
 
-import { Filter as FilterIcon, Search, X } from "@kova-ui/icons"
 import {
   Autocomplete,
   AutocompleteContent,
@@ -26,6 +25,7 @@ import {
   useState,
 } from "react"
 import { cn } from "../../lib/cn.js"
+import { Filter as FilterIcon, Search, X } from "../../lib/icons.js"
 import { mergeRefs } from "../../lib/merge-refs.js"
 import { Button, ButtonLink } from "../button/index.js"
 import { Counter } from "../tabs/counter.js"

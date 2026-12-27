@@ -1,6 +1,5 @@
 "use client"
 
-import { Check, Minus, Search, X } from "@kova-ui/icons"
 import {
   Select as SelectPrimitive,
   SelectClear as SelectClearPrimitive,
@@ -25,6 +24,7 @@ import {
 } from "@ui-sdk/react/select"
 import type { ComponentProps } from "react"
 import { cn, mergeClassName } from "../../lib/cn.js"
+import { Check, Minus, Search, X } from "../../lib/icons.js"
 import fieldStyles from "../field/field.module.css"
 import { SelectControl, type SelectControlProps } from "../select-control/index.js"
 import controlStyles from "../select-control/select-control.module.css"

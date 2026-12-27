@@ -1,6 +1,5 @@
 "use client"
 
-import { X } from "@kova-ui/icons"
 import {
   AlertDialog as AlertDialogPrimitive,
   AlertDialogClose as AlertDialogClosePrimitive,
@@ -30,6 +29,7 @@ import {
   useState,
 } from "react"
 import { cn, mergeClassName } from "../../lib/cn.js"
+import { X } from "../../lib/icons.js"
 import { Button } from "../button/index.js"
 import { AlertDialog, Dialog } from "../dialog/index.js"
 import { Separator, type SeparatorProps } from "../separator/index.js"

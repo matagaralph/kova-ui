@@ -1,6 +1,5 @@
 "use client"
 
-import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "@kova-ui/icons"
 import {
   Pagination as PaginationPrimitive,
   PaginationEllipsis as PaginationEllipsisPrimitive,
@@ -14,6 +13,7 @@ import {
 } from "@ui-sdk/react/pagination"
 import { type ComponentProps, createContext, use, useState } from "react"
 import { cn, mergeClassName } from "../../lib/cn.js"
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "../../lib/icons.js"
 import s from "./pagination.module.css"
 
 const VIEWPORT_RANGES = ["narrow", "regular", "wide"] as const

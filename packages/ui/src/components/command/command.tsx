@@ -1,6 +1,5 @@
 "use client"
 
-import { Search } from "@kova-ui/icons"
 import {
   Command as CommandPrimitive,
   CommandEmpty as CommandEmptyPrimitive,
@@ -20,6 +19,7 @@ import {
 } from "@ui-sdk/react/command"
 import type { ComponentProps } from "react"
 import { mergeClassName } from "../../lib/cn.js"
+import { Search } from "../../lib/icons.js"
 import s from "./command.module.css"
 
 export type CommandProps = ComponentProps<typeof CommandPrimitive>

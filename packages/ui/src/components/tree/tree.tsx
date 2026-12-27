@@ -1,6 +1,5 @@
 "use client"
 
-import { Check, ChevronRight, Minus } from "@kova-ui/icons"
 import {
   Tree as TreePrimitive,
   TreeGroup as TreeGroupPrimitive,
@@ -15,6 +14,7 @@ import {
 } from "@ui-sdk/react/tree"
 import { Children, type ComponentProps, isValidElement } from "react"
 import { mergeClassName } from "../../lib/cn.js"
+import { Check, ChevronRight, Minus } from "../../lib/icons.js"
 import s from "./tree.module.css"
 
 export type TreeProps<Mode extends TreeMode = "single"> = TreePrimitiveProps<Mode>

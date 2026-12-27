@@ -1,6 +1,5 @@
 "use client"
 
-import { ChevronDown } from "@kova-ui/icons"
 import {
   Collapsible as CollapsiblePrimitive,
   CollapsiblePanel as CollapsiblePanelPrimitive,
@@ -8,6 +7,7 @@ import {
 } from "@ui-sdk/react/collapsible"
 import type { ComponentProps } from "react"
 import { mergeClassName } from "../../lib/cn.js"
+import { ChevronDown } from "../../lib/icons.js"
 import s from "./collapsible.module.css"
 
 export type CollapsibleProps = ComponentProps<typeof CollapsiblePrimitive>

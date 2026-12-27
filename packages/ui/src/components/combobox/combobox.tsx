@@ -1,6 +1,5 @@
 "use client"
 
-import { Check, ChevronUpDownLg, Minus, Plus, X } from "@kova-ui/icons"
 import {
   Combobox as ComboboxPrimitive,
   ComboboxChip as ComboboxChipPrimitive,
@@ -30,6 +29,7 @@ import {
 } from "@ui-sdk/react/combobox"
 import { type ComponentProps, createContext, use, useState } from "react"
 import { cn, mergeClassName } from "../../lib/cn.js"
+import { Check, ChevronUpDownLg, Minus, Plus, X } from "../../lib/icons.js"
 import type { ControlSize, Sizes, Variants } from "../../types.js"
 import fieldStyles from "../field/field.module.css"
 import listStyles from "../select/select.module.css"

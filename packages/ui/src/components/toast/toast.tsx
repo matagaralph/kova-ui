@@ -1,6 +1,5 @@
 "use client"
 
-import { CheckCircle, Info, Warning, X, XCircle } from "@kova-ui/icons"
 import {
   Toast as ToastPrimitive,
   ToastAction as ToastActionPrimitive,
@@ -13,6 +12,7 @@ import {
 } from "@ui-sdk/react/toast"
 import type { ComponentProps } from "react"
 import { cn, mergeClassName } from "../../lib/cn.js"
+import { CheckCircle, Info, Warning, X, XCircle } from "../../lib/icons.js"
 import { LoadingIndicator } from "../indicator/index.js"
 import s from "./toast.module.css"
 

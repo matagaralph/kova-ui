@@ -1,6 +1,5 @@
 "use client"
 
-import { X } from "@kova-ui/icons"
 import {
   Dialog as DialogPrimitive,
   DialogBackdrop as DialogBackdropPrimitive,
@@ -13,6 +12,7 @@ import {
 } from "@ui-sdk/react/dialog"
 import { type ComponentProps, useLayoutEffect, useRef, useState } from "react"
 import { cn, mergeClassName } from "../../lib/cn.js"
+import { X } from "../../lib/icons.js"
 import { mergeRefs } from "../../lib/merge-refs.js"
 import { mergeStyle } from "../../lib/merge-style.js"
 import { Button } from "../button/index.js"

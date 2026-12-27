@@ -1,6 +1,5 @@
 "use client"
 
-import { ChevronDown, Plus, Warning } from "@kova-ui/icons"
 import {
   Collapsible as CollapsiblePrimitive,
   CollapsiblePanel as CollapsiblePanelPrimitive,
@@ -30,6 +29,7 @@ import {
 } from "react"
 import { flushSync } from "react-dom"
 import { cn } from "../../lib/cn.js"
+import { ChevronDown, Plus, Warning } from "../../lib/icons.js"
 import { Button, ButtonLink } from "../button/index.js"
 import { useLinkComponent } from "../kova-provider/internal.js"
 import { Tooltip } from "../tooltip/index.js"

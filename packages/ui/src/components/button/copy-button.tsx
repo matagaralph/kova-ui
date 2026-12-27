@@ -1,8 +1,8 @@
 "use client"
 
-import { Check, Copy } from "@kova-ui/icons"
 import { type ReactNode, useEffect, useRef, useState } from "react"
 import { type ClipboardContent, copyToClipboard } from "../../lib/copy-to-clipboard.js"
+import { Check, Copy } from "../../lib/icons.js"
 import { Animate } from "../transition/index.js"
 import { Button, type ButtonProps } from "./button.js"
 

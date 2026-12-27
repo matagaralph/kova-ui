@@ -1,7 +1,7 @@
 "use client"
 
-import { Plus, Trash } from "@kova-ui/icons"
 import { useState } from "react"
+import { Plus, Trash } from "../../lib/icons.js"
 import { Button } from "../button/index.js"
 import { Dialog } from "../dialog/index.js"
 import { Input } from "../input/index.js"

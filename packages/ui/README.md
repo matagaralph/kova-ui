@@ -26,9 +26,10 @@ Kova UI requires **React 19 or later** and **Tailwind 4**. With TypeScript, use 
 pnpm add kova-ui
 ```
 
-Icons come with `kova-ui` as the `@kova-ui/icons` package. Markdown and syntax-highlighted code blocks live in a separate package, so apps that don't render them don't install their dependencies:
+Two more packages are optional. Add `@kova-ui/icons` for the icon set, or use any other icons, and `@kova-ui/markdown` for Markdown and syntax-highlighted code blocks:
 
 ```bash
+pnpm add @kova-ui/icons
 pnpm add @kova-ui/markdown
 ```
 

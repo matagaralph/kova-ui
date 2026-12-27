@@ -1,6 +1,5 @@
 "use client"
 
-import { Check, ChevronRight } from "@kova-ui/icons"
 import {
   Menu as MenuPrimitive,
   MenuCheckboxItem as MenuCheckboxItemPrimitive,
@@ -24,6 +23,7 @@ import { type ComponentProps, createElement, type ElementType } from "react"
 import { getAlignOffset } from "../../lib/align-offset.js"
 import { mergeClassName } from "../../lib/cn.js"
 import { toCssVariables } from "../../lib/helpers.js"
+import { Check, ChevronRight } from "../../lib/icons.js"
 import { mergeStyle } from "../../lib/merge-style.js"
 import { useLinkComponent } from "../kova-provider/internal.js"
 import s from "./menu.module.css"

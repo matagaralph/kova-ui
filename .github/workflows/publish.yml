@@ -62,7 +62,7 @@ jobs:
         run: pnpm run build
 
       # pnpm pack turns `workspace:` ranges into real versions, then npm publishes with provenance.
-      # Icons go first since kova-ui depends on them, and markdown last since it peers on kova-ui.
+      # Markdown goes last since it peers on kova-ui.
       - name: Pack
         run: pnpm --filter "./packages/*" pack --pack-destination "$RUNNER_TEMP/packages"
 

@@ -1,12 +1,5 @@
 "use client"
 
-import {
-  Calendar as CalendarIcon,
-  Check,
-  ChevronDownWide,
-  ChevronUpDownLg,
-  X,
-} from "@kova-ui/icons"
 import { pageLocale } from "@ui-sdk/core"
 import { formatDate } from "@ui-sdk/core/date"
 import {
@@ -28,6 +21,13 @@ import {
 } from "react"
 import { cn, mergeClassName } from "../../lib/cn.js"
 import { handlePressableMouseEnter } from "../../lib/helpers.js"
+import {
+  Calendar as CalendarIcon,
+  Check,
+  ChevronDownWide,
+  ChevronUpDownLg,
+  X,
+} from "../../lib/icons.js"
 import { mergeRefs } from "../../lib/merge-refs.js"
 import type { ControlSize, Variants } from "../../types.js"
 import { Calendar } from "../calendar/index.js"
