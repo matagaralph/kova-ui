@@ -23,13 +23,13 @@ function Example() {
             render={(props, state) => (
               <button
                 {...props}
-                className="flex w-full items-center justify-between gap-3 rounded-lg border border-default p-3 text-start hover:bg-surface-secondary focus-visible:outline-2 focus-visible:outline-(--color-ring) data-checked:border-(--color-primary)"
+                className="flex w-full items-center justify-between gap-3 rounded-lg border border-kova-line p-3 text-start hover:bg-kova-elevated focus-visible:outline-2 focus-visible:outline-kova-brand data-checked:border-kova-brand"
               >
                 <span className="flex flex-col text-sm">
                   <span id={`${id}-${option.value}-label`} className="font-medium">
                     {option.label}
                   </span>
-                  <span id={`${id}-${option.value}-description`} className="text-secondary">
+                  <span id={`${id}-${option.value}-description`} className="text-kova-subtle">
                     {option.description}
                   </span>
                 </span>

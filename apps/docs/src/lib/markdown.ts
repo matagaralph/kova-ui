@@ -2,7 +2,7 @@ import { renderPlaceholder } from "fumadocs-core/mdx-plugins/remark-llms.runtime
 
 import { absoluteUrl, markdownPath, siteDescription, siteName } from "./shared.js"
 import { getComponentPages, type Page, source } from "./source.js"
-import { colorPalettes, iconNames, tokenCategories, tokensToMarkdown } from "./tokens.js"
+import { iconNames, tokenCategories, tokensToMarkdown } from "./tokens.js"
 
 const CALLOUT_LABELS: Record<string, string> = {
   info: "Note",
@@ -31,7 +31,6 @@ const renderers: Parameters<typeof renderPlaceholder>[1] = {
     "_The website has an interactive playground here: pick brand colors and see Kova components use them._",
   IconGallery: () =>
     `${iconNames.length} icons, each a React component exported by name from \`@kova-ui/icons\`:\n\n${iconNames.map((name) => `\`${name}\``).join(", ")}`,
-  ColorPalette: () => tokensToMarkdown(colorPalettes, 2),
   DesignTokens: () =>
     tokensToMarkdown(
       tokenCategories.map(({ title, tokens }) => ({ title, tokens })),

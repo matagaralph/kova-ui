@@ -7,7 +7,7 @@
 
 .PaginationRange {
   margin: 0;
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
   font-size: var(--font-text-sm-size);
   line-height: var(--font-text-sm-line-height);
 }
@@ -18,7 +18,7 @@
   align-items: center;
   padding: 0;
   margin: 0;
-  color: var(--color-text);
+  color: var(--text-color-kova-default);
   font-size: var(--font-text-sm-size);
   list-style: none;
   margin-inline-start: auto;
@@ -78,7 +78,7 @@
   display: flex;
   align-items: center;
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: radius(md);
   margin: 0;
   background: none;
   color: inherit;
@@ -89,12 +89,12 @@
   user-select: none;
 
   &:focus-visible {
-    outline: 2px solid var(--color-ring);
+    outline: 2px solid var(--color-kova-brand);
     outline-offset: 1px;
   }
 
   @mixin hover {
-    background-color: var(--color-background-primary-ghost-hover);
+    background-color: var(--color-kova-tint);
     color: inherit;
   }
 }
@@ -110,7 +110,7 @@
 
   &[data-disabled] {
     background: none;
-    color: var(--color-text-disabled);
+    color: var(--text-color-kova-subtle);
     cursor: not-allowed;
   }
 
@@ -121,13 +121,13 @@
 
 .PaginationLink {
   justify-content: center;
-  min-width: var(--control-size-md);
-  min-height: var(--control-size-md);
+  min-width: spacing(8);
+  min-height: spacing(8);
   padding: 6px;
 
   &[data-current] {
-    background-color: var(--color-background-primary-solid);
-    color: var(--color-text-primary-solid);
+    background-color: var(--color-kova-brand);
+    color: text-on(var(--color-kova-brand));
   }
 }
 
@@ -135,8 +135,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-width: var(--control-size-md);
-  min-height: var(--control-size-md);
-  color: var(--color-text-secondary);
+  min-width: spacing(8);
+  min-height: spacing(8);
+  color: var(--text-color-kova-subtle);
   user-select: none;
 }

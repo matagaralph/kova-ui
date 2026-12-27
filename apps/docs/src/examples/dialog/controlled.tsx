@@ -10,7 +10,7 @@ function Example() {
       <Button variant="outline" onClick={() => setOpen(true)}>
         Publish
       </Button>
-      <span className="text-sm text-secondary">Last answer: {result}</span>
+      <span className="text-sm text-kova-subtle">Last answer: {result}</span>
       <Dialog
         open={open}
         onOpenChange={(next, details) => {

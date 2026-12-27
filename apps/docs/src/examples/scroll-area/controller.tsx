@@ -47,14 +47,14 @@ function Example() {
           Jump to the end
         </Button>
       </div>
-      <ScrollArea controller={controller} className="h-72 w-72 rounded-lg border border-default">
+      <ScrollArea controller={controller} className="h-72 w-72 rounded-lg border border-kova-line">
         <ScrollArea.Viewport role="region" aria-label="Words">
           <ScrollArea.Content>
-            <ul className="divide-y divide-(--color-border)">
+            <ul className="divide-y divide-kova-line">
               {words.map(({ word, meaning }) => (
                 <li key={word} className="flex justify-between gap-4 px-4 py-2 text-sm">
                   <span className="font-medium">{word}</span>
-                  <span className="text-secondary">{meaning}</span>
+                  <span className="text-kova-subtle">{meaning}</span>
                 </li>
               ))}
             </ul>

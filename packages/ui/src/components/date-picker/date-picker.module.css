@@ -22,7 +22,7 @@
   border: 0;
   border-radius: var(--select-control-radius);
   background: transparent;
-  color: var(--color-text);
+  color: var(--text-color-kova-default);
   font-family: inherit;
   font-size: var(--select-control-font-size);
   font-weight: var(--font-weight-normal);
@@ -40,9 +40,9 @@
     border-radius: inherit;
     content: "";
     pointer-events: none;
-    transition-duration: var(--transition-duration-basic);
+    transition-duration: 150ms;
     transition-property: opacity, background-color, transform, box-shadow;
-    transition-timing-function: var(--transition-ease-basic);
+    transition-timing-function: ease;
     will-change: transform;
   }
 
@@ -54,24 +54,24 @@
     border-radius: inherit;
     content: "";
     pointer-events: none;
-    transition-duration: var(--transition-duration-basic);
+    transition-duration: 150ms;
     transition-property: transform;
-    transition-timing-function: var(--transition-ease-basic);
+    transition-timing-function: ease;
     will-change: transform;
   }
 
   &:focus-visible::after {
-    outline: 2px solid var(--select-control-ring-color, var(--color-ring));
+    outline: 2px solid var(--select-control-ring-color, var(--color-kova-brand));
     outline-offset: var(--select-control-ring-offset, 2px);
   }
 
   &:where([data-size="3xs"]) {
-    --select-control-size: var(--control-size-3xs);
-    --select-control-gutter: var(--control-gutter-2xs);
-    --select-control-font-size: var(--control-font-size-sm);
+    --select-control-size: spacing(5.5);
+    --select-control-gutter: spacing(1.5);
+    --select-control-font-size: var(--font-text-xs-size);
     --select-control-gap: 4px;
-    --select-control-radius: var(--control-radius-sm);
-    --start-icon-size: var(--control-icon-size-xs);
+    --select-control-radius: radius(sm);
+    --start-icon-size: spacing(3.5);
     --start-icon-offset: 0px;
     --start-icon-pill-offset: 0px;
     --dropdown-icon-pill-offset: 0px;
@@ -82,12 +82,12 @@
   }
 
   &:where([data-size="2xs"]) {
-    --select-control-size: var(--control-size-2xs);
-    --select-control-gutter: var(--control-gutter-xs);
-    --select-control-font-size: var(--control-font-size-sm);
+    --select-control-size: spacing(6);
+    --select-control-gutter: spacing(2);
+    --select-control-font-size: var(--font-text-xs-size);
     --select-control-gap: 6px;
-    --select-control-radius: var(--control-radius-sm);
-    --start-icon-size: var(--control-icon-size-sm);
+    --select-control-radius: radius(sm);
+    --start-icon-size: spacing(4);
     --start-icon-offset: 0px;
     --start-icon-pill-offset: -1px;
     --dropdown-icon-pill-offset: 0px;
@@ -98,12 +98,12 @@
   }
 
   &:where([data-size="xs"]) {
-    --select-control-size: var(--control-size-xs);
-    --select-control-gutter: var(--control-gutter-xs);
-    --select-control-font-size: var(--control-font-size-md);
+    --select-control-size: spacing(6.5);
+    --select-control-gutter: spacing(2);
+    --select-control-font-size: var(--font-text-sm-size);
     --select-control-gap: 6px;
-    --select-control-radius: var(--control-radius-sm);
-    --start-icon-size: var(--control-icon-size-sm);
+    --select-control-radius: radius(sm);
+    --start-icon-size: spacing(4);
     --start-icon-offset: -1px;
     --start-icon-pill-offset: -1px;
     --dropdown-icon-pill-offset: 0px;
@@ -114,12 +114,12 @@
   }
 
   &:where([data-size="sm"]) {
-    --select-control-size: var(--control-size-sm);
-    --select-control-gutter: var(--control-gutter-sm);
-    --select-control-font-size: var(--control-font-size-md);
+    --select-control-size: spacing(7);
+    --select-control-gutter: spacing(2.5);
+    --select-control-font-size: var(--font-text-sm-size);
     --select-control-gap: 8px;
-    --select-control-radius: var(--control-radius-sm);
-    --start-icon-size: var(--control-icon-size-sm);
+    --select-control-radius: radius(sm);
+    --start-icon-size: spacing(4);
     --start-icon-offset: -1px;
     --start-icon-pill-offset: -2px;
     --dropdown-icon-pill-offset: -2px;
@@ -130,12 +130,12 @@
   }
 
   &:where([data-size="md"]) {
-    --select-control-size: var(--control-size-md);
-    --select-control-gutter: var(--control-gutter-md);
-    --select-control-font-size: var(--control-font-size-md);
+    --select-control-size: spacing(8);
+    --select-control-gutter: spacing(3);
+    --select-control-font-size: var(--font-text-sm-size);
     --select-control-gap: 8px;
-    --select-control-radius: var(--control-radius-md);
-    --start-icon-size: var(--control-icon-size-md);
+    --select-control-radius: radius(md);
+    --start-icon-size: spacing(4.5);
     --start-icon-offset: -1px;
     --start-icon-pill-offset: -4px;
     --dropdown-icon-pill-offset: -2px;
@@ -146,12 +146,12 @@
   }
 
   &:where([data-size="lg"]) {
-    --select-control-size: var(--control-size-lg);
-    --select-control-gutter: var(--control-gutter-md);
-    --select-control-font-size: var(--control-font-size-md);
+    --select-control-size: spacing(9);
+    --select-control-gutter: spacing(3);
+    --select-control-font-size: var(--font-text-sm-size);
     --select-control-gap: 8px;
-    --select-control-radius: var(--control-radius-md);
-    --start-icon-size: var(--control-icon-size-md);
+    --select-control-radius: radius(md);
+    --start-icon-size: spacing(4.5);
     --start-icon-offset: -2px;
     --start-icon-pill-offset: -4px;
     --dropdown-icon-pill-offset: -2px;
@@ -162,12 +162,12 @@
   }
 
   &:where([data-size="xl"]) {
-    --select-control-size: var(--control-size-xl);
-    --select-control-gutter: var(--control-gutter-lg);
-    --select-control-font-size: var(--control-font-size-md);
+    --select-control-size: spacing(10);
+    --select-control-gutter: spacing(3.5);
+    --select-control-font-size: var(--font-text-sm-size);
     --select-control-gap: 8px;
-    --select-control-radius: var(--control-radius-lg);
-    --start-icon-size: var(--control-icon-size-md);
+    --select-control-radius: radius(lg);
+    --start-icon-size: spacing(4.5);
     --start-icon-offset: -2px;
     --start-icon-pill-offset: -4px;
     --dropdown-icon-pill-offset: -2px;
@@ -178,12 +178,12 @@
   }
 
   &:where([data-size="2xl"]) {
-    --select-control-size: var(--control-size-2xl);
-    --select-control-gutter: var(--control-gutter-lg);
-    --select-control-font-size: var(--control-font-size-lg);
+    --select-control-size: spacing(11);
+    --select-control-gutter: spacing(3.5);
+    --select-control-font-size: var(--font-text-md-size);
     --select-control-gap: 10px;
-    --select-control-radius: var(--control-radius-xl);
-    --start-icon-size: var(--control-icon-size-lg);
+    --select-control-radius: radius(lg);
+    --start-icon-size: spacing(5);
     --start-icon-offset: -2px;
     --start-icon-pill-offset: -4px;
     --dropdown-icon-pill-offset: -2px;
@@ -194,12 +194,12 @@
   }
 
   &:where([data-size="3xl"]) {
-    --select-control-size: var(--control-size-3xl);
-    --select-control-gutter: var(--control-gutter-xl);
-    --select-control-font-size: var(--control-font-size-lg);
+    --select-control-size: spacing(12);
+    --select-control-gutter: spacing(4);
+    --select-control-font-size: var(--font-text-md-size);
     --select-control-gap: 10px;
-    --select-control-radius: var(--control-radius-xl);
-    --start-icon-size: var(--control-icon-size-lg);
+    --select-control-radius: radius(lg);
+    --start-icon-size: spacing(5);
     --start-icon-offset: -2px;
     --start-icon-pill-offset: -4px;
     --dropdown-icon-pill-offset: -3px;
@@ -210,9 +210,9 @@
   }
 
   &:where([data-pill]) {
-    --select-control-radius: var(--radius-full);
+    --select-control-radius: 9999px;
 
-    padding: 0 calc(var(--select-control-gutter) * var(--control-gutter-pill-scaling));
+    padding: 0 calc(var(--select-control-gutter) * 1.33);
   }
 
   &:where([data-block]) {
@@ -221,7 +221,7 @@
   }
 
   &[data-variant="ghost"] {
-    --select-control-background-color: var(--color-background-primary-ghost-hover);
+    --select-control-background-color: var(--color-kova-tint);
     --select-control-ring-offset: -1px;
 
     &::before {
@@ -246,27 +246,27 @@
   }
 
   &[data-variant="soft"] {
-    --select-control-background-color: var(--color-background-primary-soft-alpha);
+    --select-control-background-color: alpha(var(--color-kova-contrast), 7%);
 
     &::before {
       background-color: var(--select-control-background-color);
     }
 
     &[data-open]::before {
-      --select-control-background-color: var(--color-background-primary-soft-alpha-hover);
+      --select-control-background-color: alpha(var(--color-kova-contrast), 12%);
     }
 
     &:where(:not([data-disabled])) {
       @mixin hover {
         &::before {
-          --select-control-background-color: var(--color-background-primary-soft-alpha-hover);
+          --select-control-background-color: alpha(var(--color-kova-contrast), 12%);
         }
       }
     }
   }
 
   &[data-variant="outline"] {
-    --select-control-border-color: var(--input-outline-border-color);
+    --select-control-border-color: var(--input-outline-border-color, var(--color-kova-line));
     --select-control-ring-offset: -1px;
 
     &::before {
@@ -274,33 +274,33 @@
     }
 
     &[data-open] {
-      --select-control-border-color: var(--input-outline-border-color-hover);
+      --select-control-border-color: alpha(var(--color-kova-focus), 25%);
     }
 
     &:where(:not([data-disabled])) {
       @mixin hover {
-        --select-control-border-color: var(--input-outline-border-color-hover);
+        --select-control-border-color: alpha(var(--color-kova-focus), 25%);
       }
     }
   }
 
   &:where([data-invalid], [data-slot="date-picker"][data-invalid] > *) {
-    --select-control-ring-color: var(--color-ring-danger);
+    --select-control-ring-color: var(--color-kova-danger);
 
     &::before {
-      box-shadow: 0 0 0 1px var(--input-border-color-invalid) inset;
+      box-shadow: 0 0 0 1px var(--input-border-color-invalid, var(--color-kova-danger)) inset;
     }
   }
 
   &[data-disabled][data-variant] {
-    --select-control-background-color: var(--color-background-disabled);
-    --select-control-border-color: var(--color-border-disabled);
+    --select-control-background-color: var(--color-kova-tint);
+    --select-control-border-color: var(--color-kova-hairline);
 
-    color: var(--color-text-disabled);
+    color: var(--text-color-kova-subtle);
     cursor: not-allowed;
 
     .DropdownIcon {
-      color: var(--color-text-disabled);
+      color: var(--text-color-kova-subtle);
     }
   }
 }
@@ -309,9 +309,9 @@
   justify-content: space-between;
   cursor: pointer;
   text-align: start;
-  transition-duration: var(--transition-duration-basic);
+  transition-duration: 150ms;
   transition-property: color;
-  transition-timing-function: var(--transition-ease-basic);
+  transition-timing-function: ease;
   user-select: none;
   white-space: nowrap;
 
@@ -368,11 +368,11 @@
   flex-shrink: 0;
   width: var(--dropdown-icon-width, 8px);
   height: var(--dropdown-icon-height, 12px);
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
   opacity: 0.75;
-  transition-duration: var(--transition-duration-basic);
+  transition-duration: 150ms;
   transition-property: opacity;
-  transition-timing-function: var(--transition-ease-basic);
+  transition-timing-function: ease;
 
   :where(.DatePickerTrigger[data-pill]) & {
     margin-inline-end: var(--dropdown-icon-pill-offset);
@@ -392,7 +392,7 @@
   font-variant-numeric: tabular-nums;
 
   &[data-placeholder] {
-    color: var(--input-placeholder-text-color);
+    color: var(--text-color-kova-placeholder);
     font-variant-numeric: normal;
   }
 }
@@ -409,7 +409,7 @@
   font-variant-numeric: tabular-nums;
 
   &::placeholder {
-    color: var(--input-placeholder-text-color);
+    color: var(--text-color-kova-placeholder);
   }
 
   &:focus-visible::after {
@@ -417,22 +417,29 @@
   }
 
   &[data-variant="outline"]:focus {
-    --select-control-border-color: var(--input-outline-border-color-focus);
+    --select-control-border-color: var(
+      --input-outline-border-color-focus,
+      alpha(var(--color-kova-focus), 50%)
+    );
   }
 
   &:focus {
-    box-shadow: 0 0 0 1px var(--select-control-ring-color, var(--input-outline-border-color-focus))
+    box-shadow: 0 0 0 1px
+      var(
+        --select-control-ring-color,
+        var(--input-outline-border-color-focus, alpha(var(--color-kova-focus), 50%))
+      )
       inset;
   }
 
   &[data-invalid] {
-    --select-control-ring-color: var(--input-border-color-invalid);
+    --select-control-ring-color: var(--input-border-color-invalid, var(--color-kova-danger));
   }
 }
 
 .DatePickerHint {
   flex-basis: 100%;
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
   font-size: var(--font-text-sm-size);
 }
 
@@ -445,19 +452,19 @@
   height: 22px;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-full);
+  border-radius: 9999px;
   background: transparent;
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
   cursor: pointer;
   font-size: 15px;
 
   @mixin hover {
-    background-color: var(--color-background-secondary-ghost-hover);
-    color: var(--color-text);
+    background-color: var(--color-kova-tint);
+    color: var(--text-color-kova-default);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-ring);
+    outline: 2px solid var(--color-kova-brand);
     outline-offset: 1px;
   }
 
@@ -466,7 +473,7 @@
   }
 
   &[data-disabled] {
-    color: var(--color-text-disabled);
+    color: var(--text-color-kova-subtle);
     cursor: not-allowed;
   }
 
@@ -483,15 +490,18 @@
   max-height: var(--available-height);
   padding: 10px 12px 12px;
   border: 0;
-  border-radius: var(--popover-radius);
+  border-radius: var(--popover-radius, radius(lg));
   margin: 0;
-  background: var(--color-surface-elevated);
-  box-shadow: var(--shadow), var(--shadow-hairline);
-  color: var(--color-text);
+  background: var(--color-kova-base);
+  box-shadow:
+    0 10px 15px -3px var(--color-kova-shadow-drop),
+    0 4px 6px -4px var(--color-kova-shadow-drop),
+    0 0 0 1px var(--color-kova-shadow-edge);
+  color: var(--text-color-kova-default);
   transform-origin: var(--transform-origin);
   transition:
-    opacity 0.15s var(--cubic-enter),
-    transform 0.25s var(--cubic-enter);
+    opacity 0.15s var(--ease-kova-enter),
+    transform 0.25s var(--ease-kova-enter);
 
   &:focus {
     outline: none;
@@ -529,13 +539,13 @@
   flex-wrap: wrap;
   gap: spacing(1);
   padding-bottom: spacing(2);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-kova-line);
   margin-bottom: spacing(2);
 
   @mixin breakpoint md {
     flex-flow: column nowrap;
     padding: spacing(2);
-    border-right: 1px solid var(--color-border);
+    border-right: 1px solid var(--color-kova-line);
     border-bottom: 0;
     margin: -10px 0 -12px -12px;
     grid-column: 1;
@@ -548,15 +558,15 @@
   align-items: center;
   justify-content: space-between;
   gap: spacing(2);
-  height: var(--control-size-md);
-  padding: 0 var(--control-gutter-md);
+  height: spacing(8);
+  padding: 0 spacing(3);
   border: 0;
-  border-radius: var(--control-radius-md);
+  border-radius: radius(md);
   background: transparent;
-  color: var(--color-text);
+  color: var(--text-color-kova-default);
   cursor: pointer;
   font: inherit;
-  font-size: var(--control-font-size-md);
+  font-size: var(--font-text-sm-size);
   font-weight: var(--font-weight-normal);
   text-align: start;
   white-space: nowrap;
@@ -566,26 +576,26 @@
   }
 
   @mixin hover {
-    background-color: var(--color-background-primary-ghost-hover);
+    background-color: var(--color-kova-tint);
   }
 
   &:active {
-    background-color: var(--color-background-primary-ghost-active);
+    background-color: var(--color-kova-fill);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-ring);
+    outline: 2px solid var(--color-kova-brand);
     outline-offset: -1px;
   }
 
   &[data-selected] {
-    background-color: var(--color-background-primary-ghost-hover);
+    background-color: var(--color-kova-tint);
     font-weight: var(--font-weight-semibold);
   }
 
   &[data-disabled] {
     background: transparent;
-    color: var(--color-text-disabled);
+    color: var(--text-color-kova-subtle);
     cursor: not-allowed;
   }
 }
@@ -597,8 +607,8 @@
 
 .PresetCheck {
   flex-shrink: 0;
-  width: var(--control-icon-size-sm);
-  height: var(--control-icon-size-sm);
+  width: spacing(4);
+  height: spacing(4);
   visibility: hidden;
 
   [data-selected] > & {

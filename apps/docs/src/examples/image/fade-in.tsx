@@ -6,7 +6,7 @@ function Example() {
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <div className="h-50 w-80 rounded-md bg-(--alpha-04)">
+      <div className="h-50 w-80 rounded-md bg-kova-tint">
         <Image
           key={version}
           src={`https://picsum.photos/id/1043/640/400?v=${version}`}

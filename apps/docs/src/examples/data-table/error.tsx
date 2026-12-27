@@ -11,7 +11,7 @@ function Example() {
           Refresh entries
         </Button>
       </div>
-      <p className="text-sm text-secondary">
+      <p className="text-sm text-kova-subtle">
         {state === "retrying" ? "Retrying…" : "Press Refresh to see a failed load."}
       </p>
       <TableErrorDialog

@@ -13,8 +13,8 @@
       ((var(--tag-input-rows) + 1) * var(--tag-input-tag-spacing))
   );
   padding: var(--tag-input-tag-spacing);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 0 0 1px var(--input-outline-border-color) inset;
+  border-radius: radius(lg);
+  box-shadow: 0 0 0 1px var(--input-outline-border-color, var(--color-kova-line)) inset;
   cursor: text;
   font-size: var(--tag-input-font-size);
   outline: 0;
@@ -26,15 +26,16 @@
 
   &:not([data-disabled]) {
     @mixin hover {
-      box-shadow: 0 0 0 1px var(--color-interact) inset;
+      box-shadow: 0 0 0 1px var(--color-kova-interact) inset;
     }
 
     &:focus-within {
-      box-shadow: 0 0 0 1px var(--input-outline-border-color-focus) inset;
+      box-shadow: 0 0 0 1px
+        var(--input-outline-border-color-focus, alpha(var(--color-kova-focus), 50%)) inset;
     }
 
     &:has([aria-invalid="true"]) {
-      box-shadow: 0 0 0 1px var(--input-border-color-invalid) inset;
+      box-shadow: 0 0 0 1px var(--input-border-color-invalid, var(--color-kova-danger)) inset;
     }
   }
 
@@ -48,35 +49,35 @@
 
   /* 20 + 6 + 6 = 32 */
   &:where([data-size="md"]) {
-    --tag-input-font-size: var(--control-font-size-md);
+    --tag-input-font-size: var(--font-text-sm-size);
     --tag-input-height: 20px;
     --tag-input-tag-spacing: 6px;
   }
 
   /* 24 + 6 + 6 = 36 */
   &:where([data-size="lg"]) {
-    --tag-input-font-size: var(--control-font-size-md);
+    --tag-input-font-size: var(--font-text-sm-size);
     --tag-input-height: 24px;
     --tag-input-tag-spacing: 6px;
   }
 
   /* 24 + 8 + 8 = 40 */
   &:where([data-size="xl"]) {
-    --tag-input-font-size: var(--control-font-size-lg);
+    --tag-input-font-size: var(--font-text-md-size);
     --tag-input-height: 24px;
     --tag-input-tag-spacing: 8px;
   }
 
   /* 28 + 8 + 8 = 44 */
   &:where([data-size="2xl"]) {
-    --tag-input-font-size: var(--control-font-size-lg);
+    --tag-input-font-size: var(--font-text-md-size);
     --tag-input-height: 28px;
     --tag-input-tag-spacing: 8px;
   }
 
   /* 32 + 8 + 8 = 48 */
   &:where([data-size="3xl"]) {
-    --tag-input-font-size: var(--control-font-size-lg);
+    --tag-input-font-size: var(--font-text-md-size);
     --tag-input-height: 32px;
     --tag-input-tag-spacing: 8px;
   }
@@ -89,45 +90,36 @@
   max-width: 100%;
   height: var(--tag-input-height);
   padding: 4px 4px 4px 8px;
-  border-radius: var(--radius-lg);
-  background-color: light-dark(
-    var(--color-background-primary-soft),
-    var(--color-background-secondary-solid)
-  );
-  color: light-dark(var(--color-text-primary-soft), var(--color-text-secondary-solid));
+  border-radius: radius(lg);
+  background-color: var(--color-kova-badge-secondary);
+  color: var(--text-color-kova-badge-neutral-subtle);
   cursor: default;
   line-height: 1.4;
   outline: none;
   transition: background-color 0.15s ease;
 
   @mixin hover {
-    background-color: light-dark(
-      var(--color-background-primary-soft-hover),
-      var(--color-background-secondary-solid-hover)
-    );
+    background-color: var(--color-kova-interact);
   }
 
   &:focus {
-    background-color: light-dark(
-      var(--color-background-primary-soft-hover),
-      var(--color-background-secondary-solid-hover)
-    );
+    background-color: var(--color-kova-interact);
   }
 
   &[data-disabled] {
-    color: var(--color-text-tertiary);
+    color: var(--text-color-kova-subtle);
   }
 
   &[data-invalid] {
-    background-color: var(--color-background-danger-soft);
-    color: var(--color-text-danger-soft);
+    background-color: var(--color-kova-danger-tint);
+    color: var(--text-color-kova-danger);
 
     @mixin hover {
-      background-color: var(--color-background-danger-soft-hover);
+      background-color: var(--color-kova-danger-tint);
     }
 
     &:focus {
-      background-color: var(--color-background-danger-soft-hover);
+      background-color: var(--color-kova-danger-tint);
     }
   }
 
@@ -167,9 +159,9 @@
   }
 
   &:focus-visible {
-    border-radius: var(--radius-sm);
+    border-radius: radius(sm);
     opacity: 1;
-    outline: 2px solid var(--color-ring);
+    outline: 2px solid var(--color-kova-brand);
   }
 
   &[data-disabled] {
@@ -188,7 +180,7 @@
   margin: 0;
   background: none;
   box-shadow: none;
-  color: var(--color-text);
+  color: var(--text-color-kova-default);
   font: inherit;
   font-size: var(--tag-input-font-size);
   line-height: 1.4;
@@ -199,11 +191,11 @@
   }
 
   &::placeholder {
-    color: var(--color-text-tertiary);
+    color: var(--text-color-kova-placeholder);
   }
 
   &:disabled {
-    color: var(--color-text-tertiary);
+    color: var(--text-color-kova-subtle);
     cursor: not-allowed;
   }
 
@@ -213,8 +205,8 @@
      * Prevent all color changes by delaying their effect for a very long time
      * We cannot beat the specificity of user-agent stylesheet declarations, so we must delay them.
      */
-    color: var(--color-text) !important;
-    -webkit-text-fill-color: var(--color-text) !important;
+    color: var(--text-color-kova-default) !important;
+    -webkit-text-fill-color: var(--text-color-kova-default) !important;
     transition:
       background-color 0s 50000s,
       box-shadow 0s 50000s,
@@ -225,7 +217,7 @@
 .TagInputCount {
   width: 100%;
   margin-top: 2px;
-  color: var(--color-text);
+  color: var(--text-color-kova-default);
   font-size: var(--font-text-xs-size);
   font-variant-numeric: tabular-nums;
   text-align: right;

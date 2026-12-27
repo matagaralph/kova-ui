@@ -6,12 +6,12 @@
   display: grid;
   padding: var(--layer-dialog-inset);
   border: 0;
-  background-color: var(--color-surface-secondary);
+  background-color: var(--color-kova-elevated);
   box-shadow:
-    var(--shadow-hairline),
-    var(--elevation-400-geo) oklch(var(--shadow-color) / var(--shadow-alpha-400)),
-    0 40px 80px oklch(var(--shadow-color) / calc(var(--shadow-alpha-400) * 2));
-  color: var(--color-text);
+    0 0 0 1px var(--color-kova-shadow-edge),
+    0 8px 16px -4px var(--color-kova-shadow-drop),
+    0 40px 80px var(--color-kova-shadow-drop);
+  color: var(--text-color-kova-default);
   font-size: var(--font-text-sm-size);
   grid-template:
     "handle" auto
@@ -24,9 +24,9 @@
 
   /* The inset card, drawn behind the header and body so the actions sit on the tray below it */
   &::before {
-    border-radius: var(--radius-lg);
-    background-color: var(--color-surface);
-    box-shadow: 0 0 0 1px var(--color-border);
+    border-radius: radius(lg);
+    background-color: var(--color-kova-base);
+    box-shadow: 0 0 0 1px var(--color-kova-line);
     content: "";
     grid-column: 1;
     grid-row: header-start / body-end;
@@ -44,7 +44,7 @@
     max-width: calc(100dvw - 32px);
     height: fit-content;
     max-height: calc(100dvh - 48px);
-    border-radius: var(--radius-xl);
+    border-radius: radius(xl);
     margin: auto;
 
     &[data-align="top"] {
@@ -54,8 +54,8 @@
 
     @media (prefers-reduced-motion: no-preference) {
       transition:
-        opacity 200ms var(--cubic-enter),
-        translate 200ms var(--cubic-enter);
+        opacity 200ms var(--ease-kova-enter),
+        translate 200ms var(--ease-kova-enter);
 
       &:is([data-starting-style], [data-ending-style]) {
         opacity: 0;
@@ -64,12 +64,12 @@
 
       &[data-ending-style] {
         transition-duration: 150ms;
-        transition-timing-function: var(--cubic-exit);
+        transition-timing-function: var(--ease-kova-exit);
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      transition: opacity 150ms var(--cubic-enter);
+      transition: opacity 150ms var(--ease-kova-enter);
 
       &:is([data-starting-style], [data-ending-style]) {
         opacity: 0;
@@ -83,7 +83,7 @@
     width: 100%;
     max-height: min(85dvh, var(--available-height, 85dvh));
     padding-bottom: calc(var(--layer-dialog-inset) + env(safe-area-inset-bottom));
-    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    border-radius: radius(xl) radius(xl) 0 0;
   }
 
   &[data-size="sm"] {
@@ -106,9 +106,9 @@
 .LayerDialogHandle {
   width: 40px;
   height: 4px;
-  border-radius: var(--radius-full);
+  border-radius: 9999px;
   margin: 2px auto 10px;
-  background-color: var(--color-border-strong);
+  background-color: var(--color-kova-interact);
   grid-area: handle;
 }
 
@@ -118,12 +118,12 @@
   justify-content: space-between;
   gap: 16px;
   padding: 18px var(--layer-dialog-gutter) 16px;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  border-radius: radius(lg) radius(lg) 0 0;
   grid-area: header;
-  transition: box-shadow 200ms var(--cubic-enter);
+  transition: box-shadow 200ms var(--ease-kova-enter);
 
   [data-scrolled] & {
-    box-shadow: 0 1px 0 var(--color-border);
+    box-shadow: 0 1px 0 var(--color-kova-line);
   }
 }
 
@@ -168,7 +168,7 @@
 .LayerDialogDescription {
   padding-top: 4px;
   margin: 0;
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
   font-size: var(--font-text-sm-size);
   line-height: var(--font-text-sm-line-height);
   text-wrap: pretty;
@@ -183,7 +183,7 @@
 .LayerDialogBody {
   min-height: 0;
   padding: 0 var(--layer-dialog-gutter) var(--layer-dialog-gutter);
-  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  border-radius: 0 0 radius(lg) radius(lg);
   grid-area: body;
   overflow-y: auto;
   overscroll-behavior: contain;

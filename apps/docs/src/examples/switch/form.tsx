@@ -22,7 +22,7 @@ function Example() {
       <Button type="submit" size="sm">
         Save
       </Button>
-      {submitted && <p className="text-sm text-secondary">{submitted}</p>}
+      {submitted && <p className="text-sm text-kova-subtle">{submitted}</p>}
     </form>
   )
 }

@@ -1,0 +1,138 @@
+/* stylelint-disable custom-property-pattern -- Tailwind's color namespace */
+
+/*
+ * Every Kova token that isn't typography, at most 60 (a test counts them). Radius and spacing are
+ * Tailwind's own. `postcss/theme-scopes.mjs` repeats the `light-dark()` ones on `[data-theme]`, for
+ * nested themes.
+ */
+@theme static {
+  /* =============================================
+    Text colors
+  ============================================= */
+  --text-color-kova-default: light-dark(oklch(20.5% 0 0deg), oklch(97% 0 0deg));
+  --text-color-kova-inverse: light-dark(oklch(97% 0 0deg), oklch(20.5% 0 0deg));
+  --text-color-kova-strong: light-dark(oklch(14.5% 0 0deg), oklch(98.5% 0 0deg));
+  --text-color-kova-subtle: light-dark(oklch(55.6% 0 0deg), oklch(70.8% 0 0deg));
+  --text-color-kova-inactive: light-dark(oklch(87% 0 0deg), oklch(43.9% 0 0deg));
+  --text-color-kova-placeholder: light-dark(oklch(70.8% 0 0deg), oklch(55.6% 0 0deg));
+  --text-color-kova-brand: oklch(72.35% 0.1724 53.79deg);
+  --text-color-kova-link: light-dark(oklch(42.4% 0.199 265.638deg), oklch(70.7% 0.165 254.624deg));
+  --text-color-kova-info: light-dark(oklch(42.4% 0.199 265.638deg), oklch(70.7% 0.165 254.624deg));
+  --text-color-kova-success: light-dark(
+    oklch(43.2% 0.095 166.913deg),
+    oklch(90.5% 0.093 164.15deg)
+  );
+  --text-color-kova-danger: light-dark(oklch(50.5% 0.213 27.518deg), oklch(70.4% 0.191 22.216deg));
+  --text-color-kova-warning: light-dark(oklch(59.7% 0.144 57.5deg), oklch(75% 0.183 55.934deg));
+  --text-color-kova-badge-orange-subtle: light-dark(
+    oklch(47% 0.157 37.304deg),
+    oklch(90.1% 0.076 70.697deg)
+  );
+  --text-color-kova-badge-teal-subtle: light-dark(
+    oklch(43.7% 0.078 188.216deg),
+    oklch(91% 0.096 180.426deg)
+  );
+  --text-color-kova-badge-neutral-subtle: light-dark(oklch(26.9% 0 0deg), oklch(92.2% 0 0deg));
+  --text-color-kova-badge-inverted: light-dark(oklch(100% 0 0deg), oklch(0% 0 0deg));
+
+  /* =============================================
+    Surface colors
+  ============================================= */
+  --color-kova-canvas: light-dark(oklch(98.75% 0 0deg), oklch(10% 0 0deg));
+  --color-kova-elevated: light-dark(oklch(98% 0 0deg), oklch(12% 0 0deg));
+  --color-kova-recessed: light-dark(oklch(96% 0 0deg), oklch(15% 0 0deg));
+  --color-kova-base: light-dark(oklch(100% 0 0deg), oklch(17% 0 0deg));
+  --color-kova-tint: light-dark(oklch(97% 0 0deg), oklch(26.9% 0 0deg));
+  --color-kova-contrast: light-dark(oklch(8.5% 0 0deg), oklch(98.5% 0 0deg));
+  --color-kova-overlay: light-dark(oklch(97.5% 0 0deg), oklch(26.9% 0 0deg));
+  --color-kova-control: light-dark(oklch(100% 0 0deg), oklch(20.5% 0 0deg));
+  --color-kova-interact: light-dark(oklch(87% 0 0deg), oklch(37.1% 0 0deg));
+  --color-kova-fill: light-dark(oklch(92.2% 0 0deg), oklch(26.9% 0 0deg));
+  --color-kova-fill-hover: light-dark(oklch(96.5% 0 0deg), oklch(26.9% 0 0deg));
+
+  /* =============================================
+    Brand colors
+  ============================================= */
+  --color-kova-brand: light-dark(oklch(57.72% 0.2324 260deg), oklch(51.95% 0.2092 260deg));
+  --color-kova-brand-hover: oklch(48.8% 0.243 264.376deg);
+
+  /* =============================================
+    Line colors
+  ============================================= */
+  --color-kova-line: light-dark(oklch(14.5% 0 0deg / 10%), oklch(32% 0 0deg));
+  --color-kova-hairline: light-dark(oklch(93.5% 0 0deg), oklch(26.9% 0 0deg));
+  --color-kova-focus: light-dark(oklch(15% 0 0deg), oklch(93.5% 0 0deg));
+
+  /* =============================================
+    Shadow colors
+  ============================================= */
+  --color-kova-shadow-edge: light-dark(oklch(0% 0 0deg / 12%), oklch(100% 0 0deg / 10%));
+  --color-kova-shadow-drop: light-dark(oklch(0% 0 0deg / 8%), oklch(0% 0 0deg / 30%));
+  --color-kova-arrow-edge: light-dark(oklch(14.5% 0 0deg / 10%), transparent);
+  --color-kova-arrow-stroke: light-dark(transparent, oklch(32% 0 0deg));
+
+  /* =============================================
+    Status colors
+  ============================================= */
+  --color-kova-info-tint: light-dark(
+    oklch(93.2% 0.032 255.6deg / 45%),
+    oklch(38% 0.145 265.5deg / 22%)
+  );
+  --color-kova-info: oklch(62.3% 0.214 259.815deg);
+  --color-kova-warning-tint: light-dark(
+    oklch(93.1% 0.107 94.6deg / 20%),
+    oklch(35.3% 0.079 65deg / 37%)
+  );
+  --color-kova-warning: light-dark(oklch(73.9% 0.177 58.2deg), oklch(64.5% 0.168 50deg));
+  --color-kova-danger-tint: light-dark(
+    oklch(93.6% 0.032 17.7deg / 42%),
+    oklch(42.9% 0.176 28.7deg / 17%)
+  );
+  --color-kova-danger: light-dark(oklch(63.7% 0.237 25.331deg), oklch(57.7% 0.245 27.325deg));
+  --color-kova-success-tint: light-dark(
+    oklch(96.2% 0.043 156.7deg / 57%),
+    oklch(39.3% 0.096 152.3deg / 20%)
+  );
+  --color-kova-success: light-dark(oklch(59.6% 0.145 163.225deg), oklch(76.5% 0.177 163.223deg));
+  --color-kova-banner-info: light-dark(
+    oklch(93.2% 0.032 255.585deg / 70%),
+    oklch(37.9% 0.146 265.522deg / 50%)
+  );
+  --color-kova-banner-warning: light-dark(
+    oklch(97.3% 0.071 103.193deg),
+    oklch(55.4% 0.135 66.442deg / 50%)
+  );
+
+  /* =============================================
+    Badge colors
+  ============================================= */
+  --color-kova-badge-secondary: light-dark(oklch(96.5% 0 0deg), oklch(26.9% 0 0deg));
+  --color-kova-badge-red: light-dark(oklch(57.7% 0.245 27.325deg), oklch(50.5% 0.213 27.518deg));
+  --color-kova-badge-green: light-dark(
+    oklch(59.6% 0.145 163.225deg),
+    oklch(50.8% 0.118 165.612deg)
+  );
+  --color-kova-badge-orange: oklch(81.5% 0.197 76deg);
+  --color-kova-badge-purple: light-dark(
+    oklch(55.8% 0.288 302.321deg),
+    oklch(49.6% 0.265 301.924deg)
+  );
+  --color-kova-badge-teal: light-dark(oklch(54.9% 0.096 184.565deg), oklch(51.1% 0.096 186.391deg));
+  --color-kova-badge-blue: light-dark(oklch(54.6% 0.245 262.881deg), oklch(48.8% 0.243 264.376deg));
+  --color-kova-badge-neutral: light-dark(oklch(55.6% 0 0deg), oklch(43.9% 0 0deg));
+  --color-kova-badge-inverted: light-dark(oklch(14.5% 0 0deg), oklch(100% 0 0deg));
+
+  /* =============================================
+    Motion
+  ============================================= */
+  --ease-kova-enter: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-kova-exit: cubic-bezier(0.8, 0, 0.4, 1);
+  --ease-kova-move: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* =============================================
+    Breakpoints
+  ============================================= */
+  /* The rest are Tailwind's. In rem like those, or Tailwind sorts the variants wrongly */
+  --breakpoint-xs: 23.75rem; /* 380px */
+  --breakpoint-sm: 36rem; /* 576px */
+}

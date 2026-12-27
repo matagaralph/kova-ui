@@ -2,7 +2,7 @@ import { Alert, TextLink } from "kova-ui/components"
 
 function Example() {
   return (
-    <div className="max-w-lg flex w-full flex-col gap-3">
+    <div className="flex w-full max-w-lg flex-col gap-3">
       <Alert title="Only reviewers can publish entries" />
       <Alert
         description={

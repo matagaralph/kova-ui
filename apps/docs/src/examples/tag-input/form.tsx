@@ -24,7 +24,7 @@ function Example() {
       <Button type="submit" size="sm">
         Save
       </Button>
-      {submitted && <p className="text-sm text-secondary">Saved tags={submitted.join(", ")}</p>}
+      {submitted && <p className="text-sm text-kova-subtle">Saved tags={submitted.join(", ")}</p>}
     </form>
   )
 }

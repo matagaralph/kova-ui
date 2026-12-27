@@ -6,10 +6,13 @@
   max-height: var(--available-height);
   padding: 0;
   border: 0;
-  border-radius: var(--popover-radius);
-  background: var(--color-surface-elevated);
-  box-shadow: var(--shadow), var(--shadow-hairline);
-  color: var(--color-text);
+  border-radius: var(--popover-radius, radius(lg));
+  background: var(--color-kova-base);
+  box-shadow:
+    0 10px 15px -3px var(--color-kova-shadow-drop),
+    0 4px 6px -4px var(--color-kova-shadow-drop),
+    0 0 0 1px var(--color-kova-shadow-edge);
+  color: var(--text-color-kova-default);
   -webkit-overflow-scrolling: touch;
   transform-origin: var(--transform-origin);
 
@@ -19,19 +22,7 @@
 
   &[data-translucent] {
     backdrop-filter: blur(16px);
-    background: linear-gradient(
-      360deg,
-      oklch(97.64% 0.0013 286.38deg / 50%) 0%,
-      oklch(97.64% 0.0013 286.38deg / 100%) 100%
-    );
-
-    @mixin dark {
-      background: linear-gradient(
-        360deg,
-        oklch(46.5% 0.0276 279.98deg / 25%) 0%,
-        oklch(46.5% 0.0276 279.98deg / 49%) 100%
-      );
-    }
+    background: alpha(var(--color-kova-base), 80%);
   }
 }
 
@@ -44,13 +35,13 @@
 
 .PopoverDescription {
   margin: 4px 0 0;
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
   font-size: var(--font-text-sm-size);
   line-height: var(--font-text-sm-line-height);
 }
 
 .PopoverShortcut {
-  color: var(--color-text-tertiary);
+  color: var(--text-color-kova-subtle);
   font-size: var(--font-text-xs-size);
   margin-inline-start: 8px;
 }

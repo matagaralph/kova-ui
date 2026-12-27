@@ -5,12 +5,12 @@
   align-items: flex-start;
   justify-content: flex-start;
   width: 100%;
-  min-height: var(--control-size-3xl);
-  max-height: var(--control-size-3xl);
+  min-height: spacing(12);
+  max-height: spacing(12);
   box-sizing: border-box;
 
   /* A box-shadow instead of a border, so it isn't clipped by the overflow */
-  box-shadow: inset 0 -1px var(--color-border);
+  box-shadow: inset 0 -1px var(--color-kova-line);
   container-type: inline-size;
   padding-block: 8px 0;
   padding-inline: 16px;
@@ -106,14 +106,14 @@
   display: inline-flex;
   align-items: center;
   max-width: 100%;
-  height: var(--control-size-md);
+  height: spacing(8);
   padding: 6px 8px;
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: radius(md);
   margin-bottom: 8px;
   appearance: none;
   background-color: transparent;
-  color: var(--color-text);
+  color: var(--text-color-kova-default);
   cursor: pointer;
   font: inherit;
   font-size: var(--font-text-sm-size);
@@ -122,13 +122,13 @@
   text-decoration: none;
 
   @mixin hover {
-    background-color: var(--color-background-primary-ghost-hover);
-    color: var(--color-text);
+    background-color: var(--color-kova-tint);
+    color: var(--text-color-kova-default);
     transition: background-color 0.12s ease-out;
   }
 
   &:focus-visible {
-    box-shadow: inset 0 0 0 2px var(--color-ring);
+    box-shadow: inset 0 0 0 2px var(--color-kova-brand);
     outline: 2px solid transparent;
   }
 
@@ -144,7 +144,7 @@
   }
 
   &[data-current]::after {
-    background-color: var(--tabs-indicator-color);
+    background-color: var(--tabs-indicator-color, var(--color-kova-brand));
 
     @media (forced-colors: active) {
       background-color: LinkText;
@@ -171,12 +171,12 @@
 .TabNavLinkIcon {
   display: inline-flex;
   align-items: center;
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
   margin-inline-end: 8px;
 
   svg {
-    width: var(--control-icon-size-sm);
-    height: var(--control-icon-size-sm);
+    width: spacing(4);
+    height: spacing(4);
   }
 
   &[data-mirror]:dir(rtl) {
@@ -199,7 +199,7 @@
 .LoadingCounter {
   display: inline-flex;
   align-items: center;
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
 }
 
 .TabNavMore {
@@ -210,7 +210,7 @@
 .TabNavMoreDivider {
   width: 0;
   height: 24px;
-  border-left: 1px solid var(--color-border);
+  border-left: 1px solid var(--color-kova-line);
   margin-top: 4px;
   margin-inline: 4px;
 }
@@ -226,10 +226,10 @@
   gap: 4px;
 
   svg {
-    width: var(--control-icon-size-sm);
-    height: var(--control-icon-size-sm);
-    color: var(--color-text-secondary);
-    transition: transform var(--transition-duration-basic) var(--transition-ease-basic);
+    width: spacing(4);
+    height: spacing(4);
+    color: var(--text-color-kova-subtle);
+    transition: transform 150ms ease;
   }
 
   &[data-open] svg {
@@ -242,19 +242,22 @@
   min-width: 12rem;
   max-width: var(--available-width);
   max-height: min(var(--available-height), var(--menu-max-height, 1200px));
-  padding: var(--menu-gutter);
+  padding: var(--menu-gutter, spacing(1.5));
   border: 0;
-  border-radius: var(--menu-radius);
+  border-radius: var(--menu-radius, radius(lg));
   margin: 0;
-  background: var(--color-surface-elevated);
-  box-shadow: var(--shadow), var(--shadow-hairline);
-  color: var(--color-text);
-  font-size: var(--menu-font-size);
-  line-height: var(--menu-line-height);
+  background: var(--color-kova-base);
+  box-shadow:
+    0 10px 15px -3px var(--color-kova-shadow-drop),
+    0 4px 6px -4px var(--color-kova-shadow-drop),
+    0 0 0 1px var(--color-kova-shadow-edge);
+  color: var(--text-color-kova-default);
+  font-size: var(--menu-font-size, var(--font-text-sm-size));
+  line-height: var(--menu-line-height, var(--font-text-sm-line-height));
   transform-origin: var(--transform-origin);
-  transition-duration: var(--transition-duration-basic);
+  transition-duration: 150ms;
   transition-property: opacity, transform;
-  transition-timing-function: var(--cubic-enter);
+  transition-timing-function: var(--ease-kova-enter);
 
   &[data-starting-style],
   &[data-ending-style] {
@@ -275,8 +278,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: var(--menu-item-padding);
-  color: var(--color-text);
+  padding: var(--menu-item-padding, spacing(1.5) spacing(2));
+  color: var(--text-color-kova-default);
   cursor: pointer;
   text-decoration: none;
   user-select: none;
@@ -288,11 +291,11 @@
   &::before {
     position: absolute;
     inset: 0;
-    border-radius: calc(var(--menu-radius) - var(--menu-gutter));
-    background: var(--menu-item-background-color);
+    border-radius: calc(var(--menu-radius, radius(lg)) - var(--menu-gutter, spacing(1.5)));
+    background: var(--menu-item-background-color, var(--color-kova-tint));
     content: "";
     opacity: 0;
-    transition: opacity var(--transition-duration-basic) var(--cubic-enter);
+    transition: opacity 150ms var(--ease-kova-enter);
   }
 
   &:focus {
@@ -304,7 +307,7 @@
   }
 
   @mixin hover {
-    color: var(--color-text);
+    color: var(--text-color-kova-default);
 
     &::before {
       opacity: 1;
@@ -320,7 +323,7 @@
       position: absolute;
       inset: 2px auto 2px 0;
       width: 2px;
-      background: var(--tabs-indicator-color);
+      background: var(--tabs-indicator-color, var(--color-kova-brand));
       content: "";
     }
   }

@@ -14,7 +14,7 @@ function Example() {
           {index > 0 && <Separator orientation="vertical" />}
           <div className="flex flex-col">
             <span className="font-semibold tabular-nums">{stat.value}</span>
-            <span className="text-secondary">{stat.label}</span>
+            <span className="text-kova-subtle">{stat.label}</span>
           </div>
         </div>
       ))}

@@ -1,6 +1,6 @@
 .Calendar {
   display: inline-block;
-  color: var(--color-text);
+  color: var(--text-color-kova-default);
   font-size: 14px;
 }
 
@@ -17,7 +17,7 @@
   overflow: hidden;
   flex: 1;
   margin: 0;
-  color: var(--color-text);
+  color: var(--text-color-kova-default);
   font-size: 13px;
   font-weight: var(--font-weight-semibold);
   line-height: 28px;
@@ -32,42 +32,42 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: var(--control-size-sm);
-  height: var(--control-size-sm);
+  width: spacing(7);
+  height: spacing(7);
   padding: 0;
   border: 0;
-  border-radius: var(--control-radius-md);
+  border-radius: radius(md);
   background: transparent;
-  color: var(--color-text-secondary-ghost);
+  color: var(--text-color-kova-subtle);
   cursor: pointer;
-  transition-duration: var(--transition-duration-basic);
+  transition-duration: 150ms;
   transition-property: color, background-color;
-  transition-timing-function: var(--transition-ease-basic);
+  transition-timing-function: ease;
 
   @mixin hover {
-    background-color: var(--color-background-secondary-ghost-hover);
-    color: var(--color-text-secondary-ghost-hover);
+    background-color: var(--color-kova-tint);
+    color: var(--text-color-kova-default);
   }
 
   &:active {
-    background-color: var(--color-background-secondary-ghost-active);
+    background-color: var(--color-kova-fill);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-ring);
+    outline: 2px solid var(--color-kova-brand);
     outline-offset: -1px;
   }
 
   &[data-disabled] {
     background: transparent;
-    color: var(--color-text-disabled);
+    color: var(--text-color-kova-subtle);
     cursor: not-allowed;
   }
 }
 
 .CalendarStepIcon {
-  width: var(--control-icon-size-sm);
-  height: var(--control-icon-size-sm);
+  width: spacing(4);
+  height: spacing(4);
 
   &:dir(rtl) {
     transform: scaleX(-1);
@@ -75,28 +75,28 @@
 }
 
 .CalendarSelect {
-  height: var(--control-size-sm);
+  height: spacing(7);
   padding: 0 spacing(1);
   border: 0;
-  border-radius: var(--control-radius-md);
+  border-radius: radius(md);
   background: transparent;
-  color: var(--color-text);
+  color: var(--text-color-kova-default);
   cursor: pointer;
   font: inherit;
   font-size: 13px;
   font-weight: var(--font-weight-semibold);
 
   @mixin hover {
-    background-color: var(--color-background-secondary-ghost-hover);
+    background-color: var(--color-kova-tint);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-ring);
+    outline: 2px solid var(--color-kova-brand);
     outline-offset: -1px;
   }
 
   &[data-disabled] {
-    color: var(--color-text-disabled);
+    color: var(--text-color-kova-subtle);
     cursor: not-allowed;
   }
 }
@@ -108,9 +108,9 @@
 }
 
 .CalendarGrid {
-  margin: calc(var(--calendar-cell-gutter) * -1) 0;
+  margin: calc(var(--calendar-cell-gutter, 2px) * -1) 0;
   border-collapse: separate;
-  border-spacing: 0 var(--calendar-cell-gutter);
+  border-spacing: 0 var(--calendar-cell-gutter, 2px);
   font-size: 14px;
   table-layout: fixed;
 }
@@ -121,10 +121,10 @@
 }
 
 .CalendarWeekday {
-  width: var(--calendar-cell-size);
-  height: var(--calendar-cell-size);
+  width: var(--calendar-cell-size, 30px);
+  height: var(--calendar-cell-size, 30px);
   padding: 0;
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
   font-size: 12px;
   font-weight: var(--font-weight-normal);
   letter-spacing: var(--font-tracking-normal);
@@ -133,30 +133,30 @@
 
 .CalendarDay {
   position: relative;
-  width: var(--calendar-cell-size);
-  height: var(--calendar-cell-size);
+  width: var(--calendar-cell-size, 30px);
+  height: var(--calendar-cell-size, 30px);
   padding: 0;
-  border-radius: var(--radius-full);
-  color: var(--color-text);
+  border-radius: 9999px;
+  color: var(--text-color-kova-default);
   cursor: pointer;
   font-size: var(--font-text-sm-size);
   font-variant-numeric: tabular-nums;
   isolation: isolate;
   text-align: center;
-  transition: background-color 0.15s var(--cubic-enter);
+  transition: background-color 0.15s var(--ease-kova-enter);
   user-select: none;
 
   &::before {
     position: absolute;
     inset: 0;
     z-index: -1;
-    border: 1px solid var(--color-text);
-    border-radius: var(--radius-full);
+    border: 1px solid var(--text-color-kova-default);
+    border-radius: 9999px;
     content: "";
     opacity: 0;
     transition:
-      background-color 0.15s var(--cubic-enter),
-      opacity 0.15s var(--cubic-enter);
+      background-color 0.15s var(--ease-kova-enter),
+      opacity 0.15s var(--ease-kova-enter);
   }
 
   &:focus {
@@ -165,7 +165,7 @@
 
   &:focus-visible::before {
     opacity: 1;
-    outline: 2px solid var(--color-ring);
+    outline: 2px solid var(--color-kova-brand);
     outline-offset: 1px;
   }
 
@@ -178,7 +178,7 @@
   }
 
   &[data-outside] {
-    color: var(--color-text-tertiary);
+    color: var(--text-color-kova-subtle);
   }
 
   &[data-disabled] {
@@ -204,36 +204,39 @@
     margin-left: -1px;
     background-color: currentcolor;
     content: "";
-    transition: background-color 0.15s var(--cubic-enter);
+    transition: background-color 0.15s var(--ease-kova-enter);
   }
 
   &[data-range-start],
   &[data-range-middle],
   &[data-range-end] {
     border-radius: 0;
-    background-color: var(--calendar-range-background);
+    background-color: var(
+      --calendar-range-background,
+      color-mix(in oklab, var(--color-kova-brand) 8%, transparent)
+    );
   }
 
   &[data-range-middle] {
     &:first-child {
-      border-end-start-radius: var(--radius-sm);
-      border-start-start-radius: var(--radius-sm);
+      border-end-start-radius: radius(sm);
+      border-start-start-radius: radius(sm);
     }
 
     &:last-child {
-      border-end-end-radius: var(--radius-sm);
-      border-start-end-radius: var(--radius-sm);
+      border-end-end-radius: radius(sm);
+      border-start-end-radius: radius(sm);
     }
   }
 
   &[data-range-start] {
-    border-end-start-radius: var(--radius-full);
-    border-start-start-radius: var(--radius-full);
+    border-end-start-radius: 9999px;
+    border-start-start-radius: 9999px;
   }
 
   &[data-range-end] {
-    border-end-end-radius: var(--radius-full);
-    border-start-end-radius: var(--radius-full);
+    border-end-end-radius: 9999px;
+    border-start-end-radius: 9999px;
   }
 
   &[data-range-start][data-range-end] {
@@ -243,11 +246,11 @@
   &[data-selected]:not([data-range-middle]),
   &[data-range-start],
   &[data-range-end] {
-    color: var(--calendar-day-selected-color);
+    color: var(--calendar-day-selected-color, text-on(var(--color-kova-brand)));
 
     &::before {
       border-color: transparent;
-      background-color: var(--calendar-day-selected-background);
+      background-color: var(--calendar-day-selected-background, var(--color-kova-brand));
       opacity: 1;
     }
   }

@@ -9,11 +9,11 @@
   border-radius: var(--button-radius);
   cursor: pointer;
   font-size: var(--button-font-size);
-  font-weight: var(--button-font-weight);
+  font-weight: var(--button-font-weight, var(--font-weight-medium));
   line-height: 1;
-  transition-duration: var(--transition-duration-basic);
+  transition-duration: 150ms;
   transition-property: opacity, color;
-  transition-timing-function: var(--transition-ease-basic);
+  transition-timing-function: ease;
   user-select: none;
   white-space: nowrap;
 
@@ -24,9 +24,9 @@
     display: block;
     border-radius: inherit;
     content: "";
-    transition-duration: var(--transition-duration-basic);
+    transition-duration: 150ms;
     transition-property: opacity, background-color, transform, box-shadow, border-color;
-    transition-timing-function: var(--transition-ease-basic);
+    transition-timing-function: ease;
     /* Composite layer seems required in some cases to avoid visual artifacts. */
     will-change: transform;
   }
@@ -39,9 +39,9 @@
     border-radius: inherit;
     content: "";
     pointer-events: none;
-    transition-duration: var(--transition-duration-basic);
+    transition-duration: 150ms;
     transition-property: transform;
-    transition-timing-function: var(--transition-ease-basic);
+    transition-timing-function: ease;
     /* Composite layer seems required in some cases to avoid visual artifacts. */
     will-change: transform;
   }
@@ -52,7 +52,7 @@
 
   &:focus-visible {
     &::after {
-      outline: 2px solid var(--button-ring-color, var(--color-ring));
+      outline: 2px solid var(--button-ring-color, var(--color-kova-brand));
       outline-offset: var(--button-ring-offset, 2px);
     }
   }
@@ -94,108 +94,108 @@
     Sizes
   ============================================= */
   &:where([data-size="3xs"]) {
-    --button-size: var(--control-size-3xs);
+    --button-size: spacing(5.5);
     --button-gutter: spacing(2.5);
-    --button-font-size: var(--control-font-size-sm);
-    --button-icon-size: var(--control-icon-size-xs);
-    --button-gap: var(--button-gap-md);
-    --button-radius: var(--control-radius-sm);
+    --button-font-size: var(--font-text-xs-size);
+    --button-icon-size: spacing(3.5);
+    --button-gap: 4px;
+    --button-radius: radius(sm);
     --button-icon-offset: -4px;
     --indicator-size: 11px;
     --circular-progress-size: 11px;
   }
 
   &:where([data-size="2xs"]) {
-    --button-size: var(--control-size-2xs);
+    --button-size: spacing(6);
     --button-gutter: spacing(3);
-    --button-font-size: var(--control-font-size-sm);
-    --button-icon-size: var(--control-icon-size-sm);
-    --button-gap: var(--button-gap-md);
-    --button-radius: var(--control-radius-sm);
+    --button-font-size: var(--font-text-xs-size);
+    --button-icon-size: spacing(4);
+    --button-gap: 4px;
+    --button-radius: radius(sm);
     --button-icon-offset: -4px;
     --indicator-size: 12px;
     --circular-progress-size: 12px;
   }
 
   &:where([data-size="xs"]) {
-    --button-size: var(--control-size-xs);
+    --button-size: spacing(6.5);
     --button-gutter: spacing(3);
-    --button-font-size: var(--control-font-size-md);
-    --button-icon-size: var(--control-icon-size-sm);
-    --button-gap: var(--button-gap-md);
-    --button-radius: var(--control-radius-sm);
+    --button-font-size: var(--font-text-sm-size);
+    --button-icon-size: spacing(4);
+    --button-gap: 4px;
+    --button-radius: radius(sm);
     --button-icon-offset: -4px;
     --indicator-size: 13px;
     --circular-progress-size: 14px;
   }
 
   &:where([data-size="sm"]) {
-    --button-size: var(--control-size-sm);
+    --button-size: spacing(7);
     --button-gutter: spacing(3.5);
-    --button-font-size: var(--control-font-size-md);
-    --button-icon-size: var(--control-icon-size-md);
-    --button-gap: var(--button-gap-lg);
-    --button-radius: var(--control-radius-md);
+    --button-font-size: var(--font-text-sm-size);
+    --button-icon-size: spacing(4.5);
+    --button-gap: 6px;
+    --button-radius: radius(md);
     --button-icon-offset: -5px;
     --indicator-size: 15px;
     --circular-progress-size: 15px;
   }
 
   &:where([data-size="md"]) {
-    --button-size: var(--control-size-md);
+    --button-size: spacing(8);
     --button-gutter: spacing(4);
-    --button-font-size: var(--control-font-size-md);
-    --button-icon-size: var(--control-icon-size-lg);
-    --button-gap: var(--button-gap-lg);
-    --button-radius: var(--control-radius-md);
+    --button-font-size: var(--font-text-sm-size);
+    --button-icon-size: spacing(5);
+    --button-gap: 6px;
+    --button-radius: radius(md);
     --button-icon-offset: -6px;
     --indicator-size: 16px;
     --circular-progress-size: 16px;
   }
 
   &:where([data-size="lg"]) {
-    --button-size: var(--control-size-lg);
+    --button-size: spacing(9);
     --button-gutter: spacing(4.5);
-    --button-font-size: var(--control-font-size-md);
-    --button-icon-size: var(--control-icon-size-lg);
-    --button-gap: var(--button-gap-lg);
-    --button-radius: var(--control-radius-md);
+    --button-font-size: var(--font-text-sm-size);
+    --button-icon-size: spacing(5);
+    --button-gap: 6px;
+    --button-radius: radius(md);
     --button-icon-offset: -6px;
     --indicator-size: 16px;
     --circular-progress-size: 16px;
   }
 
   &:where([data-size="xl"]) {
-    --button-size: var(--control-size-xl);
+    --button-size: spacing(10);
     --button-gutter: spacing(5);
-    --button-font-size: var(--control-font-size-md);
-    --button-icon-size: var(--control-icon-size-lg);
-    --button-gap: var(--button-gap-lg);
-    --button-radius: var(--control-radius-lg);
+    --button-font-size: var(--font-text-sm-size);
+    --button-icon-size: spacing(5);
+    --button-gap: 6px;
+    --button-radius: radius(lg);
     --button-icon-offset: -6px;
     --indicator-size: 18px;
     --circular-progress-size: 18px;
   }
 
   &:where([data-size="2xl"]) {
-    --button-size: var(--control-size-2xl);
+    --button-size: spacing(11);
     --button-gutter: spacing(5.5);
-    --button-font-size: var(--control-font-size-lg);
-    --button-icon-size: var(--control-icon-size-xl);
-    --button-gap: var(--button-gap-lg);
-    --button-radius: var(--control-radius-xl);
+    --button-font-size: var(--font-text-md-size);
+    --button-icon-size: spacing(5.5);
+    --button-gap: 6px;
+    --button-radius: radius(lg);
     --button-icon-offset: -8px;
     --indicator-size: 18px;
     --circular-progress-size: 18px;
   }
 
   &:where([data-size="3xl"]) {
-    --button-size: var(--control-size-3xl);
+    --button-size: spacing(12);
     --button-gutter: spacing(6);
-    --button-font-size: var(--control-font-size-lg);
-    --button-icon-size: var(--control-icon-size-2xl);
-    --button-gap: var(--button-gap-lg);
-    --button-radius: var(--control-radius-xl);
+    --button-font-size: var(--font-text-md-size);
+    --button-icon-size: spacing(6);
+    --button-gap: 6px;
+    --button-radius: radius(lg);
     --button-icon-offset: -8px;
     --indicator-size: 20px;
     --circular-progress-size: 20px;
@@ -205,59 +205,59 @@
     Gutter sizes
   ============================================= */
   &:where([data-gutter-size="2xs"]) {
-    --button-gutter: var(--control-gutter-2xs);
+    --button-gutter: spacing(1.5);
   }
 
   &:where([data-gutter-size="xs"]) {
-    --button-gutter: var(--control-gutter-xs);
+    --button-gutter: spacing(2);
   }
 
   &:where([data-gutter-size="sm"]) {
-    --button-gutter: var(--control-gutter-sm);
+    --button-gutter: spacing(2.5);
   }
 
   &:where([data-gutter-size="md"]) {
-    --button-gutter: var(--control-gutter-md);
+    --button-gutter: spacing(3);
   }
 
   &:where([data-gutter-size="lg"]) {
-    --button-gutter: var(--control-gutter-lg);
+    --button-gutter: spacing(3.5);
   }
 
   &:where([data-gutter-size="xl"]) {
-    --button-gutter: var(--control-gutter-xl);
+    --button-gutter: spacing(4);
   }
 
   /* =============================================
     Icon sizes
   ============================================= */
   &:where([data-icon-size="sm"]) {
-    --button-icon-size: var(--control-icon-size-sm);
+    --button-icon-size: spacing(4);
   }
 
   &:where([data-icon-size="md"]) {
-    --button-icon-size: var(--control-icon-size-md);
+    --button-icon-size: spacing(4.5);
   }
 
   &:where([data-icon-size="lg"]) {
-    --button-icon-size: var(--control-icon-size-lg);
+    --button-icon-size: spacing(5);
   }
 
   &:where([data-icon-size="xl"]) {
-    --button-icon-size: var(--control-icon-size-xl);
+    --button-icon-size: spacing(5.5);
   }
 
   &:where([data-icon-size="2xl"]) {
-    --button-icon-size: var(--control-icon-size-2xl);
+    --button-icon-size: spacing(6);
   }
 
   /* =============================================
     Pill
   ============================================= */
   &:where([data-pill]) {
-    --button-radius: var(--radius-full);
+    --button-radius: 9999px;
 
-    padding: 0 calc(var(--button-gutter) * var(--control-gutter-pill-scaling));
+    padding: 0 calc(var(--button-gutter) * 1.33);
   }
 
   /* =============================================
@@ -315,27 +315,35 @@
   }
 
   &[data-variant="primary"] {
-    --button-background-color: var(--color-background-primary-solid);
-    --button-background-color-hover: var(--color-background-primary-solid-hover);
-    --button-background-color-active: var(--color-background-primary-solid-active);
-    --button-text-color: var(--color-text-primary-solid);
+    --button-background-color: var(--color-kova-brand);
+    --button-background-color-hover: var(--color-kova-brand-hover);
+    --button-background-color-active: var(--color-kova-brand-hover);
+    --button-text-color: text-on(var(--color-kova-brand));
   }
 
   &[data-variant="destructive"] {
-    --button-background-color: var(--color-background-danger-solid);
-    --button-background-color-hover: var(--color-background-danger-solid-hover);
-    --button-background-color-active: var(--color-background-danger-solid-active);
-    --button-text-color: var(--color-text-danger-solid);
-    --button-ring-color: var(--color-ring-danger);
+    --button-background-color: var(--color-kova-badge-red);
+    --button-background-color-hover: color-mix(
+      in oklab,
+      var(--color-kova-badge-red),
+      oklch(0% 0 0deg) 12%
+    );
+    --button-background-color-active: color-mix(
+      in oklab,
+      var(--color-kova-badge-red),
+      oklch(0% 0 0deg) 12%
+    );
+    --button-text-color: oklch(100% 0 0deg);
+    --button-ring-color: var(--color-kova-danger);
   }
 
   /* =============================================
     Secondary and secondary destructive
   ============================================= */
   &:is([data-variant="secondary"], [data-variant="secondary-destructive"]) {
-    --button-background-color: var(--color-surface-elevated);
-    --button-border-color: var(--color-border-secondary-outline);
-    --button-border-color-hover: var(--color-border-secondary-outline-hover);
+    --button-background-color: var(--color-kova-base);
+    --button-border-color: var(--color-kova-line);
+    --button-border-color-hover: alpha(var(--color-kova-focus), 25%);
 
     color: var(--button-text-color);
 
@@ -385,16 +393,16 @@
   }
 
   &[data-variant="secondary"] {
-    --button-background-color-hover: var(--color-background-secondary-outline-hover);
-    --button-background-color-active: var(--color-background-secondary-outline-active);
-    --button-text-color: var(--color-text);
+    --button-background-color-hover: var(--color-kova-tint);
+    --button-background-color-active: var(--color-kova-fill);
+    --button-text-color: var(--text-color-kova-default);
   }
 
   &[data-variant="secondary-destructive"] {
-    --button-background-color-hover: var(--color-background-danger-outline-hover);
-    --button-background-color-active: var(--color-background-danger-outline-active);
-    --button-text-color: var(--color-text-danger-outline);
-    --button-ring-color: var(--color-ring-danger);
+    --button-background-color-hover: var(--color-kova-danger-tint);
+    --button-background-color-active: var(--color-kova-danger-tint);
+    --button-text-color: var(--text-color-kova-danger);
+    --button-ring-color: var(--color-kova-danger);
   }
 
   /* =============================================
@@ -402,12 +410,12 @@
   ============================================= */
   &[data-variant="outline"] {
     --button-ring-offset: -1px;
-    --button-background-color-hover: var(--color-background-secondary-outline-hover);
-    --button-background-color-active: var(--color-background-secondary-outline-active);
-    --button-border-color: var(--color-border-secondary-outline);
-    --button-border-color-hover: var(--color-border-secondary-outline-hover);
-    --button-text-color: var(--color-text-secondary-outline);
-    --button-text-color-hover: var(--color-text-secondary-outline-hover);
+    --button-background-color-hover: var(--color-kova-tint);
+    --button-background-color-active: var(--color-kova-fill);
+    --button-border-color: var(--color-kova-line);
+    --button-border-color-hover: alpha(var(--color-kova-focus), 25%);
+    --button-text-color: var(--text-color-kova-default);
+    --button-text-color-hover: var(--text-color-kova-strong);
 
     color: var(--button-text-color);
 
@@ -461,10 +469,10 @@
   ============================================= */
   &[data-variant="ghost"] {
     --button-ring-offset: -1px;
-    --button-background-color: var(--color-background-secondary-ghost-hover);
-    --button-background-color-active: var(--color-background-secondary-ghost-active);
-    --button-text-color: var(--color-text-secondary-ghost);
-    --button-text-color-hover: var(--color-text-secondary-ghost-hover);
+    --button-background-color: var(--color-kova-tint);
+    --button-background-color-active: var(--color-kova-fill);
+    --button-text-color: var(--text-color-kova-subtle);
+    --button-text-color-hover: var(--text-color-kova-default);
 
     color: var(--button-text-color);
 
@@ -529,9 +537,9 @@
 
   /* Visual disablement */
   &[data-disabled]:not([data-inert])[data-variant] {
-    --button-background-color: var(--color-background-disabled);
-    --button-border-color: var(--color-border-disabled);
-    --button-text-color: var(--color-text-disabled);
+    --button-background-color: var(--color-kova-tint);
+    --button-border-color: var(--color-kova-hairline);
+    --button-text-color: var(--text-color-kova-subtle);
 
     cursor: not-allowed;
     pointer-events: auto;

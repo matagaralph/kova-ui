@@ -16,7 +16,7 @@ function Example() {
               </LayerDialog.Description>
             </LayerDialog.Header>
             <LayerDialog.Body>
-              <p className="text-secondary">A sheet on a phone always fills the width.</p>
+              <p className="text-kova-subtle">A sheet on a phone always fills the width.</p>
             </LayerDialog.Body>
           </LayerDialog.Content>
         </LayerDialog>

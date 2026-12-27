@@ -85,12 +85,12 @@ const contributors = [
 
 function Example() {
   return (
-    <ScrollArea type="auto" className="h-64 w-96 rounded-lg border border-default">
+    <ScrollArea type="auto" className="h-64 w-96 rounded-lg border border-kova-line">
       <ScrollArea.Viewport role="region" aria-label="Contributors">
         <ScrollArea.Content>
           <table className="text-sm whitespace-nowrap">
             <thead>
-              <tr className="text-start text-secondary">
+              <tr className="text-start text-kova-subtle">
                 {["Name", "Dialect", "City", "Words", "Recordings", "Reviews"].map((heading) => (
                   <th key={heading} scope="col" className="px-4 py-2 text-start font-medium">
                     {heading}
@@ -100,7 +100,7 @@ function Example() {
             </thead>
             <tbody>
               {contributors.map((person) => (
-                <tr key={person.name} className="border-t border-default">
+                <tr key={person.name} className="border-t border-kova-line">
                   <th scope="row" className="px-4 py-2 text-start font-medium">
                     {person.name}
                   </th>

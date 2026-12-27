@@ -23,7 +23,7 @@ function Example() {
           12 entries published this week, with 9 recordings.
         </Tabs.Panel>
       </Tabs>
-      <p className="text-sm text-secondary">Selected: {value}</p>
+      <p className="text-sm text-kova-subtle">Selected: {value}</p>
     </div>
   )
 }

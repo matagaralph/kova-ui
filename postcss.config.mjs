@@ -3,9 +3,8 @@ import autoprefixer from "autoprefixer"
 import postcssNested from "postcss-nested"
 
 import platformUIFunctions from "./postcss/functions.mjs"
-import injectBreakpoints from "./postcss/inject-breakpoints.mjs"
 import platformUIMixins from "./postcss/mixins.mjs"
-import platformUILightDark from "./postcss/parse-light-dark.mjs"
+import themeScopes from "./postcss/theme-scopes.mjs"
 import wrapModulesInLayer from "./postcss/wrap-modules-in-layer.mjs"
 
 /**
@@ -38,15 +37,13 @@ export function platformUIRequiredPlugins(config = {}) {
   }
 
   return [
-    injectBreakpoints({ breakpoints }), // Must run before tailwindcss
+    themeScopes(), // Must run before tailwindcss
     // The package build leaves Tailwind out: `@theme`, `@utility` and `@custom-variant` ship as
     // source, for the consuming app's Tailwind to compile
     ...(tailwind ? [tailwindcss()] : []),
     platformUIFunctions(),
     platformUIMixins({ breakpoints }),
     postcssNested(),
-    // When browser support becomes adequate to use light-dark() directly, remove this plugin.
-    platformUILightDark(),
     autoprefixer(),
     wrapModulesInLayer(),
   ]

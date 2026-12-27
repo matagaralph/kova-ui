@@ -6,17 +6,17 @@
   padding: 0;
   border: 0;
   margin: 0;
-  background: var(--dialog-backdrop-dim-background);
+  background: var(--dialog-backdrop-dim-background, alpha(var(--color-kova-recessed), 80%));
 
   &[data-variant="fade"] {
-    background: var(--dialog-backdrop-fade-background);
+    background: var(--dialog-backdrop-fade-background, alpha(var(--color-kova-base), 60%));
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    transition: opacity 200ms var(--cubic-enter);
+    transition: opacity 200ms var(--ease-kova-enter);
 
     &[data-ending-style] {
-      transition-timing-function: var(--cubic-exit);
+      transition-timing-function: var(--ease-kova-exit);
     }
   }
 
@@ -38,14 +38,14 @@
   max-height: calc(100dvh - 64px);
   padding: 0;
   border: 0;
-  border-radius: var(--radius-xl);
+  border-radius: radius(xl);
   margin: auto;
-  background-color: var(--color-surface-elevated);
+  background-color: var(--color-kova-base);
   box-shadow:
-    var(--shadow-hairline),
-    var(--elevation-400-geo) oklch(var(--shadow-color) / var(--shadow-alpha-400)),
-    0 40px 80px oklch(var(--shadow-color) / calc(var(--shadow-alpha-400) * 2));
-  color: var(--color-text);
+    0 0 0 1px var(--color-kova-shadow-edge),
+    0 8px 16px -4px var(--color-kova-shadow-drop),
+    0 40px 80px var(--color-kova-shadow-drop);
+  color: var(--text-color-kova-default);
   outline: none;
 
   &::backdrop {
@@ -106,7 +106,7 @@
       left: 0;
       height: fit-content;
       max-height: calc(100dvh - 64px);
-      border-radius: var(--radius-xl);
+      border-radius: radius(xl);
       margin: auto;
 
       &:where([data-height="small"]) {
@@ -132,7 +132,7 @@
       max-width: 100dvw;
       height: auto;
       max-height: calc(100dvh - 64px);
-      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+      border-radius: radius(xl) radius(xl) 0 0;
       margin: 0;
     }
 
@@ -153,9 +153,9 @@
 
   @media (prefers-reduced-motion: no-preference) {
     transition:
-      opacity 200ms var(--cubic-enter),
-      scale 200ms var(--cubic-enter),
-      translate 250ms var(--cubic-enter);
+      opacity 200ms var(--ease-kova-enter),
+      scale 200ms var(--ease-kova-enter),
+      translate 250ms var(--ease-kova-enter);
 
     &[data-starting-style] {
       opacity: 0;
@@ -166,7 +166,7 @@
       opacity: 0;
       scale: 0.95;
       transition-duration: 150ms;
-      transition-timing-function: var(--cubic-exit);
+      transition-timing-function: var(--ease-kova-exit);
     }
 
     &[data-position="left"]:is([data-starting-style], [data-ending-style]) {
@@ -202,7 +202,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    transition: opacity 150ms var(--cubic-enter);
+    transition: opacity 150ms var(--ease-kova-enter);
 
     &:is([data-starting-style], [data-ending-style]) {
       opacity: 0;
@@ -217,7 +217,7 @@
   flex-shrink: 0;
   max-height: 35vh;
   padding: 8px;
-  box-shadow: 0 1px 0 var(--color-border-strong);
+  box-shadow: 0 1px 0 var(--color-kova-interact);
   overflow-y: auto;
 }
 
@@ -237,7 +237,7 @@
 
 .DialogDescription {
   margin: 4px 0 0;
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
   font-size: var(--font-text-xs-size);
   font-weight: var(--font-weight-normal);
   line-height: var(--font-text-xs-line-height);
@@ -253,7 +253,7 @@
 
   /* Separate a scrolling body from the footer below it */
   &[data-overflowing]:not(:last-child) {
-    border-bottom: 1px solid var(--color-border-strong);
+    border-bottom: 1px solid var(--color-kova-interact);
   }
 }
 
@@ -268,7 +268,7 @@
 }
 
 .DialogShortcut {
-  color: var(--color-text-tertiary);
+  color: var(--text-color-kova-subtle);
   font-size: var(--font-text-xs-size);
   margin-inline-start: 8px;
 }

@@ -3,7 +3,7 @@ import { Button, Field, FileInput } from "kova-ui/components"
 function Example() {
   return (
     <form
-      className="max-w-sm flex flex-col items-start gap-4"
+      className="flex max-w-sm flex-col items-start gap-4"
       onSubmit={(event) => event.preventDefault()}
     >
       <Field>
@@ -14,7 +14,7 @@ function Example() {
               <FileInput.Trigger render={<Button variant="outline" />}>
                 Choose a file
               </FileInput.Trigger>
-              <span className="truncate text-sm text-secondary">
+              <span className="truncate text-sm text-kova-subtle">
                 {state.value[0]?.name ?? "No file chosen"}
               </span>
             </div>

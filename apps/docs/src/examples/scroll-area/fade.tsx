@@ -21,7 +21,7 @@ function Example() {
           {[...proverbs, ...proverbs].map((item, index) => (
             <article key={`${item.proverb}-${index}`}>
               <h3 className="font-medium">{item.proverb}</h3>
-              <p className="text-sm text-secondary">{item.meaning}</p>
+              <p className="text-sm text-kova-subtle">{item.meaning}</p>
             </article>
           ))}
         </ScrollArea.Content>

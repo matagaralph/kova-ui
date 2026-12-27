@@ -23,7 +23,7 @@
   }
 
   &::placeholder {
-    color: var(--input-placeholder-text-color);
+    color: var(--text-color-kova-placeholder);
   }
 
   /* Applying an animation on autofill allows us to listen for the event in JS */
@@ -32,8 +32,8 @@
   }
 
   @mixin autofill {
-    color: var(--color-text) !important;
-    -webkit-text-fill-color: var(--color-text) !important;
+    color: var(--text-color-kova-default) !important;
+    -webkit-text-fill-color: var(--text-color-kova-default) !important;
     /*
      * Prevent all color changes by delaying their effect for a very long time
      * We cannot beat the specificity of user-agent stylesheet declarations, so we must delay them.
@@ -65,7 +65,7 @@
 
   &:where([data-pill]),
   :where(.InputGroup[data-pill]) > & {
-    padding: 0 calc(var(--input-gutter) * var(--control-gutter-pill-scaling));
+    padding: 0 calc(var(--input-gutter) * 1.33);
   }
 
   /* Inside a group, the group's padding takes over on any side with text or a button */
@@ -89,7 +89,7 @@
   }
 
   &:where([data-pill]:has(> :first-child:not(.Input))) {
-    padding-inline-start: calc(var(--input-gutter) * var(--control-gutter-pill-scaling));
+    padding-inline-start: calc(var(--input-gutter) * 1.33);
   }
 
   &:where(:has(> :last-child:not(.Input))) {
@@ -97,7 +97,7 @@
   }
 
   &:where([data-pill]:has(> :last-child:not(.Input))) {
-    padding-inline-end: calc(var(--input-gutter) * var(--control-gutter-pill-scaling));
+    padding-inline-end: calc(var(--input-gutter) * 1.33);
   }
 
   > :first-child:not(.Input) {
@@ -114,13 +114,13 @@
 .Input[data-variant] {
   width: 100%;
   border-radius: var(--input-radius);
-  color: var(--input-text-color);
+  color: var(--text-color-kova-default);
   /* NOTE: Whenever this is not 16px on mobile, zooming occurs. */
   font-size: var(--input-font-size);
   font-weight: var(--font-weight-normal);
-  transition-duration: var(--transition-duration-basic);
+  transition-duration: 150ms;
   transition-property: color, box-shadow, background-color;
-  transition-timing-function: var(--transition-ease-basic);
+  transition-timing-function: ease;
 
   &:where([data-optically-align="start"]) {
     margin-inline-start: calc(var(--input-gutter) * -1);
@@ -135,19 +135,20 @@
   ============================================= */
   &:where([data-variant="outline"]) {
     /* NOTE: Don't add box-model size here, as the <input> defines all height sizing */
-    box-shadow: 0 0 0 1px var(--input-outline-border-color) inset;
+    box-shadow: 0 0 0 1px var(--input-outline-border-color, var(--color-kova-line)) inset;
 
     &:not([data-disabled]) {
       @mixin hover {
-        box-shadow: 0 0 0 1px var(--input-outline-border-color-hover) inset;
+        box-shadow: 0 0 0 1px alpha(var(--color-kova-focus), 25%) inset;
       }
 
       &:is(:focus, :has(.Input:focus)) {
-        box-shadow: 0 0 0 1px var(--input-outline-border-color-focus) inset;
+        box-shadow: 0 0 0 1px
+          var(--input-outline-border-color-focus, alpha(var(--color-kova-focus), 50%)) inset;
       }
 
       &:is([aria-invalid="true"], :has(.Input[aria-invalid="true"])) {
-        box-shadow: 0 0 0 1px var(--input-border-color-invalid) inset;
+        box-shadow: 0 0 0 1px var(--input-border-color-invalid, var(--color-kova-danger)) inset;
       }
     }
   }
@@ -156,15 +157,15 @@
     Soft variant
   ============================================= */
   &:where([data-variant="soft"]) {
-    background-color: var(--input-soft-background-color);
+    background-color: var(--input-soft-background-color, alpha(var(--color-kova-contrast), 7%));
 
     &:not([data-disabled]) {
       &:is(:focus, :has(.Input:focus)) {
-        box-shadow: 0 0 0 1px var(--input-soft-border-color-focus) inset;
+        box-shadow: 0 0 0 1px alpha(var(--color-kova-focus), 50%) inset;
       }
 
       &:is([aria-invalid="true"], :has(.Input[aria-invalid="true"])) {
-        box-shadow: 0 0 0 1px var(--input-border-color-invalid) inset;
+        box-shadow: 0 0 0 1px var(--input-border-color-invalid, var(--color-kova-danger)) inset;
       }
     }
   }
@@ -174,87 +175,87 @@
   ============================================= */
   &[aria-invalid="true"]::selection,
   &:has(.Input[aria-invalid="true"]) ::selection {
-    background-color: var(--color-danger-tint);
+    background-color: var(--color-kova-danger-tint);
   }
 
   /* =============================================
     Sizes
   ============================================= */
   &:where([data-size="3xs"]) {
-    --input-size: var(--control-size-3xs);
-    --input-font-size: var(--control-font-size-sm);
-    --input-radius: var(--control-radius-sm);
-    --input-gutter: var(--control-gutter-xs);
-    --input-gap: var(--input-gap-xs);
+    --input-size: spacing(5.5);
+    --input-font-size: var(--font-text-xs-size);
+    --input-radius: radius(sm);
+    --input-gutter: spacing(2);
+    --input-gap: 4px;
     --input-adornment-offset: -1px;
   }
 
   &:where([data-size="2xs"]) {
-    --input-size: var(--control-size-2xs);
-    --input-font-size: var(--control-font-size-sm);
-    --input-radius: var(--control-radius-sm);
-    --input-gutter: var(--control-gutter-xs);
-    --input-gap: var(--input-gap-xs);
+    --input-size: spacing(6);
+    --input-font-size: var(--font-text-xs-size);
+    --input-radius: radius(sm);
+    --input-gutter: spacing(2);
+    --input-gap: 4px;
     --input-adornment-offset: -1px;
   }
 
   &:where([data-size="xs"]) {
-    --input-size: var(--control-size-xs);
-    --input-font-size: var(--control-font-size-md);
-    --input-radius: var(--control-radius-sm);
-    --input-gutter: var(--control-gutter-xs);
-    --input-gap: var(--input-gap-sm);
+    --input-size: spacing(6.5);
+    --input-font-size: var(--font-text-sm-size);
+    --input-radius: radius(sm);
+    --input-gutter: spacing(2);
+    --input-gap: 6px;
     --input-adornment-offset: -1px;
   }
 
   &:where([data-size="sm"]) {
-    --input-size: var(--control-size-sm);
-    --input-font-size: var(--control-font-size-md);
-    --input-radius: var(--control-radius-md);
-    --input-gutter: var(--control-gutter-sm);
-    --input-gap: var(--input-gap-md);
+    --input-size: spacing(7);
+    --input-font-size: var(--font-text-sm-size);
+    --input-radius: radius(md);
+    --input-gutter: spacing(2.5);
+    --input-gap: 8px;
     --input-adornment-offset: -1px;
   }
 
   &:where([data-size="md"]) {
-    --input-size: var(--control-size-md);
-    --input-font-size: var(--control-font-size-md);
-    --input-radius: var(--control-radius-md);
-    --input-gutter: var(--control-gutter-md);
-    --input-gap: var(--input-gap-md);
+    --input-size: spacing(8);
+    --input-font-size: var(--font-text-sm-size);
+    --input-radius: radius(md);
+    --input-gutter: spacing(3);
+    --input-gap: 8px;
   }
 
   &:where([data-size="lg"]) {
-    --input-size: var(--control-size-lg);
-    --input-font-size: var(--control-font-size-md);
-    --input-radius: var(--control-radius-md);
-    --input-gutter: var(--control-gutter-md);
-    --input-gap: var(--input-gap-md);
+    --input-size: spacing(9);
+    --input-font-size: var(--font-text-sm-size);
+    --input-radius: radius(md);
+    --input-gutter: spacing(3);
+    --input-gap: 8px;
   }
 
   &:where([data-size="xl"]) {
-    --input-size: var(--control-size-xl);
-    --input-font-size: var(--control-font-size-lg);
-    --input-radius: var(--control-radius-lg);
-    --input-gutter: var(--control-gutter-lg);
-    --input-gap: var(--input-gap-lg);
+    --input-size: spacing(10);
+    --input-font-size: var(--font-text-md-size);
+    --input-radius: radius(lg);
+    --input-gutter: spacing(3.5);
+    --input-gap: 10px;
   }
 
   &:where([data-size="2xl"]) {
-    --input-size: var(--control-size-2xl);
-    --input-font-size: var(--control-font-size-lg);
-    --input-radius: var(--control-radius-xl);
-    --input-gutter: var(--control-gutter-xl);
-    --input-gap: var(--input-gap-lg);
+    --input-size: spacing(11);
+    --input-font-size: var(--font-text-md-size);
+    --input-radius: radius(lg);
+    --input-gutter: spacing(4);
+    --input-gap: 10px;
     --input-adornment-offset: -4px;
   }
 
   &:where([data-size="3xl"]) {
-    --input-size: var(--control-size-3xl);
-    --input-font-size: var(--control-font-size-lg);
-    --input-radius: var(--control-radius-xl);
-    --input-gutter: var(--control-gutter-xl);
-    --input-gap: var(--input-gap-lg);
+    --input-size: spacing(12);
+    --input-font-size: var(--font-text-md-size);
+    --input-radius: radius(lg);
+    --input-gutter: spacing(4);
+    --input-gap: 10px;
     --input-adornment-offset: -4px;
   }
 
@@ -262,32 +263,32 @@
     Gutter sizes
   ============================================= */
   &:where([data-gutter-size="2xs"]) {
-    --input-gutter: var(--control-gutter-2xs);
+    --input-gutter: spacing(1.5);
     --input-adornment-offset: -1px;
   }
 
   &:where([data-gutter-size="xs"]) {
-    --input-gutter: var(--control-gutter-xs);
+    --input-gutter: spacing(2);
     --input-adornment-offset: -1px;
   }
 
   &:where([data-gutter-size="sm"]) {
-    --input-gutter: var(--control-gutter-sm);
+    --input-gutter: spacing(2.5);
     --input-adornment-offset: -2px;
   }
 
   &:where([data-gutter-size="md"]) {
-    --input-gutter: var(--control-gutter-md);
+    --input-gutter: spacing(3);
     --input-adornment-offset: -2px;
   }
 
   &:where([data-gutter-size="lg"]) {
-    --input-gutter: var(--control-gutter-lg);
+    --input-gutter: spacing(3.5);
     --input-adornment-offset: -2px;
   }
 
   &:where([data-gutter-size="xl"]) {
-    --input-gutter: var(--control-gutter-xl);
+    --input-gutter: spacing(4);
     --input-adornment-offset: -4px;
   }
 
@@ -295,7 +296,7 @@
     Pill
   ============================================= */
   &:where([data-pill]) {
-    --input-radius: var(--radius-full);
+    --input-radius: 9999px;
   }
 
   /* =============================================
@@ -316,21 +317,21 @@
   height: var(--input-clear-size, 20px);
   padding: 0;
   border: 0;
-  border-radius: var(--radius-full);
+  border-radius: 9999px;
   background: transparent;
-  color: var(--color-text-tertiary);
+  color: var(--text-color-kova-subtle);
   cursor: pointer;
-  transition-duration: var(--transition-duration-basic);
+  transition-duration: 150ms;
   transition-property: color, background-color;
-  transition-timing-function: var(--transition-ease-basic);
+  transition-timing-function: ease;
 
   @mixin hover {
-    background-color: var(--color-background-secondary-ghost-hover);
-    color: var(--color-text);
+    background-color: var(--color-kova-tint);
+    color: var(--text-color-kova-default);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-ring);
+    outline: 2px solid var(--color-kova-brand);
     outline-offset: 0;
   }
 

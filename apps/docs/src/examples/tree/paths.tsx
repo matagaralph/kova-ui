@@ -55,7 +55,7 @@ function Example() {
       >
         <Items items={archive} />
       </Tree>
-      <p className="m-0 text-sm text-secondary" role="status">
+      <p className="m-0 text-sm text-kova-subtle" role="status">
         {opened ? `Opened ${opened}` : "Press Enter on a file to open it."}
       </p>
     </div>

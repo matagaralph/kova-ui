@@ -61,7 +61,7 @@ function Example() {
       >
         <Items items={words} />
       </Tree>
-      <p className="m-0 text-sm text-secondary">Checked: {checked.join(", ") || "nothing"}</p>
+      <p className="m-0 text-sm text-kova-subtle">Checked: {checked.join(", ") || "nothing"}</p>
     </div>
   )
 }

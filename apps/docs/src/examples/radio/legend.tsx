@@ -26,7 +26,7 @@ function Example() {
               <Radio.Indicator />
             </Radio>
             {language.label}
-            <span className="text-secondary">({language.detail})</span>
+            <span className="text-kova-subtle">({language.detail})</span>
           </Label>
         ))}
       </Radio.Group>

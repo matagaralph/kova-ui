@@ -7,30 +7,13 @@ export type Mode = "light" | "dark"
 export type Rgba = { r: number; g: number; b: number; a: number }
 
 const STYLES = resolve(import.meta.dirname, "../../packages/ui/src/styles")
-const FILES = [
-  "variables-primitive.css",
-  "variables-brand.css",
-  "variables-semantic.css",
-  "variables-components.css",
-]
 
-/** Custom properties declared in `@theme`, and for `:root` and `[data-theme]`, as Kova ships them */
+/** The tokens `tokens.css` declares in `@theme` */
 export function readTokens(): Map<string, string> {
   const tokens = new Map<string, string>()
-  for (const file of FILES) {
-    const root = postcss.parse(readFileSync(resolve(STYLES, file), "utf8"))
-    root.walkDecls((decl) => {
-      if (!decl.prop.startsWith("--")) return
-      if (decl.parent?.type === "atrule" && (decl.parent as postcss.AtRule).name === "theme") {
-        tokens.set(decl.prop, decl.value)
-        return
-      }
-      if (decl.parent?.type !== "rule") return
-      const selector = (decl.parent as postcss.Rule).selector
-      if (!/:root|data-theme\]\)?\s*$/.test(selector) || /data-theme="/.test(selector)) return
-      tokens.set(decl.prop, decl.value)
-    })
-  }
+  postcss.parse(readFileSync(resolve(STYLES, "tokens.css"), "utf8")).walkDecls(/^--/, (decl) => {
+    tokens.set(decl.prop, decl.value)
+  })
   return tokens
 }
 
@@ -66,7 +49,6 @@ export function resolveColor(tokens: Map<string, string>, value: string, mode: M
     case "var": {
       const name = args[0]
       const own = tokens.get(name)
-      // A defined token that can't compute, like a mix of an unset brand input, falls back
       const resolved = own === undefined ? null : resolveColor(tokens, own, mode)
       if (resolved) return resolved
       return args[1] === undefined ? null : resolveColor(tokens, args.slice(1).join(", "), mode)
@@ -78,8 +60,6 @@ export function resolveColor(tokens: Map<string, string>, value: string, mode: M
       return color && { ...color, a: color.a * num(args[1]) }
     }
     case "oklch": {
-      // Relative colors only compute in a browser; treat them as unresolved so fallbacks apply
-      if (node.nodes.some((n) => n.type === "word" && n.value === "from")) return null
       const [channels, alpha] = valueParser.stringify(node.nodes).split("/")
       const [l, c, h] = channels.trim().split(/\s+/)
       const srgb = oklchToRgb(num(l), parseFloat(c), parseFloat(h))

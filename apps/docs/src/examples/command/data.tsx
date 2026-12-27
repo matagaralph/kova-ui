@@ -25,13 +25,13 @@ function Example() {
   const [ran, setRan] = useState<string | null>(null)
 
   return (
-    <div className="max-w-sm flex w-full flex-col gap-3">
+    <div className="flex w-full max-w-sm flex-col gap-3">
       <Command items={commands} onAction={setRan}>
         <Command.Input aria-label="Search commands" placeholder="Type a command or search…" />
         <Command.Empty>No results found.</Command.Empty>
         <Command.List />
       </Command>
-      <p className="m-0 text-sm text-secondary" role="status">
+      <p className="m-0 text-sm text-kova-subtle" role="status">
         {ran ? `Ran ${ran}` : "Choose a command."}
       </p>
     </div>

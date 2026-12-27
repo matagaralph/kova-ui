@@ -7,7 +7,7 @@ Kova UI is the lightweight, accessible design system behind AmaShona, an open pl
 - **Design tokens** for colors, typography, spacing, sizing, shadows, surfaces, and more.
 - **Tailwind 4 integration** pre-configured with Kova UI's design tokens.
 - **Accessible components**, built on [ui-sdk](https://ui-sdk.dev/docs) behaviors, with ui-sdk's composition and compound parts like `Select.Trigger`.
-- **Brandable** — set `--kova-primary` and every button, checkbox, switch and selection follows.
+- **Brandable** — set `--color-kova-brand` and every button, checkbox, switch and selection follows.
 - **Utilities** for dark mode, responsive layouts, and more.
 - **Minimal boilerplate** — import styles, wrap with a provider, start building.
 
@@ -66,16 +66,14 @@ createRoot(document.getElementById("root")!).render(
 
 ### 3. Brand it (optional)
 
-Kova ships a neutral palette. Set the brand inputs on `:root` and the hover, active and text colors follow:
+Kova ships a neutral palette. Set the brand color and its hover, and the text on it follows:
 
 ```css
-:root {
-  --kova-primary: #4f46e5;
-  /* Optional: --kova-primary-foreground, --kova-primary-hover, --kova-primary-active, --kova-ring, --kova-link */
-}
-
-:root[data-theme="dark"] {
-  --kova-primary: #818cf8;
+:root,
+[data-theme] {
+  --color-kova-brand: light-dark(#4f46e5, #818cf8);
+  --color-kova-brand-hover: light-dark(#4338ca, #a5b4fc);
+  /* Optional: --text-color-kova-link */
 }
 ```
 
@@ -146,34 +144,34 @@ import { Badge, Button } from "kova-ui/components"
 
 export function WordCard() {
   return (
-    <div className="max-w-sm w-full rounded-2xl border border-default bg-surface p-4 shadow-lg">
+    <div className="w-full max-w-sm rounded-2xl border border-kova-line bg-kova-base p-4 shadow-lg">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-sm text-secondary">Word of the day</p>
+          <p className="text-sm text-kova-subtle">Word of the day</p>
           <h2 className="mt-1 heading-lg">shumba</h2>
         </div>
         <Badge color="success">Noun</Badge>
       </div>
       <div>
         <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-3 gap-y-2 text-sm">
-          <dt className="flex items-center gap-1.5 font-medium text-secondary">
+          <dt className="flex items-center gap-1.5 font-medium text-kova-subtle">
             <BookOpen className="size-4" />
             Meaning
           </dt>
           <dd className="text-right">Lion</dd>
-          <dt className="flex items-center gap-1.5 font-medium text-secondary">
+          <dt className="flex items-center gap-1.5 font-medium text-kova-subtle">
             <Mic className="size-4" />
             Recorded by
           </dt>
           <dd className="text-right">Tendai Moyo</dd>
-          <dt className="flex items-center gap-1.5 font-medium text-secondary">
+          <dt className="flex items-center gap-1.5 font-medium text-kova-subtle">
             <Language className="size-4" />
             Dialect
           </dt>
           <dd className="text-right">Zezuru</dd>
         </dl>
       </div>
-      <div className="sm:grid-cols-2 mt-4 grid gap-3 border-t border-subtle pt-4">
+      <div className="mt-4 grid gap-3 border-t border-kova-hairline pt-4 sm:grid-cols-2">
         <Button variant="secondary" block>
           <Volume />
           Listen

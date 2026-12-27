@@ -1,8 +1,8 @@
 .CodeBlock {
   position: relative;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background-color: var(--codeblock-background-color);
+  border: 1px solid var(--color-kova-line);
+  border-radius: radius(lg);
+  background-color: var(--color-kova-elevated);
 }
 
 .CopyButtonContainer {
@@ -11,15 +11,19 @@
   right: 0;
   padding: 10px 10px 0 0;
   border-radius: inherit;
-  background-color: var(--codeblock-background-color);
+  background-color: var(--color-kova-elevated);
 }
 
 .SyntaxHighlighter {
-  --syntax1: var(--codeblock-syntax-1);
-  --syntax2: var(--codeblock-syntax-2);
-  --syntax3: var(--codeblock-syntax-3);
-  --syntax4: var(--codeblock-syntax-4);
-  --syntax5: var(--codeblock-syntax-5);
+  --syntax1: var(--text-color-kova-warning);
+  --syntax2: var(--text-color-kova-info);
+  --syntax3: var(--text-color-kova-success);
+  --syntax4: var(--text-color-kova-danger);
+  --syntax5: color-mix(
+    in oklab,
+    var(--color-kova-badge-purple),
+    var(--text-color-kova-default) 35%
+  );
 
   overflow: auto;
   display: block;
@@ -27,7 +31,7 @@
   padding: 14px 40px 14px 16px;
   margin: 0;
   background: transparent;
-  color: var(--color-text);
+  color: var(--text-color-kova-default);
   font-size: 0.875em; /* 14px to a 16px baseline */
   font-weight: var(--font-weight-normal);
   line-height: 1.5em;
@@ -79,16 +83,16 @@
     .token.prolog,
     .token.doctype,
     .token.cdata {
-      color: alpha(var(--color-text), 0.5);
+      color: alpha(var(--text-color-kova-default), 0.5);
     }
 
     .token.punctuation,
     .token.operator {
-      color: alpha(var(--color-text), 0.6);
+      color: alpha(var(--text-color-kova-default), 0.6);
     }
 
     .token.console {
-      color: var(--color-text);
+      color: var(--text-color-kova-default);
     }
   }
 }

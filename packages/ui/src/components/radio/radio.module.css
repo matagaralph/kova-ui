@@ -2,18 +2,18 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: var(--radio-group-row-gap);
+  gap: var(--radio-group-row-gap, spacing(5));
 
   &:where([data-direction="col"]) {
     flex-flow: column nowrap;
-    gap: var(--radio-group-col-gap);
+    gap: var(--radio-group-col-gap, spacing(2.5));
   }
 
   /* A label wrapping a radio and its text */
   > :where([data-slot="label"]) {
-    gap: var(--radio-group-item-gap);
-    font-size: var(--radio-group-item-font-size);
-    line-height: var(--radio-group-item-line-height);
+    gap: spacing(1.5);
+    font-size: var(--font-text-sm-size);
+    line-height: var(--font-text-sm-line-height);
 
     &:where(:has([data-slot="radio"][data-disabled])) {
       cursor: not-allowed;
@@ -22,7 +22,13 @@
 
     > .Radio {
       /* Centers the radio on the label's first line */
-      top: calc((var(--radio-group-item-line-height) - var(--radio-group-indicator-size)) / 2);
+      top: calc(
+        (
+            var(--font-text-sm-line-height) -
+              var(--radio-group-indicator-size, var(--font-text-md-size))
+          ) /
+          2
+      );
     }
   }
 }
@@ -33,21 +39,21 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: var(--radio-group-indicator-size);
-  height: var(--radio-group-indicator-size);
+  width: var(--radio-group-indicator-size, var(--font-text-md-size));
+  height: var(--radio-group-indicator-size, var(--font-text-md-size));
   padding: 0;
   border: none;
-  border-radius: var(--radius-full);
+  border-radius: 9999px;
   background-color: transparent;
-  box-shadow: 0 0 0 1px var(--radio-group-indicator-border-color) inset;
+  box-shadow: 0 0 0 1px var(--radio-group-indicator-border-color, var(--color-kova-line)) inset;
   cursor: pointer;
-  transition-duration: var(--transition-duration-basic);
+  transition-duration: 150ms;
   transition-property: box-shadow;
-  transition-timing-function: var(--transition-ease-basic);
+  transition-timing-function: ease;
 
   &:where(:not([data-disabled], [data-readonly])) {
     @mixin hover {
-      box-shadow: 0 0 0 1px var(--radio-group-indicator-border-color-hover) inset;
+      box-shadow: 0 0 0 1px alpha(var(--color-kova-focus), 25%) inset;
     }
   }
 
@@ -64,25 +70,28 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-ring);
+    outline: 2px solid var(--color-kova-brand);
     outline-offset: 2px;
   }
 }
 
 .RadioIndicator {
   --radio-group-indicator-ring-width: calc(
-    (var(--radio-group-indicator-size) - var(--radio-group-indicator-hole-size)) / 2
+    (var(--radio-group-indicator-size, var(--font-text-md-size)) - 0.375rem) / 2
   );
 
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: var(--radius-full);
-  animation: radio-indicator-in 0.6s var(--cubic-enter);
-  background-color: var(--radio-group-indicator-hole-background-color);
+  border-radius: 9999px;
+  animation: radio-indicator-in 0.6s var(--ease-kova-enter);
+  background-color: var(
+    --radio-group-indicator-hole-background-color,
+    text-on(var(--color-kova-brand))
+  );
   /* One box draws both the ring and the hole, so they snap to pixels together and the hole stays centered at any zoom */
   box-shadow: inset 0 0 0 var(--radio-group-indicator-ring-width)
-    var(--radio-group-indicator-background-color);
+    var(--radio-group-indicator-background-color, var(--color-kova-brand));
 
   @media (forced-colors: active) {
     background-color: Canvas;
@@ -94,8 +103,8 @@
 /* The ring closes in from a filled circle, as the hole opens */
 @keyframes radio-indicator-in {
   from {
-    box-shadow: inset 0 0 0 calc(var(--radio-group-indicator-size) / 2)
-      var(--radio-group-indicator-background-color);
+    box-shadow: inset 0 0 0 calc(var(--radio-group-indicator-size, var(--font-text-md-size)) / 2)
+      var(--radio-group-indicator-background-color, var(--color-kova-brand));
     opacity: 0;
   }
 }

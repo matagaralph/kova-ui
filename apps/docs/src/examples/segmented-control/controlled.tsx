@@ -12,7 +12,7 @@ function Example() {
         <SegmentedControl.Item value="week">Week</SegmentedControl.Item>
         <SegmentedControl.Item value="month">Month</SegmentedControl.Item>
       </SegmentedControl>
-      <p className="text-sm text-secondary">Showing the last {range}.</p>
+      <p className="text-sm text-kova-subtle">Showing the last {range}.</p>
     </div>
   )
 }

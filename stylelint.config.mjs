@@ -1,5 +1,5 @@
-import noTopLevelBreakpointMixin from "./config/stylelint/stylelint-no-top-level-breakpoint-mixin.js";
-import noMixinsInCss from "./config/stylelint/stylelint-no-mixins-in-css.js";
+import noMixinsInCss from "./config/stylelint/stylelint-no-mixins-in-css.js"
+import noTopLevelBreakpointMixin from "./config/stylelint/stylelint-no-top-level-breakpoint-mixin.js"
 
 const CASE_ERROR_MESSAGE = `CSS modules should use PascalCase selectors and data attributes.
 
@@ -7,7 +7,7 @@ const CASE_ERROR_MESSAGE = `CSS modules should use PascalCase selectors and data
   [data-hidden] & {
     display: none;
   }
-}`;
+}`
 
 const PROPERTY_ORDER = [
   "composes",
@@ -76,7 +76,7 @@ const PROPERTY_ORDER = [
   "margin-right",
   "margin-bottom",
   "margin-left",
-];
+]
 
 /** @type {() => import('stylelint').Config} */
 const config = () => ({
@@ -107,7 +107,7 @@ const config = () => ({
     "function-no-unknown": [
       true,
       {
-        ignoreFunctions: ["theme", "spacing", "alpha"],
+        ignoreFunctions: ["theme", "spacing", "alpha", "radius", "text-on"],
       },
     ],
     "declaration-property-value-no-unknown": [
@@ -133,40 +133,59 @@ const config = () => ({
           "right": "| <spacing()>",
           "bottom": "| <spacing()>",
           "left": "| <spacing()>",
-          // Extend <color> with alpha()
-          "color": "| <alpha()>",
-          "background": "| <alpha()>",
-          "background-color": "| <alpha()>",
-          "border": "<line-width> || <line-style> || [<color> | <alpha()>]",
-          "border-top": "<line-width> || <line-style> || [<color> | <alpha()>]",
-          "border-right": "<line-width> || <line-style> || [<color> | <alpha()>]",
-          "border-bottom": "<line-width> || <line-style> || [<color> | <alpha()>]",
-          "border-left": "<line-width> || <line-style> || [<color> | <alpha()>]",
-          "border-top-color": "| <alpha()>",
-          "border-right-color": "| <alpha()>",
-          "border-bottom-color": "| <alpha()>",
-          "border-left-color": "| <alpha()>",
-          "border-block-start-color": "| <alpha()>",
-          "border-block-end-color": "| <alpha()>",
-          "border-inline-start-color": "| <alpha()>",
-          "border-inline-end-color": "| <alpha()>",
-          "box-shadow": "none | [ inset? && <length>{2,4} && [<color> | <alpha()>]? ]#",
-          "text-shadow": "[ <length> <length> [ <length> ]? [<color> | <alpha()>]? ]#",
-          "outline": "<line-style> || <line-width> || [<color> | <alpha()>]",
-          "outline-color": "| <alpha()>",
-          "text-decoration-color": "| <alpha()>",
-          "column-rule-color": "| <alpha()>",
-          "caret-color": "| <alpha()>",
-          "text-emphasis-color": "| <alpha()>",
-          "accent-color": "| <alpha()>",
-          "fill": "| <alpha()>",
-          "stroke": "| <alpha()>",
-          "stop-color": "| <alpha()>",
-          "flood-color": "| <alpha()>",
-          "lighting-color": "| <alpha()>",
+          "width": "| <spacing()>",
+          "min-width": "| <spacing()>",
+          "max-width": "| <spacing()>",
+          "height": "| <spacing()>",
+          "min-height": "| <spacing()>",
+          "max-height": "| <spacing()>",
+          "padding-inline": "| <spacing()>{1,2}",
+          "padding-block": "| <spacing()>{1,2}",
+          "padding-inline-start": "| <spacing()>",
+          "padding-inline-end": "| <spacing()>",
+          "border-radius": "| [ <length> | <radius()> ]{1,4}",
+          "border-start-start-radius": "| <radius()>",
+          "border-start-end-radius": "| <radius()>",
+          "border-end-start-radius": "| <radius()>",
+          "border-end-end-radius": "| <radius()>",
+          // Extend <color> with alpha() and text-on()
+          "color": "| <alpha()> | <text-on()>",
+          "background": "| <alpha()> | <text-on()>",
+          "background-color": "| <alpha()> | <text-on()>",
+          "border": "<line-width> || <line-style> || [<color> | <alpha()> | <text-on()>]",
+          "border-top": "<line-width> || <line-style> || [<color> | <alpha()> | <text-on()>]",
+          "border-right": "<line-width> || <line-style> || [<color> | <alpha()> | <text-on()>]",
+          "border-bottom": "<line-width> || <line-style> || [<color> | <alpha()> | <text-on()>]",
+          "border-left": "<line-width> || <line-style> || [<color> | <alpha()> | <text-on()>]",
+          "border-top-color": "| <alpha()> | <text-on()>",
+          "border-right-color": "| <alpha()> | <text-on()>",
+          "border-bottom-color": "| <alpha()> | <text-on()>",
+          "border-left-color": "| <alpha()> | <text-on()>",
+          "border-block-start-color": "| <alpha()> | <text-on()>",
+          "border-block-end-color": "| <alpha()> | <text-on()>",
+          "border-inline-start-color": "| <alpha()> | <text-on()>",
+          "border-inline-end-color": "| <alpha()> | <text-on()>",
+          "box-shadow":
+            "none | [ inset? && <length>{2,4} && [<color> | <alpha()> | <text-on()>]? ]#",
+          "text-shadow":
+            "[ <length> <length> [ <length> ]? [<color> | <alpha()> | <text-on()>]? ]#",
+          "outline": "<line-style> || <line-width> || [<color> | <alpha()> | <text-on()>]",
+          "outline-color": "| <alpha()> | <text-on()>",
+          "text-decoration-color": "| <alpha()> | <text-on()>",
+          "column-rule-color": "| <alpha()> | <text-on()>",
+          "caret-color": "| <alpha()> | <text-on()>",
+          "text-emphasis-color": "| <alpha()> | <text-on()>",
+          "accent-color": "| <alpha()> | <text-on()>",
+          "fill": "| <alpha()> | <text-on()>",
+          "stroke": "| <alpha()> | <text-on()>",
+          "stop-color": "| <alpha()> | <text-on()>",
+          "flood-color": "| <alpha()> | <text-on()>",
+          "lighting-color": "| <alpha()> | <text-on()>",
         },
         typesSyntax: {
           "spacing()": "spacing( <number> )",
+          "radius()": "radius( <custom-ident> | <dimension> )",
+          "text-on()": "text-on( <color> )",
           "alpha()": "alpha( <color>, [<percentage> | <number>] )",
         },
       },
@@ -195,6 +214,6 @@ const config = () => ({
       },
     },
   ],
-});
+})
 
-export default config();
+export default config()

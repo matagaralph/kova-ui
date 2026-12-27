@@ -10,9 +10,7 @@ function Example() {
         {visible ? "Hide" : "Show"}
       </Button>
       <Animate className="size-32" enter={{ scale: 1 }} exit={{ scale: 0.5, blur: 20 }}>
-        {visible && (
-          <div key="card" className="size-32 rounded-lg bg-(--color-background-primary-solid)" />
-        )}
+        {visible && <div key="card" className="size-32 rounded-lg bg-kova-brand" />}
       </Animate>
     </div>
   )

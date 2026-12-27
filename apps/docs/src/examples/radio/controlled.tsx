@@ -41,7 +41,7 @@ function Example() {
           ))}
         </Radio.Group>
       </Field>
-      {lastChange && <p className="text-sm text-secondary">Changed to {lastChange}</p>}
+      {lastChange && <p className="text-sm text-kova-subtle">Changed to {lastChange}</p>}
     </div>
   )
 }

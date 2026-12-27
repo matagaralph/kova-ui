@@ -13,7 +13,7 @@ function Example() {
         {open && (
           <div
             key="filters"
-            className="rounded-lg border border-default p-4 text-sm text-secondary"
+            className="rounded-lg border border-kova-line p-4 text-sm text-kova-subtle"
           >
             Dialect, part of speech and status filters go here.
           </div>

@@ -1,11 +1,10 @@
 /// <reference path="../global.ts" preserve="true" />
-import { isDev } from "../lib/constants.js"
 import { useMediaQuery } from "../lib/usehooks-ts/index.js"
 
 export const cache = new Map<string, number>()
 let rootStyles: CSSStyleDeclaration | null = null
 
-// Fallbacks mirror defaults from postcss.config.mjs
+// Mirrors postcss.config.mjs and Tailwind's defaults
 const FALLBACK_BREAKPOINTS: Record<Kova.Breakpoint, number> = {
   "xs": 380,
   "sm": 576,
@@ -19,21 +18,12 @@ const resolveBreakpoint = (bp: Kova.Breakpoint): number => {
   if (!cache.has(bp)) {
     rootStyles ||= getComputedStyle(document.documentElement)
 
-    const value = parseInt(
-      rootStyles.getPropertyValue(`--breakpoint-${bp}`).trim().replace("px", ""),
-      10,
-    )
+    const declared = rootStyles.getPropertyValue(`--breakpoint-${bp}`).trim()
+    // A media query's rem is always the browser's initial font size, not the root element's
+    const value = parseFloat(declared) * (declared.endsWith("rem") ? 16 : 1)
 
+    // Tailwind only emits the breakpoints an app's CSS reads, so most come from the map
     if (!value) {
-      if (isDev) {
-        // eslint-disable-next-line no-console
-        console.warn(
-          `--breakpoint-${bp} is not defined in :root. Falling back to default breakpoint map.\n` +
-            "This usually means your postcss breakpoints and Kova.Breakpoint types are out of sync.",
-        )
-      }
-
-      // If the breakpoint is not in the fallback map, use the default "lg" breakpoint.
       const validBp = bp in FALLBACK_BREAKPOINTS ? bp : "lg"
       // Return early and don't cache fallbacks in case CSS variables load later
       return FALLBACK_BREAKPOINTS[validBp]

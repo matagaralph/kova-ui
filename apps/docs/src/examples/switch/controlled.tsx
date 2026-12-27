@@ -12,7 +12,7 @@ function Example() {
         </Switch>
         Word of the day by email
       </Label>
-      <p className="text-sm text-secondary">Emails are {checked ? "on" : "off"}.</p>
+      <p className="text-sm text-kova-subtle">Emails are {checked ? "on" : "off"}.</p>
     </div>
   )
 }

@@ -43,7 +43,7 @@ function Example() {
           </Button>
         </Collapsible.Panel>
       </Collapsible>
-      <p className="text-sm text-secondary">{reason ?? "Closed"}</p>
+      <p className="text-sm text-kova-subtle">{reason ?? "Closed"}</p>
     </div>
   )
 }

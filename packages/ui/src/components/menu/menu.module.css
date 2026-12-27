@@ -4,14 +4,17 @@
   min-width: var(--menu-min-width, 160px);
   max-width: var(--available-width);
   max-height: min(var(--available-height), var(--menu-max-height, 1200px));
-  padding: var(--menu-gutter);
+  padding: var(--menu-gutter, spacing(1.5));
   border: 0;
-  border-radius: var(--menu-radius);
-  background: var(--color-surface-elevated);
-  box-shadow: var(--shadow), var(--shadow-hairline);
-  color: var(--color-text);
-  font-size: var(--menu-font-size);
-  line-height: var(--menu-line-height);
+  border-radius: var(--menu-radius, radius(lg));
+  background: var(--color-kova-base);
+  box-shadow:
+    0 10px 15px -3px var(--color-kova-shadow-drop),
+    0 4px 6px -4px var(--color-kova-shadow-drop),
+    0 0 0 1px var(--color-kova-shadow-edge);
+  color: var(--text-color-kova-default);
+  font-size: var(--menu-font-size, var(--font-text-sm-size));
+  line-height: var(--menu-line-height, var(--font-text-sm-line-height));
   -webkit-overflow-scrolling: touch;
   transform-origin: var(--transform-origin);
 
@@ -24,9 +27,9 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: var(--menu-item-gap);
-  padding: var(--menu-item-padding);
-  color: var(--color-text);
+  gap: var(--menu-item-gap, spacing(1.5));
+  padding: var(--menu-item-padding, spacing(1.5) spacing(2));
+  color: var(--text-color-kova-default);
   cursor: pointer;
   isolation: isolate;
   text-decoration: none;
@@ -38,7 +41,7 @@
 
   @mixin hover {
     /* Keep links from changing color */
-    color: var(--color-text);
+    color: var(--text-color-kova-default);
   }
 
   &::before {
@@ -46,14 +49,14 @@
     inset: 0;
     z-index: -1;
     display: block;
-    border-radius: calc(var(--menu-radius) - var(--menu-gutter));
-    background: var(--menu-item-background-color);
+    border-radius: calc(var(--menu-radius, radius(lg)) - var(--menu-gutter, spacing(1.5)));
+    background: var(--menu-item-background-color, var(--color-kova-tint));
     content: "";
     opacity: 0;
     transform: scale(var(--scale, 0.98));
-    transition-duration: var(--transition-duration-basic);
+    transition-duration: 150ms;
     transition-property: opacity, background-color, transform;
-    transition-timing-function: var(--cubic-enter);
+    transition-timing-function: var(--ease-kova-enter);
     will-change: opacity, transform;
   }
 
@@ -70,7 +73,7 @@
   }
 
   &[data-destructive] {
-    color: var(--color-text-danger);
+    color: var(--text-color-kova-danger);
   }
 
   &[data-disabled] {
@@ -90,7 +93,7 @@
   /* The icon's canvas has whitespace on its right */
   margin-inline: auto -2px;
   opacity: 0.75;
-  transition: opacity var(--transition-duration-basic) var(--transition-ease-basic);
+  transition: opacity 150ms ease;
 
   .MenuItem:is([data-open], [data-highlighted]) & {
     opacity: 1;
@@ -100,7 +103,7 @@
 .MenuItemIcon {
   display: inline-flex;
   flex-shrink: 0;
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
 
   & svg {
     width: 16px;
@@ -113,36 +116,39 @@
 }
 
 .MenuShortcut {
-  color: var(--color-text-tertiary);
+  color: var(--text-color-kova-subtle);
   font-size: var(--font-text-xs-size);
   margin-inline-start: auto;
   padding-inline-start: spacing(3);
 }
 
 .MenuGroupLabel {
-  padding: var(--menu-item-padding);
-  color: var(--color-text-secondary);
+  padding: var(--menu-item-padding, spacing(1.5) spacing(2));
+  color: var(--text-color-kova-subtle);
   font-size: var(--font-text-xs-size);
   font-weight: var(--font-weight-medium);
 }
 
 .MenuSeparator {
   height: 1px;
-  margin: var(--menu-separator-gutter);
-  background: var(--menu-separator-background-color);
+  margin: var(
+    --menu-separator-gutter,
+    var(--menu-gutter, spacing(1.5)) calc(-1 * var(--menu-gutter, spacing(1.5)))
+  );
+  background: var(--menu-separator-background-color, var(--color-kova-line));
 }
 
 .MenuItemIndicator {
   position: relative;
   display: inline-grid;
   flex-shrink: 0;
-  width: var(--menu-checkbox-indicator-size);
-  height: var(--menu-checkbox-indicator-size);
-  border-radius: var(--radius-full);
+  width: var(--menu-checkbox-indicator-size, var(--font-text-lg-size));
+  height: var(--menu-checkbox-indicator-size, var(--font-text-lg-size));
+  border-radius: 9999px;
   place-items: center;
-  transition-duration: var(--transition-duration-basic);
+  transition-duration: 150ms;
   transition-property: background-color, box-shadow;
-  transition-timing-function: var(--transition-ease-basic);
+  transition-timing-function: ease;
 
   & svg {
     width: 16px;
@@ -151,44 +157,44 @@
   }
 
   &[data-checked] svg {
-    animation: menu-indicator-fade-in 0.4s var(--cubic-enter);
+    animation: menu-indicator-fade-in 0.4s var(--ease-kova-enter);
     opacity: 1;
   }
 
   &[data-variant="solid"] {
-    box-shadow: 0 0 0 1px var(--color-border-primary-outline) inset;
+    box-shadow: 0 0 0 1px var(--color-kova-line) inset;
 
     [data-highlighted] > & {
-      box-shadow: 0 0 0 1px var(--color-border-primary-outline-hover) inset;
+      box-shadow: 0 0 0 1px alpha(var(--color-kova-focus), 25%) inset;
     }
 
     &[data-checked] {
-      background-color: var(--color-background-primary-solid);
+      background-color: var(--color-kova-brand);
       box-shadow: none;
-      color: var(--color-text-primary-solid);
+      color: text-on(var(--color-kova-brand));
     }
   }
 
   /* Radio items draw a dot instead of a check mark */
   [data-slot="menu-radio-item"] > & {
-    width: var(--menu-radio-indicator-size);
-    height: var(--menu-radio-indicator-size);
+    width: var(--menu-radio-indicator-size, var(--font-text-lg-size));
+    height: var(--menu-radio-indicator-size, var(--font-text-lg-size));
 
     & svg {
       display: none;
     }
 
     &[data-checked]::after {
-      width: var(--menu-radio-indicator-hole-size);
-      height: var(--menu-radio-indicator-hole-size);
-      border-radius: var(--radius-full);
-      animation: menu-indicator-scale-in 0.4s var(--cubic-enter);
-      background-color: var(--color-text-primary-solid);
+      width: var(--menu-radio-indicator-hole-size, 0.5rem);
+      height: var(--menu-radio-indicator-hole-size, 0.5rem);
+      border-radius: 9999px;
+      animation: menu-indicator-scale-in 0.4s var(--ease-kova-enter);
+      background-color: text-on(var(--color-kova-brand));
       content: "";
     }
 
     &[data-variant="ghost"][data-checked]::after {
-      background-color: var(--color-text);
+      background-color: var(--text-color-kova-default);
     }
   }
 }

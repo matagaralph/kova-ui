@@ -7,7 +7,7 @@ function Example() {
   return (
     <div className="flex flex-col items-start gap-3">
       <Calendar value={value} onValueChange={setValue} />
-      <p className="text-sm text-secondary">Selected: {String(value ?? "none")}</p>
+      <p className="text-sm text-kova-subtle">Selected: {String(value ?? "none")}</p>
     </div>
   )
 }

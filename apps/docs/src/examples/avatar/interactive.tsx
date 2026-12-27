@@ -14,7 +14,7 @@ function Example() {
         <Avatar.Image src="https://randomuser.me/api/portraits/med/men/91.jpg" alt="" />
         <Avatar.Fallback name="Kudzai Chikore" aria-hidden="true" />
       </Avatar>
-      <p className="text-sm text-secondary">Waved {count} times</p>
+      <p className="text-sm text-kova-subtle">Waved {count} times</p>
     </div>
   )
 }

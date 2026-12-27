@@ -15,9 +15,7 @@ function Example() {
         enter={{ duration: 800 }}
         exit={{ x: -120, skewX: -8, duration: 500 }}
       >
-        {visible && (
-          <div key="card" className="size-32 rounded-lg bg-(--color-background-primary-solid)" />
-        )}
+        {visible && <div key="card" className="size-32 rounded-lg bg-kova-brand" />}
       </Animate>
     </div>
   )

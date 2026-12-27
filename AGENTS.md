@@ -28,7 +28,7 @@ Inside `packages/ui/src`:
 - `components/` - one kebab-case folder per component, like `scroll-area/`, exported from `components/index.ts` (a test fails if a folder is missing)
 - `hooks/` - React hooks
 - `lib/` - helpers, including `cn` and `mergeClassName`
-- `styles/` - global CSS, Tailwind setup, and tokens
+- `styles/` - global CSS, Tailwind setup, `tokens.css` and `typography.css`
 
 ## Dependencies
 
@@ -66,7 +66,8 @@ Switch.Thumb = SwitchThumb
 - **Props.** A part takes the ui-sdk part's props, plus Kova's visual props (`color`, `variant`, `size`), which it writes as data attributes for the CSS. `className` may be a function of state: merge it with `mergeClassName`, never by string concatenation.
 - **Exports.** A component file exports components and their prop types only. Re-export ui-sdk controllers and state types from the folder's `index.ts`.
 - **Styles.** CSS Modules with Kova tokens, one class per part, named after it (`.SwitchThumb`). Style state from ui-sdk's attributes (`data-checked`, `data-open`, `data-highlighted`, `data-starting-style`, `data-ending-style`) and CSS variables (`--anchor-width`, `--available-height`, `--transform-origin`). Never import `@ui-sdk/core/web.css`. Write colors as `oklch()`, never hex, `rgb()` or `hsl()`.
-- **Brand.** Checked, selected and filled states use the primary tokens (`--color-background-primary-solid`, `--color-text-primary-solid`) or a component token that falls back to `--kova-primary`, so a brand color reaches them. Focus rings use `--color-ring`. See `styles/variables-brand.css`.
+- **Brand.** Checked, selected and filled states use `--color-kova-brand` and `--color-kova-brand-hover`, with `text-on(var(--color-kova-brand))` for text on them, so a brand color reaches them. Focus rings use `--color-kova-brand` too.
+- **Tokens.** `styles/tokens.css` holds every token that isn't typography, at most 60, and a test counts them. Reuse one, or `alpha()` of one, before adding any. Use `radius(md)` and `spacing(2)` for Tailwind's scales. A component's own variables aren't declared globally: read them with their default, like `var(--menu-gutter, spacing(1.5))`, and list them on the component's page.
 - **Popups** render in the top layer. There are no Portal or Positioner parts.
 - **Accessibility.** Name every control with its label part or `aria-label`. Don't hand-roll a `role=` that ui-sdk ships a component for.
 

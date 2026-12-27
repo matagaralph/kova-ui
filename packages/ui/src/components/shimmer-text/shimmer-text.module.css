@@ -1,5 +1,5 @@
 .Shimmer {
-  --shimmer-highlight: var(--color-fill);
+  --shimmer-highlight: var(--color-kova-fill);
 
   display: inline-block;
   animation-delay: 0.6s;

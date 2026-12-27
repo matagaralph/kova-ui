@@ -21,7 +21,7 @@ function Example() {
       >
         Archive message
       </Button>
-      <p className="m-0 text-sm text-secondary" role="status">
+      <p className="m-0 text-sm text-kova-subtle" role="status">
         {log}
       </p>
       <ToastRegion toaster={toast} />

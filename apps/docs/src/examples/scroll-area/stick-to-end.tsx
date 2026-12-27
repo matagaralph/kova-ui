@@ -22,14 +22,14 @@ function Example() {
 
   return (
     <div className="flex w-80 flex-col gap-3">
-      <ScrollArea stickToEnd className="h-64 rounded-lg border border-default">
+      <ScrollArea stickToEnd className="h-64 rounded-lg border border-kova-line">
         <ScrollArea.Viewport role="log" aria-label="Comments on mvura">
           <ScrollArea.Content>
             <ul className="flex flex-col gap-3 p-4 text-sm">
               {comments.map((comment) => (
                 <li key={comment.id}>
                   <span className="font-medium">{comment.author}</span>
-                  <p className="text-secondary">{comment.text}</p>
+                  <p className="text-kova-subtle">{comment.text}</p>
                 </li>
               ))}
             </ul>

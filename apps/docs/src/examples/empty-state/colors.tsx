@@ -3,7 +3,7 @@ import { Button, EmptyState } from "kova-ui/components"
 
 function Example() {
   return (
-    <div className="sm:grid-cols-2 grid w-full gap-10">
+    <div className="grid w-full gap-10 sm:grid-cols-2">
       <EmptyState>
         <EmptyState.Icon color="danger">
           <Warning />

@@ -11,7 +11,7 @@
 
 .Label {
   align-self: flex-start;
-  color: var(--color-text);
+  color: var(--text-color-kova-default);
   cursor: pointer;
   font-size: var(--font-text-sm-size);
   font-weight: var(--font-weight-medium);
@@ -36,28 +36,29 @@
 .InputContainer {
   display: flex;
   align-items: center;
-  gap: var(--input-gap-md);
+  gap: 8px;
   flex: 1;
   min-width: 0;
-  height: var(--control-size-md);
-  border-radius: var(--control-radius-md);
-  box-shadow: 0 0 0 1px var(--input-outline-border-color) inset;
-  color: var(--input-text-color);
+  height: spacing(8);
+  border-radius: radius(md);
+  box-shadow: 0 0 0 1px var(--input-outline-border-color, var(--color-kova-line)) inset;
+  color: var(--text-color-kova-default);
   cursor: text;
-  font-size: var(--control-font-size-md);
-  padding-inline: var(--control-gutter-xs) 4px;
-  transition: box-shadow var(--transition-duration-basic) var(--transition-ease-basic);
+  font-size: var(--font-text-sm-size);
+  padding-inline: spacing(2) 4px;
+  transition: box-shadow 150ms ease;
 
   @mixin hover {
-    box-shadow: 0 0 0 1px var(--input-outline-border-color-hover) inset;
+    box-shadow: 0 0 0 1px alpha(var(--color-kova-focus), 25%) inset;
   }
 
   &:focus-within {
-    box-shadow: 0 0 0 1px var(--input-outline-border-color-focus) inset;
+    box-shadow: 0 0 0 1px
+      var(--input-outline-border-color-focus, alpha(var(--color-kova-focus), 50%)) inset;
   }
 
   &[data-invalid] {
-    box-shadow: 0 0 0 1px var(--input-border-color-invalid) inset;
+    box-shadow: 0 0 0 1px var(--input-border-color-invalid, var(--color-kova-danger)) inset;
   }
 
   .Filter[data-variant="full"] & {
@@ -69,9 +70,9 @@
 
 .LeadingIcon {
   flex-shrink: 0;
-  width: var(--control-icon-size-sm);
-  height: var(--control-icon-size-sm);
-  color: var(--color-text-tertiary);
+  width: spacing(4);
+  height: spacing(4);
+  color: var(--text-color-kova-subtle);
 }
 
 .Field {
@@ -97,7 +98,7 @@
   overflow: hidden;
   display: flex;
   align-items: center;
-  color: var(--input-text-color);
+  color: var(--text-color-kova-default);
   pointer-events: none;
 }
 
@@ -105,24 +106,24 @@
   width: 100%;
   height: 100%;
   background: transparent;
-  caret-color: var(--input-text-color);
+  caret-color: var(--text-color-kova-default);
   color: transparent;
   outline: none;
 
   &::placeholder {
-    color: var(--input-placeholder-text-color);
+    color: var(--text-color-kova-placeholder);
   }
 
   &::selection {
-    background-color: var(--color-background-info-soft-alpha-hover);
+    background-color: var(--color-kova-info-tint);
   }
 }
 
 .Qualifier {
-  color: var(--color-text-info);
+  color: var(--text-color-kova-info);
 
   &[data-invalid] {
-    color: var(--color-text-danger);
+    color: var(--text-color-kova-danger);
     text-decoration: underline wavy;
     text-decoration-skip-ink: none;
     text-underline-offset: 3px;
@@ -130,7 +131,7 @@
 }
 
 .QualifierKey {
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
 
   .Qualifier[data-invalid] & {
     color: inherit;
@@ -141,7 +142,7 @@
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
   font-size: var(--font-text-xs-size);
 }
 
@@ -156,17 +157,20 @@
   max-height: min(var(--available-height), 360px);
   padding: 6px;
   border: 0;
-  border-radius: var(--radius-lg);
-  background: var(--color-surface-elevated);
-  box-shadow: var(--shadow), var(--shadow-hairline);
-  color: var(--color-text);
+  border-radius: radius(lg);
+  background: var(--color-kova-base);
+  box-shadow:
+    0 10px 15px -3px var(--color-kova-shadow-drop),
+    0 4px 6px -4px var(--color-kova-shadow-drop),
+    0 0 0 1px var(--color-kova-shadow-edge);
+  color: var(--text-color-kova-default);
   font-size: var(--font-text-sm-size);
   line-height: var(--font-text-sm-line-height);
   outline: none;
   transform-origin: var(--transform-origin);
   transition:
-    opacity 0.15s var(--cubic-enter),
-    transform 0.15s var(--cubic-enter);
+    opacity 0.15s var(--ease-kova-enter),
+    transform 0.15s var(--ease-kova-enter);
 
   &[data-starting-style],
   &[data-ending-style] {
@@ -177,7 +181,7 @@
 
 .PopupHeader {
   padding: 4px 8px;
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
   font-size: var(--font-text-xs-size);
   font-weight: var(--font-weight-medium);
   line-height: var(--font-text-xs-line-height);
@@ -192,26 +196,26 @@
   align-items: center;
   gap: 8px;
   padding: 6px 8px;
-  border-radius: var(--radius-md);
+  border-radius: radius(md);
   cursor: pointer;
   outline: none;
   user-select: none;
 
   &[data-highlighted] {
-    background-color: var(--color-background-primary-soft-alpha);
+    background-color: alpha(var(--color-kova-contrast), 7%);
   }
 
   &[data-disabled] {
-    color: var(--color-text-disabled);
+    color: var(--text-color-kova-subtle);
     cursor: not-allowed;
   }
 }
 
 .ItemIcon {
   flex-shrink: 0;
-  width: var(--control-icon-size-sm);
-  height: var(--control-icon-size-sm);
-  color: var(--color-text-secondary);
+  width: spacing(4);
+  height: spacing(4);
+  color: var(--text-color-kova-subtle);
 }
 
 .ItemVisual {
@@ -230,7 +234,7 @@
 
 .ItemHint {
   flex-shrink: 0;
-  color: var(--color-text-tertiary);
+  color: var(--text-color-kova-subtle);
   font-size: var(--font-text-xs-size);
 }
 
@@ -243,9 +247,9 @@
 
 .Skeleton {
   height: 12px;
-  border-radius: var(--radius-sm);
+  border-radius: radius(sm);
   animation: filter-skeleton 1.2s ease-in-out infinite;
-  background-color: var(--color-background-primary-soft-alpha);
+  background-color: alpha(var(--color-kova-contrast), 7%);
 
   &:nth-child(2) {
     width: 80%;
@@ -263,7 +267,7 @@
 }
 
 .Validation {
-  color: var(--color-text-danger);
+  color: var(--text-color-kova-danger);
   font-size: var(--font-text-sm-size);
   line-height: var(--font-text-sm-line-height);
 
@@ -287,9 +291,9 @@
   align-items: center;
   justify-content: center;
   padding: 1px;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-text-secondary);
-  color: var(--color-surface);
+  border-radius: radius(sm);
+  background-color: var(--text-color-kova-subtle);
+  color: var(--color-kova-base);
 
   & svg {
     width: 12px;
@@ -299,7 +303,7 @@
 
 .DialogEmpty {
   margin: 0;
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
   font-size: var(--font-text-sm-size);
 }
 
@@ -317,7 +321,7 @@
 
   @media (width < 640px) {
     padding-bottom: 8px;
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-kova-line);
     grid-template-columns: minmax(0, 1fr) auto;
 
     & > :nth-child(2),

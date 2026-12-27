@@ -50,7 +50,7 @@ function Changes({ changes }: { changes: string[] }) {
       </Button>
       <AnimateLayout>
         {open && (
-          <ul key="changes" id={id} className="list-disc ps-5 pt-1 text-sm text-secondary">
+          <ul key="changes" id={id} className="list-disc ps-5 pt-1 text-sm text-kova-subtle">
             {changes.map((change) => (
               <li key={change}>{change}</li>
             ))}

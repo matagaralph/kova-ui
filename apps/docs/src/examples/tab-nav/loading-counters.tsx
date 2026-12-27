@@ -5,7 +5,7 @@ function Example() {
   const [loading, setLoading] = useState(true)
 
   return (
-    <div className="max-w-md flex w-full flex-col gap-3">
+    <div className="flex w-full max-w-md flex-col gap-3">
       <TabNav aria-label="Review queue" loadingCounters={loading}>
         <TabNav.Link href="#in-review" current counter={8}>
           In review

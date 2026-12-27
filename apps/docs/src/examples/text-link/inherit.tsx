@@ -6,10 +6,10 @@ function Example() {
       <p>
         Primary text with <TextLink href="#a">a link</TextLink>.
       </p>
-      <p className="text-secondary">
+      <p className="text-kova-subtle">
         Secondary text with <TextLink href="#b">a link</TextLink>.
       </p>
-      <p className="text-tertiary">
+      <p className="text-kova-subtle">
         Tertiary text with <TextLink href="#c">a link</TextLink>.
       </p>
     </div>

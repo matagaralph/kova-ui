@@ -30,7 +30,7 @@ function Example() {
         </FileInput.Trigger>
       </FileInput.Dropzone>
       {rejected.length > 0 && (
-        <ul className="m-0 list-none p-0 text-sm text-danger">
+        <ul className="m-0 list-none p-0 text-sm text-kova-danger">
           {rejected.map(({ file, reasons }) => (
             <li key={file.name}>
               {file.name} {messages[reasons[0] ?? ""] ?? "can't be added"}.

@@ -10,7 +10,7 @@ function Example() {
         <DatePicker.Trigger />
         <DatePicker.Content />
       </DatePicker>
-      <p className="text-sm text-secondary">Value: {value ?? "none"}</p>
+      <p className="text-sm text-kova-subtle">Value: {value ?? "none"}</p>
     </div>
   )
 }

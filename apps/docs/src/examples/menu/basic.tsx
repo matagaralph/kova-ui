@@ -21,7 +21,7 @@ function Example() {
           </Menu.Item>
         </Menu.Content>
       </Menu>
-      <span className="text-sm text-secondary">Last action: {action}</span>
+      <span className="text-sm text-kova-subtle">Last action: {action}</span>
     </div>
   )
 }

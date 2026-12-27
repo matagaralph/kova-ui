@@ -3,7 +3,7 @@ title: Theming
 description: Bring your brand colors to every component with a few CSS variables.
 ---
 
-Kova ships Kumo's neutral palette, with blue primary controls, focus rings and links. To rebrand an app, set Kova's brand inputs. Every component that shows a "primary" state, like a solid button, a checked switch or a selected tab, reads them.
+Kova ships a neutral palette, with blue primary controls, focus rings and links. To rebrand an app, override its brand tokens. Every component that shows a "primary" state, like a solid button, a checked switch or a selected tab, reads them.
 
 ## Try it
 
@@ -11,21 +11,15 @@ Pick a preset or your own colors. The components below use them, and the CSS und
 
 <BrandPlayground />
 
-## Brand inputs
+## Brand tokens
 
-Kova never sets these variables itself, so each one falls back to Kova's default until you do.
+| Variable | Used for |
+| --- | --- |
+| `--color-kova-brand` | Solid primary buttons, checked switches and checkboxes, selected tabs, slider ranges and focus rings |
+| `--color-kova-brand-hover` | Hovered and pressed primary controls |
+| `--text-color-kova-link` | Text links with `primary` |
 
-| Variable | Used for | When unset |
-| --- | --- | --- |
-| `--kova-primary` | Solid primary buttons, checked switches and checkboxes, selected tabs, slider ranges | Kumo blue |
-| `--kova-primary-foreground` | Text and icons on `--kova-primary` | Near-black on a light brand color, white on a dark one |
-| `--kova-primary-hover` | Hovered primary controls | Mixed from `--kova-primary` and its foreground |
-| `--kova-primary-active` | Pressed primary controls | Mixed from `--kova-primary` and its foreground |
-| `--kova-ring` | Focus rings | Kumo blue, like primary |
-| `--kova-link` | Text links with `primary` | Blue |
-| `--kova-link-hover` | Hovered links | `--kova-link` at 70% opacity |
-
-Set them on `:root`, after you import `kova-ui/css`.
+Set them on `:root` and `[data-theme]`, after you import `kova-ui/css`. Every `data-theme` element starts from Kova's defaults, so the second selector carries your brand into nested themes.
 
 ```css title="app.css"
 @layer ui-sdk;
@@ -33,59 +27,52 @@ Set them on `:root`, after you import `kova-ui/css`.
 @import "tailwindcss";
 @import "kova-ui/css";
 
-:root {
-  --kova-primary: oklch(52.86% 0.1734 254.97deg);
-  --kova-ring: oklch(62.58% 0.205 254.95deg);
-  --kova-link: oklch(52.86% 0.1734 254.97deg);
+:root,
+[data-theme] {
+  --color-kova-brand: oklch(52.86% 0.1734 254.97deg);
+  --color-kova-brand-hover: oklch(45.5% 0.149 254.97deg);
+  --text-color-kova-link: oklch(52.86% 0.1734 254.97deg);
 }
 ```
 
-Usually `--kova-primary` is all you need. Set `--kova-primary-foreground` when your brand color is light, like a yellow, so text on it stays readable.
-
-```css
-:root {
-  --kova-primary: oklch(84.79% 0.1736 86.06deg);
-  --kova-primary-foreground: oklch(19.3% 0.0396 95.19deg);
-}
-```
+Set the brand color and its hover together, since neither is worked out from the other. Text and icons on the brand color need nothing: they're near-black on a light one and white on a dark one.
 
 <Callout type="warn" title="Check the contrast">
-  Text on `--kova-primary` should reach a 4.5:1 contrast ratio, and focus rings 3:1 against the
-  surfaces around them. Check both themes.
+  Focus rings should reach a 3:1 contrast ratio against the surfaces around them. Check both themes.
 </Callout>
 
 ## Light and dark values
 
-A brand input applies to both themes. To use a different color in dark mode, set it again under `[data-theme="dark"]`.
+An override applies to both themes. To use a different color in dark mode, give both with `light-dark()`.
 
 ```css
-:root {
-  --kova-primary: oklch(52.86% 0.1734 254.97deg);
-  --kova-link: oklch(52.86% 0.1734 254.97deg);
-}
-
-[data-theme="dark"] {
-  --kova-primary: oklch(68.2% 0.1734 251.11deg);
-  --kova-primary-foreground: oklch(15.2% 0.0354 241.02deg);
-  --kova-link: oklch(75.33% 0.1328 248.56deg);
+:root,
+[data-theme] {
+  --color-kova-brand: light-dark(oklch(52.86% 0.1734 254.97deg), oklch(68.2% 0.1734 251.11deg));
+  --color-kova-brand-hover: light-dark(oklch(45.5% 0.149 254.97deg), oklch(75.33% 0.1328 248.56deg));
 }
 ```
 
 ## Rebrand one area
 
-Kova works out its tokens on `:root` and on every element with a `data-theme` attribute. To give one part of a page its own brand, set the inputs on an element with `data-theme`, using the page's current theme, or the other one to invert the area too.
+Set the tokens on any element to give that part of the page its own brand. Add `data-theme` to the same element to switch its theme too.
 
 ```tsx
-<section data-theme="light" style={{ "--kova-primary": "oklch(54.31% 0.2124 296.77deg)" } as React.CSSProperties}>
+<section
+  style={
+    {
+      "--color-kova-brand": "oklch(54.31% 0.2124 296.77deg)",
+      "--color-kova-brand-hover": "oklch(46% 0.19 296.77deg)",
+    } as React.CSSProperties
+  }
+>
   <Button>Start lesson</Button>
 </section>
 ```
 
-Without `data-theme`, the variable changes but the tokens built from it, which were worked out on `:root`, don't.
+## Override one component
 
-## Override component tokens
-
-Each component has its own tokens, which fall back to the brand inputs and to Kova's defaults. Override one to change a single component, everywhere or inside a selector.
+Components also read variables of their own, which Kova leaves unset. Set one to change a single component, everywhere or inside a selector.
 
 ```css
 :root {
@@ -99,19 +86,20 @@ Each component has its own tokens, which fall back to the brand inputs and to Ko
 }
 ```
 
-Every component page lists its tokens under **CSS variables**, and [Design tokens](/docs/foundations/design-tokens#components) lists them all.
+Every component page lists its variables under **CSS variables**.
 
 ## Use the tokens in your own UI
 
-The same tokens are Tailwind utilities and CSS variables, so your own UI follows the brand too.
+The same tokens are Tailwind utilities and CSS variables, so your own UI follows the brand too. See [Colors](/docs/foundations/colors) for what each one is for.
 
 ```tsx
-<div className="rounded-lg bg-primary-solid px-3 py-2 text-primary-solid">New</div>
+<div className="rounded-lg border border-kova-line bg-kova-elevated px-3 py-2 text-kova-subtle">New</div>
 ```
 
 ```css
 .highlight {
-  background: var(--color-background-primary-solid);
-  color: var(--color-text-primary-solid);
+  border: 1px solid var(--color-kova-line);
+  background: var(--color-kova-elevated);
+  color: var(--text-color-kova-subtle);
 }
 ```

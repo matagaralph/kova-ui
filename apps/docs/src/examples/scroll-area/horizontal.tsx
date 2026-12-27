@@ -20,10 +20,10 @@ function Example() {
             {collections.map((collection) => (
               <li
                 key={collection.name}
-                className="w-32 shrink-0 rounded-lg border border-default p-3 text-sm"
+                className="w-32 shrink-0 rounded-lg border border-kova-line p-3 text-sm"
               >
                 <div className="font-medium">{collection.name}</div>
-                <div className="text-secondary">{collection.count} words</div>
+                <div className="text-kova-subtle">{collection.count} words</div>
               </li>
             ))}
           </ul>

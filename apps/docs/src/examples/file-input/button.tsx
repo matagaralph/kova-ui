@@ -8,7 +8,9 @@ function Example() {
           <FileInput.Trigger render={<Button variant="outline" />}>
             {state.value[0] ? "Replace recording" : "Upload recording"}
           </FileInput.Trigger>
-          <span className="text-sm text-secondary">{state.value[0]?.name ?? "No file chosen"}</span>
+          <span className="text-sm text-kova-subtle">
+            {state.value[0]?.name ?? "No file chosen"}
+          </span>
         </div>
       )}
     </FileInput>

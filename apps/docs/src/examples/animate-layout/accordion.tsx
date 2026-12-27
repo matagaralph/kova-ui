@@ -19,7 +19,7 @@ function Example() {
   const [openId, setOpenId] = useState<string | null>(null)
 
   return (
-    <div className="w-96 divide-y divide-(--color-border)">
+    <div className="w-96 divide-y divide-kova-line">
       {questions.map((item) => {
         const open = openId === item.id
         return (
@@ -39,7 +39,7 @@ function Example() {
               layoutEnter={{ duration: 400 }}
             >
               {open && (
-                <p key="answer" className="pb-3 text-sm text-secondary">
+                <p key="answer" className="pb-3 text-sm text-kova-subtle">
                   {item.answer}
                 </p>
               )}

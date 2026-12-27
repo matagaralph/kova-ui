@@ -28,7 +28,7 @@ function Example() {
                 <Radio.Indicator />
               </Radio>
               {level.label}
-              <span className="text-secondary">({level.detail})</span>
+              <span className="text-kova-subtle">({level.detail})</span>
             </Label>
           ))}
         </Radio.Group>
@@ -48,7 +48,7 @@ function Example() {
           Reset
         </Button>
       </form>
-      {submitted && <p className="text-sm text-secondary">Submitted level={submitted}</p>}
+      {submitted && <p className="text-sm text-kova-subtle">Submitted level={submitted}</p>}
     </div>
   )
 }

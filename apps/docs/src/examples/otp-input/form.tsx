@@ -38,7 +38,7 @@ function Example() {
           Reset
         </Button>
       </div>
-      {submitted && <p className="text-sm text-secondary">Verified {submitted}</p>}
+      {submitted && <p className="text-sm text-kova-subtle">Verified {submitted}</p>}
     </form>
   )
 }

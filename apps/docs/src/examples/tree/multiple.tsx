@@ -36,7 +36,7 @@ function Example() {
         expandOnPress={false}
         defaultExpanded={["bookmarks", "collections"]}
       />
-      <p className="m-0 text-sm text-secondary">Selected: {value.join(", ") || "nothing"}</p>
+      <p className="m-0 text-sm text-kova-subtle">Selected: {value.join(", ") || "nothing"}</p>
     </div>
   )
 }

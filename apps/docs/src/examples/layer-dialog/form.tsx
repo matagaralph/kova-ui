@@ -42,7 +42,7 @@ function Example() {
           </LayerDialog.Actions>
         </LayerDialog.Content>
       </LayerDialog>
-      {added && <span className="text-sm text-secondary">Added “{added}”</span>}
+      {added && <span className="text-sm text-kova-subtle">Added “{added}”</span>}
     </div>
   )
 }

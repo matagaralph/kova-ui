@@ -9,7 +9,7 @@
   flex-direction: column;
   gap: 1px;
   width: 100%;
-  color: var(--color-text);
+  color: var(--text-color-kova-default);
   font-size: var(--font-text-sm-size);
   line-height: var(--font-text-sm-line-height);
 }
@@ -27,10 +27,10 @@
   margin-top: 1px;
 
   @media (prefers-reduced-motion: no-preference) {
-    transition: height 150ms var(--cubic-enter);
+    transition: height 150ms var(--ease-kova-enter);
 
     &[data-ending-style] {
-      transition-timing-function: var(--cubic-exit);
+      transition-timing-function: var(--ease-kova-exit);
     }
   }
 
@@ -47,12 +47,12 @@
   gap: var(--tree-gap);
   min-width: 0;
   height: var(--tree-row-height);
-  border-radius: var(--radius-lg);
+  border-radius: radius(lg);
   color: inherit;
   cursor: pointer;
   padding-inline: calc(var(--tree-padding) + var(--tree-level-indent)) var(--tree-padding);
   text-decoration: none;
-  transition: background-color var(--transition-duration-basic) var(--transition-ease-basic);
+  transition: background-color 150ms ease;
   user-select: none;
   white-space: nowrap;
 
@@ -65,12 +65,12 @@
 
   @mixin hover {
     &:not([data-disabled]) {
-      background-color: var(--color-background-primary-ghost-hover);
+      background-color: var(--color-kova-tint);
     }
   }
 
   &:is([data-selected], [data-current]) {
-    background-color: var(--color-background-primary-soft-alpha);
+    background-color: alpha(var(--color-kova-contrast), 7%);
     font-weight: var(--font-weight-semibold);
   }
 
@@ -85,7 +85,7 @@
 
   .TreeItem:focus-visible > &,
   .TreeItem:focus-visible > :not([data-slot]) > & {
-    outline: 2px solid var(--color-ring);
+    outline: 2px solid var(--color-kova-brand);
     outline-offset: -2px;
   }
 
@@ -93,7 +93,7 @@
     flex-shrink: 0;
     width: var(--tree-icon-size);
     height: var(--tree-icon-size);
-    color: var(--color-text-secondary);
+    color: var(--text-color-kova-subtle);
   }
 
   & > span:not([data-slot]) {
@@ -105,10 +105,10 @@
 .TreeItemIndicator {
   display: inline-flex;
   flex-shrink: 0;
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
 
   @media (prefers-reduced-motion: no-preference) {
-    transition: rotate 150ms var(--cubic-enter);
+    transition: rotate 150ms var(--ease-kova-enter);
   }
 
   & > svg {
@@ -132,9 +132,9 @@
   flex-shrink: 0;
   width: 16px;
   height: 16px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-sm);
-  color: var(--checkbox-check-color-checked);
+  border: 1px solid var(--color-kova-line);
+  border-radius: radius(sm);
+  color: var(--checkbox-check-color-checked, text-on(var(--color-kova-brand)));
   transition:
     border-color 150ms ease,
     background-color 150ms ease;
@@ -146,8 +146,8 @@
   }
 
   &:is([data-checked], [data-indeterminate]) {
-    border-color: var(--checkbox-color-checked);
-    background-color: var(--checkbox-color-checked);
+    border-color: var(--checkbox-color-checked, var(--color-kova-brand));
+    background-color: var(--checkbox-color-checked, var(--color-kova-brand));
   }
 
   &[data-checked] > .TreeItemCheckboxCheck,

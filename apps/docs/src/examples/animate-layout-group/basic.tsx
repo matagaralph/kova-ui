@@ -28,7 +28,7 @@ function Example() {
         >
           {items.map((item) => (
             <div key={item.id} className="py-1">
-              <div className="flex items-center justify-between rounded-md border border-default px-3 py-2 text-sm">
+              <div className="flex items-center justify-between rounded-md border border-kova-line px-3 py-2 text-sm">
                 {item.name}
                 <Button
                   size="sm"

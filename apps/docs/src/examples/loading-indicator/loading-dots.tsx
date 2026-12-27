@@ -4,7 +4,7 @@ function Example() {
   return (
     <div className="flex flex-col gap-4">
       <LoadingDots role="status" aria-label="Tendai is typing" />
-      <LoadingDots className="text-secondary" />
+      <LoadingDots className="text-kova-subtle" />
     </div>
   )
 }

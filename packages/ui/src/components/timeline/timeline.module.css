@@ -13,18 +13,18 @@
 }
 
 .TimelineItem {
-  --timeline-marker-extent: var(--timeline-marker-size);
+  --timeline-marker-extent: var(--timeline-marker-size, 10px);
 
   position: relative;
   display: grid;
-  border-radius: var(--radius-md);
-  column-gap: var(--timeline-column-gap);
-  grid-template-columns: var(--timeline-marker-icon-size) minmax(0, 1fr);
+  border-radius: radius(md);
+  column-gap: var(--timeline-column-gap, spacing(3));
+  grid-template-columns: var(--timeline-marker-icon-size, 20px) minmax(0, 1fr);
   grid-template-rows: minmax(var(--timeline-row-height), auto);
-  padding-block-end: var(--timeline-gap);
+  padding-block-end: var(--timeline-gap, spacing(6));
 
   &:where(:has(> .TimelineMarker:not(:empty))) {
-    --timeline-marker-extent: var(--timeline-marker-icon-size);
+    --timeline-marker-extent: var(--timeline-marker-icon-size, 20px);
   }
 
   > * {
@@ -42,7 +42,7 @@
   &:where([data-orientation="horizontal"]) {
     grid-template-columns: minmax(0, 1fr);
     padding-block-end: 0;
-    padding-inline-end: var(--timeline-gap);
+    padding-inline-end: var(--timeline-gap, spacing(6));
 
     > * {
       grid-column: 1;
@@ -63,7 +63,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-ring);
+    outline: 2px solid var(--color-kova-brand);
     outline-offset: 2px;
   }
 }
@@ -71,20 +71,20 @@
 .TimelineMarker {
   display: grid;
   align-self: center;
-  width: var(--timeline-marker-size);
-  height: var(--timeline-marker-size);
+  width: var(--timeline-marker-size, 10px);
+  height: var(--timeline-marker-size, 10px);
   box-sizing: border-box;
-  border-radius: var(--radius-full);
-  background-color: var(--timeline-marker-color);
-  color: var(--timeline-marker-icon-color);
+  border-radius: 9999px;
+  background-color: var(--timeline-marker-color, var(--color-kova-interact));
+  color: text-on(var(--color-kova-brand));
   grid-column: 1;
   grid-row: 1;
   justify-self: center;
   place-items: center;
 
   &:not(:empty) {
-    width: var(--timeline-marker-icon-size);
-    height: var(--timeline-marker-icon-size);
+    width: var(--timeline-marker-icon-size, 20px);
+    height: var(--timeline-marker-icon-size, 20px);
   }
 
   > svg {
@@ -93,21 +93,26 @@
   }
 
   &:where([data-complete]) {
-    background-color: var(--timeline-marker-color-complete);
+    background-color: var(--timeline-marker-color-complete, var(--color-kova-brand));
   }
 
   &:where([data-current]) {
-    background-color: var(--color-surface);
+    background-color: var(--color-kova-base);
     box-shadow:
-      inset 0 0 0 2px var(--timeline-marker-color-current),
-      0 0 0 3px color-mix(in oklab, var(--timeline-marker-color-current) 20%, transparent);
-    color: var(--timeline-marker-color-current);
+      inset 0 0 0 2px var(--timeline-marker-color-current, var(--color-kova-brand)),
+      0 0 0 3px
+        color-mix(
+          in oklab,
+          var(--timeline-marker-color-current, var(--color-kova-brand)) 20%,
+          transparent
+        );
+    color: var(--timeline-marker-color-current, var(--color-kova-brand));
   }
 
   &:where([data-upcoming]) {
-    background-color: var(--color-surface);
-    box-shadow: inset 0 0 0 1px var(--timeline-marker-color);
-    color: var(--color-text-tertiary);
+    background-color: var(--color-kova-base);
+    box-shadow: inset 0 0 0 1px var(--timeline-marker-color, var(--color-kova-interact));
+    color: var(--text-color-kova-subtle);
   }
 
   @media (forced-colors: active) {
@@ -121,23 +126,23 @@
  */
 .TimelineConnector {
   position: absolute;
-  width: var(--timeline-connector-width);
-  background-color: var(--timeline-connector-color);
+  width: var(--timeline-connector-width, 1px);
+  background-color: var(--timeline-connector-color, var(--color-kova-line));
   grid-area: auto;
   inset-block: calc(var(--timeline-row-height) / 2 + var(--timeline-marker-extent) / 2 + 4px)
-    calc(4px - (var(--timeline-row-height) - var(--timeline-marker-size)) / 2);
+    calc(4px - (var(--timeline-row-height) - var(--timeline-marker-size, 10px)) / 2);
   inset-inline-start: calc(
-    (var(--timeline-marker-icon-size) - var(--timeline-connector-width)) / 2
+    (var(--timeline-marker-icon-size, 20px) - var(--timeline-connector-width, 1px)) / 2
   );
 
   &:where([data-complete]) {
-    background-color: var(--timeline-connector-color-complete);
+    background-color: var(--timeline-connector-color-complete, var(--color-kova-brand));
   }
 
   &:where([data-orientation="horizontal"]) {
     width: auto;
-    height: var(--timeline-connector-width);
-    inset-block: calc((var(--timeline-row-height) - var(--timeline-connector-width)) / 2) auto;
+    height: var(--timeline-connector-width, 1px);
+    inset-block: calc((var(--timeline-row-height) - var(--timeline-connector-width, 1px)) / 2) auto;
     inset-inline: calc(var(--timeline-marker-extent) + 4px) 4px;
   }
 
@@ -149,14 +154,14 @@
 .TimelineTitle {
   align-self: center;
   margin: 0;
-  color: var(--color-text);
+  color: var(--text-color-kova-default);
   font-size: var(--font-text-sm-size);
   font-weight: var(--font-weight-medium);
   line-height: var(--font-text-sm-line-height);
 }
 
 .TimelineTime {
-  color: var(--color-text-tertiary);
+  color: var(--text-color-kova-subtle);
   font-size: var(--font-text-xs-size);
   font-variant-numeric: tabular-nums;
   line-height: var(--font-text-xs-line-height);
@@ -164,7 +169,7 @@
 
 .TimelineDescription {
   margin: spacing(1) 0 0;
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
   font-size: var(--font-text-sm-size);
   line-height: var(--font-text-sm-line-height);
 }

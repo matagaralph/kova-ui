@@ -1,5 +1,5 @@
 .NavList {
-  color: var(--color-text);
+  color: var(--text-color-kova-default);
   font-size: var(--font-text-sm-size);
   line-height: var(--font-text-sm-line-height);
 }
@@ -47,26 +47,26 @@
   align-items: center;
   gap: spacing(2);
   width: 100%;
-  min-height: var(--control-size-lg);
+  min-height: spacing(9);
   padding: spacing(2);
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: radius(md);
   background: transparent;
-  color: var(--color-text);
+  color: var(--text-color-kova-default);
   cursor: pointer;
   font: inherit;
   padding-inline-start: calc(spacing(2) + var(--subitem-depth) * spacing(4));
   text-align: start;
   text-decoration: none;
-  transition: background-color var(--transition-duration-basic) var(--transition-ease-basic);
+  transition: background-color 150ms ease;
 
   @mixin hover {
-    background-color: var(--color-background-primary-ghost-hover);
-    color: var(--color-text);
+    background-color: var(--color-kova-tint);
+    color: var(--text-color-kova-default);
   }
 
   &:active {
-    background-color: var(--color-background-primary-ghost-active);
+    background-color: var(--color-kova-fill);
   }
 
   &:focus {
@@ -74,28 +74,28 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-ring);
+    outline: 2px solid var(--color-kova-brand);
     outline-offset: -2px;
   }
 
   .Item[data-active] > &,
   .Item[data-active] > * > & {
-    background-color: var(--color-background-primary-soft-alpha);
+    background-color: alpha(var(--color-kova-contrast), 7%);
     font-weight: var(--font-weight-semibold);
   }
 
   .Item[data-inactive] > & {
-    color: var(--color-text-secondary);
+    color: var(--text-color-kova-subtle);
     cursor: not-allowed;
 
     @mixin hover {
       background-color: transparent;
-      color: var(--color-text-secondary);
+      color: var(--text-color-kova-subtle);
     }
   }
 
   &.HasTrailingAction {
-    padding-inline-end: calc(var(--control-size-sm) + spacing(2));
+    padding-inline-end: calc(spacing(7) + spacing(2));
   }
 }
 
@@ -118,11 +118,11 @@
 }
 
 .Description {
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
   font-weight: var(--font-weight-normal);
 
   &[data-variant="inline"] {
-    color: var(--color-text-tertiary);
+    color: var(--text-color-kova-subtle);
   }
 
   /* Starts from zero and takes only the space the label leaves, so the label never wraps for it */
@@ -140,11 +140,11 @@
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
 
   & svg {
-    width: var(--control-icon-size-md);
-    height: var(--control-icon-size-md);
+    width: spacing(4.5);
+    height: spacing(4.5);
   }
 
   .Item[data-has-description] & {
@@ -159,10 +159,10 @@
 
 .ExpandIcon {
   flex-shrink: 0;
-  width: var(--control-icon-size-sm);
-  height: var(--control-icon-size-sm);
-  color: var(--color-text-secondary);
-  transition: transform var(--transition-duration-basic) var(--transition-ease-basic);
+  width: spacing(4);
+  height: spacing(4);
+  color: var(--text-color-kova-subtle);
+  transition: transform 150ms ease;
 
   [aria-expanded="true"] > & {
     transform: rotate(180deg);
@@ -175,36 +175,36 @@
   flex-shrink: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: radius(sm);
   background: transparent;
-  color: var(--color-text-caution);
+  color: var(--text-color-kova-badge-orange-subtle);
   cursor: help;
 
   & svg {
-    width: var(--control-icon-size-md);
-    height: var(--control-icon-size-md);
+    width: spacing(4.5);
+    height: spacing(4.5);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-ring);
+    outline: 2px solid var(--color-kova-brand);
     outline-offset: 2px;
   }
 }
 
 .TrailingAction {
   position: absolute;
-  top: calc((var(--control-size-lg) - var(--control-size-sm)) / 2);
+  top: calc((spacing(9) - spacing(7)) / 2);
   right: spacing(1);
   display: flex;
 }
 
 .TrailingActionButton {
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
 }
 
 .Divider {
   height: 1px;
-  background: var(--color-border);
+  background: var(--color-kova-line);
   list-style: none;
   margin-block: spacing(2);
 
@@ -223,15 +223,15 @@
   padding: spacing(1.5) spacing(2);
 
   &[data-variant="filled"] {
-    border-radius: var(--radius-md);
-    background: var(--color-background-primary-soft-alpha);
+    border-radius: radius(md);
+    background: alpha(var(--color-kova-contrast), 7%);
     margin-block-end: spacing(1);
   }
 }
 
 .GroupHeading {
   margin: 0;
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
   font-size: var(--font-text-sm-size);
   font-weight: var(--font-weight-semibold);
   line-height: var(--font-text-sm-line-height);
@@ -241,12 +241,12 @@
     text-decoration: none;
 
     @mixin hover {
-      color: var(--color-text);
+      color: var(--text-color-kova-default);
       text-decoration: underline;
     }
   }
 }
 
 .GroupAuxiliaryText {
-  color: var(--color-text-tertiary);
+  color: var(--text-color-kova-subtle);
 }

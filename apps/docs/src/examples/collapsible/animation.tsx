@@ -25,7 +25,7 @@ function Example() {
           </ul>
         </Collapsible.Panel>
       </Collapsible>
-      <p className="text-sm text-secondary">{status}</p>
+      <p className="text-sm text-kova-subtle">{status}</p>
     </div>
   )
 }

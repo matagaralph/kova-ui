@@ -24,7 +24,7 @@ function Example() {
           </Button>
         ))}
       </div>
-      <p className="text-sm text-secondary">Showing the {resolvedTheme} theme.</p>
+      <p className="text-sm text-kova-subtle">Showing the {resolvedTheme} theme.</p>
     </div>
   )
 }

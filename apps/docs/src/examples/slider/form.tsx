@@ -27,7 +27,7 @@ function Example() {
       <Button type="submit" size="sm">
         Save
       </Button>
-      {saved && <p className="text-sm text-secondary">Saved a daily goal of {saved} min</p>}
+      {saved && <p className="text-sm text-kova-subtle">Saved a daily goal of {saved} min</p>}
     </form>
   )
 }

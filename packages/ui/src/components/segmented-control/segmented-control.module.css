@@ -1,20 +1,18 @@
 .SegmentedControl {
-  --segmented-control-option-radius: calc(
-    var(--segmented-control-radius) - var(--segmented-control-option-highlight-gutter) / 2
-  );
+  --segmented-control-option-radius: calc(var(--segmented-control-radius) - 4px / 2);
 
   position: relative;
   overflow: auto;
   display: inline-flex;
   flex-wrap: nowrap;
-  gap: var(--segmented-control-gap);
+  gap: 0;
   height: var(--segmented-control-size);
-  padding: var(--segmented-control-gutter);
+  padding: 0;
   border-radius: var(--segmented-control-radius);
-  background: var(--segmented-control-background);
-  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+  background: var(--segmented-control-background, var(--color-kova-recessed));
+  box-shadow: inset 0 0 0 1px var(--color-kova-interact);
   font-size: var(--segmented-control-font-size);
-  font-weight: var(--segmented-control-font-weight);
+  font-weight: var(--font-weight-normal);
   -ms-overflow-style: none;
   scrollbar-width: none;
   /* Remove inline-flex baseline gap */
@@ -42,101 +40,101 @@
     Sizes
   ============================================= */
   &:where([data-size="3xs"]) {
-    --segmented-control-size: var(--control-size-3xs);
-    --segmented-control-font-size: var(--control-font-size-sm);
-    --segmented-control-radius: var(--radius-md);
-    --segmented-control-option-gutter: var(--control-gutter-xs);
+    --segmented-control-size: spacing(5.5);
+    --segmented-control-font-size: var(--font-text-xs-size);
+    --segmented-control-radius: radius(md);
+    --segmented-control-option-gutter: spacing(2);
   }
 
   &:where([data-size="2xs"]) {
-    --segmented-control-size: var(--control-size-2xs);
-    --segmented-control-font-size: var(--control-font-size-sm);
-    --segmented-control-radius: var(--radius-md);
-    --segmented-control-option-gutter: var(--control-gutter-xs);
+    --segmented-control-size: spacing(6);
+    --segmented-control-font-size: var(--font-text-xs-size);
+    --segmented-control-radius: radius(md);
+    --segmented-control-option-gutter: spacing(2);
   }
 
   &:where([data-size="xs"]) {
-    --segmented-control-size: var(--control-size-xs);
-    --segmented-control-font-size: var(--control-font-size-md);
-    --segmented-control-radius: var(--radius-md);
-    --segmented-control-option-gutter: var(--control-gutter-xs);
+    --segmented-control-size: spacing(6.5);
+    --segmented-control-font-size: var(--font-text-sm-size);
+    --segmented-control-radius: radius(md);
+    --segmented-control-option-gutter: spacing(2);
   }
 
   &:where([data-size="sm"]) {
-    --segmented-control-size: var(--control-size-sm);
-    --segmented-control-font-size: var(--control-font-size-md);
-    --segmented-control-radius: var(--radius-md);
-    --segmented-control-option-gutter: var(--control-gutter-sm);
+    --segmented-control-size: spacing(7);
+    --segmented-control-font-size: var(--font-text-sm-size);
+    --segmented-control-radius: radius(md);
+    --segmented-control-option-gutter: spacing(2.5);
   }
 
   &:where([data-size="md"]) {
-    --segmented-control-size: var(--control-size-md);
-    --segmented-control-font-size: var(--control-font-size-md);
-    --segmented-control-radius: var(--radius-md);
-    --segmented-control-option-gutter: var(--control-gutter-md);
+    --segmented-control-size: spacing(8);
+    --segmented-control-font-size: var(--font-text-sm-size);
+    --segmented-control-radius: radius(md);
+    --segmented-control-option-gutter: spacing(3);
   }
 
   &:where([data-size="lg"]) {
-    --segmented-control-size: var(--control-size-lg);
-    --segmented-control-font-size: var(--control-font-size-md);
-    --segmented-control-radius: var(--radius-md);
-    --segmented-control-option-gutter: var(--control-gutter-md);
+    --segmented-control-size: spacing(9);
+    --segmented-control-font-size: var(--font-text-sm-size);
+    --segmented-control-radius: radius(md);
+    --segmented-control-option-gutter: spacing(3);
   }
 
   &:where([data-size="xl"]) {
-    --segmented-control-size: var(--control-size-xl);
-    --segmented-control-font-size: var(--control-font-size-md);
-    --segmented-control-radius: var(--radius-md);
-    --segmented-control-option-gutter: var(--control-gutter-lg);
+    --segmented-control-size: spacing(10);
+    --segmented-control-font-size: var(--font-text-sm-size);
+    --segmented-control-radius: radius(md);
+    --segmented-control-option-gutter: spacing(3.5);
   }
 
   &:where([data-size="2xl"]) {
-    --segmented-control-size: var(--control-size-2xl);
-    --segmented-control-font-size: var(--control-font-size-lg);
-    --segmented-control-radius: var(--radius-md);
-    --segmented-control-option-gutter: var(--control-gutter-xl);
+    --segmented-control-size: spacing(11);
+    --segmented-control-font-size: var(--font-text-md-size);
+    --segmented-control-radius: radius(md);
+    --segmented-control-option-gutter: spacing(4);
   }
 
   &:where([data-size="3xl"]) {
-    --segmented-control-size: var(--control-size-3xl);
-    --segmented-control-font-size: var(--control-font-size-lg);
-    --segmented-control-radius: var(--radius-md);
-    --segmented-control-option-gutter: var(--control-gutter-xl);
+    --segmented-control-size: spacing(12);
+    --segmented-control-font-size: var(--font-text-md-size);
+    --segmented-control-radius: radius(md);
+    --segmented-control-option-gutter: spacing(4);
   }
 
   /* =============================================
     Gutter sizes
   ============================================= */
   &:where([data-gutter-size="2xs"]) {
-    --segmented-control-option-gutter: var(--control-gutter-2xs);
+    --segmented-control-option-gutter: spacing(1.5);
   }
 
   &:where([data-gutter-size="xs"]) {
-    --segmented-control-option-gutter: var(--control-gutter-xs);
+    --segmented-control-option-gutter: spacing(2);
   }
 
   &:where([data-gutter-size="sm"]) {
-    --segmented-control-option-gutter: var(--control-gutter-sm);
+    --segmented-control-option-gutter: spacing(2.5);
   }
 
   &:where([data-gutter-size="md"]) {
-    --segmented-control-option-gutter: var(--control-gutter-md);
+    --segmented-control-option-gutter: spacing(3);
   }
 
   &:where([data-gutter-size="lg"]) {
-    --segmented-control-option-gutter: var(--control-gutter-lg);
+    --segmented-control-option-gutter: spacing(3.5);
   }
 
   &:where([data-gutter-size="xl"]) {
-    --segmented-control-option-gutter: var(--control-gutter-xl);
+    --segmented-control-option-gutter: spacing(4);
   }
 
   /* =============================================
     Pill
   ============================================= */
   &:where([data-pill]) {
-    --segmented-control-radius: var(--radius-full);
-    --segmented-control-option-radius: var(--radius-full);
+    --segmented-control-radius: 9999px;
+    --segmented-control-option-radius: 9999px;
   }
 }
 
@@ -147,13 +145,13 @@
   border-radius: var(--segmented-control-radius);
   margin: 0;
   background: transparent;
-  color: var(--color-text);
+  color: var(--text-color-kova-default);
   cursor: pointer;
   font: inherit;
   line-height: 1;
-  transition-duration: var(--transition-duration-basic);
+  transition-duration: 150ms;
   transition-property: opacity, background-color, color;
-  transition-timing-function: var(--transition-ease-basic);
+  transition-timing-function: ease;
 
   &:focus {
     outline: 0;
@@ -164,7 +162,7 @@
   }
 
   :where(.SegmentedControl[data-pill]) & {
-    padding: 0 calc(var(--segmented-control-option-gutter) * var(--control-gutter-pill-scaling));
+    padding: 0 calc(var(--segmented-control-option-gutter) * 1.33);
   }
 
   /* Icon-only options are square */
@@ -174,22 +172,22 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-ring);
+    outline: 2px solid var(--color-kova-brand);
     outline-offset: -1px;
   }
 
   /* Hover and pressed background, inset from the track */
   &::before {
     position: absolute;
-    inset: var(--segmented-control-option-highlight-gutter);
+    inset: 4px;
     border-radius: var(--segmented-control-option-radius);
-    background: var(--segmented-control-option-highlight-background-color);
+    background: var(--segmented-control-option-highlight-background-color, var(--color-kova-tint));
     content: "";
     opacity: 0;
     pointer-events: none;
-    transition-duration: var(--transition-duration-basic);
+    transition-duration: 150ms;
     transition-property: opacity, background-color;
-    transition-timing-function: var(--transition-ease-basic);
+    transition-timing-function: ease;
   }
 
   /* Divider between options, hidden next to the selected option */
@@ -199,7 +197,7 @@
     right: 0;
     bottom: 8px;
     width: 1px;
-    background: var(--color-border-strong);
+    background: var(--color-kova-interact);
     content: "";
     pointer-events: none;
   }
@@ -211,9 +209,9 @@
 
   svg {
     display: block;
-    width: var(--control-icon-size-sm);
-    height: var(--control-icon-size-sm);
-    color: var(--color-text-secondary);
+    width: spacing(4);
+    height: spacing(4);
+    color: var(--text-color-kova-subtle);
   }
 
   &:not([data-checked]):where(:not([data-disabled])) {
@@ -224,7 +222,7 @@
     }
 
     &:active::before {
-      background: var(--color-fill);
+      background: var(--color-kova-fill);
       opacity: 1;
     }
   }
@@ -270,16 +268,16 @@
   left: var(--segmented-control-indicator-left);
   width: var(--segmented-control-indicator-width);
   height: var(--segmented-control-indicator-height);
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid var(--color-kova-interact);
   border-radius: var(--segmented-control-radius);
-  background: var(--segmented-control-thumb-background);
-  box-shadow: var(--segmented-control-thumb-shadow);
+  background: var(--segmented-control-thumb-background, var(--color-kova-base));
+  box-shadow: var(--segmented-control-thumb-shadow, none);
   pointer-events: none;
   transition:
-    left 300ms var(--cubic-enter),
-    top 300ms var(--cubic-enter),
-    width 300ms var(--cubic-enter),
-    height 300ms var(--cubic-enter);
+    left 300ms var(--ease-kova-enter),
+    top 300ms var(--ease-kova-enter),
+    width 300ms var(--ease-kova-enter),
+    height 300ms var(--ease-kova-enter);
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;

@@ -41,7 +41,7 @@ function Example() {
           )}
         </AlertDialog.Content>
       </AlertDialog>
-      <span className="text-sm text-secondary">Status: {status}</span>
+      <span className="text-sm text-kova-subtle">Status: {status}</span>
     </div>
   )
 }

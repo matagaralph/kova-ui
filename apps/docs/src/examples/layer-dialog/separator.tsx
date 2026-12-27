@@ -14,7 +14,7 @@ function Example() {
             <strong>Meaning:</strong> family, household.
           </p>
           <LayerDialog.Separator />
-          <p className="text-secondary">
+          <p className="text-kova-subtle">
             Example: Mhuri yangu inogara kuHarare. My family lives in Harare.
           </p>
         </LayerDialog.Body>

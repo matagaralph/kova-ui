@@ -1,7 +1,7 @@
 .Textarea {
   --textarea-line-height: 20px;
   --textarea-font-weight: var(--font-weight-normal);
-  --textarea-color: var(--color-text);
+  --textarea-color: var(--text-color-kova-default);
   --textarea-gutter-y: calc(0.5 * calc(var(--textarea-base-height) - var(--textarea-line-height)));
   --textarea-min-height: calc(
     (var(--textarea-gutter-y) * 2) + (var(--textarea-line-height) * var(--textarea-min-rows))
@@ -14,94 +14,94 @@
   /* Sizes */
   /* ============================================ */
   &:where([data-size="3xs"]) {
-    --textarea-base-height: var(--control-size-3xs);
-    --textarea-font-size: var(--control-font-size-sm);
-    --textarea-radius: var(--control-radius-sm);
-    --textarea-gutter-x: var(--control-gutter-xs);
+    --textarea-base-height: spacing(5.5);
+    --textarea-font-size: var(--font-text-xs-size);
+    --textarea-radius: radius(sm);
+    --textarea-gutter-x: spacing(2);
   }
 
   &:where([data-size="2xs"]) {
-    --textarea-base-height: var(--control-size-2xs);
-    --textarea-font-size: var(--control-font-size-sm);
-    --textarea-radius: var(--control-radius-sm);
-    --textarea-gutter-x: var(--control-gutter-xs);
+    --textarea-base-height: spacing(6);
+    --textarea-font-size: var(--font-text-xs-size);
+    --textarea-radius: radius(sm);
+    --textarea-gutter-x: spacing(2);
   }
 
   &:where([data-size="xs"]) {
-    --textarea-base-height: var(--control-size-xs);
-    --textarea-font-size: var(--control-font-size-md);
-    --textarea-radius: var(--control-radius-sm);
-    --textarea-gutter-x: var(--control-gutter-xs);
+    --textarea-base-height: spacing(6.5);
+    --textarea-font-size: var(--font-text-sm-size);
+    --textarea-radius: radius(sm);
+    --textarea-gutter-x: spacing(2);
   }
 
   &:where([data-size="sm"]) {
-    --textarea-base-height: var(--control-size-sm);
-    --textarea-font-size: var(--control-font-size-md);
-    --textarea-radius: var(--control-radius-md);
-    --textarea-gutter-x: var(--control-gutter-sm);
+    --textarea-base-height: spacing(7);
+    --textarea-font-size: var(--font-text-sm-size);
+    --textarea-radius: radius(md);
+    --textarea-gutter-x: spacing(2.5);
   }
 
   /* ("md" is applied by default, set above) */
   &:where([data-size="md"]) {
-    --textarea-base-height: var(--control-size-md);
-    --textarea-font-size: var(--control-font-size-md);
-    --textarea-radius: var(--control-radius-md);
-    --textarea-gutter-x: var(--control-gutter-md);
+    --textarea-base-height: spacing(8);
+    --textarea-font-size: var(--font-text-sm-size);
+    --textarea-radius: radius(md);
+    --textarea-gutter-x: spacing(3);
   }
 
   &:where([data-size="lg"]) {
-    --textarea-base-height: var(--control-size-lg);
-    --textarea-font-size: var(--control-font-size-md);
-    --textarea-radius: var(--control-radius-md);
-    --textarea-gutter-x: var(--control-gutter-md);
+    --textarea-base-height: spacing(9);
+    --textarea-font-size: var(--font-text-sm-size);
+    --textarea-radius: radius(md);
+    --textarea-gutter-x: spacing(3);
   }
 
   &:where([data-size="xl"]) {
-    --textarea-base-height: var(--control-size-xl);
-    --textarea-font-size: var(--control-font-size-lg);
-    --textarea-radius: var(--control-radius-lg);
-    --textarea-gutter-x: var(--control-gutter-lg);
+    --textarea-base-height: spacing(10);
+    --textarea-font-size: var(--font-text-md-size);
+    --textarea-radius: radius(lg);
+    --textarea-gutter-x: spacing(3.5);
   }
 
   &:where([data-size="2xl"]) {
-    --textarea-base-height: var(--control-size-2xl);
-    --textarea-font-size: var(--control-font-size-lg);
-    --textarea-radius: var(--control-radius-xl);
-    --textarea-gutter-x: var(--control-gutter-xl);
+    --textarea-base-height: spacing(11);
+    --textarea-font-size: var(--font-text-md-size);
+    --textarea-radius: radius(lg);
+    --textarea-gutter-x: spacing(4);
   }
 
   &:where([data-size="3xl"]) {
-    --textarea-base-height: var(--control-size-3xl);
-    --textarea-font-size: var(--control-font-size-lg);
-    --textarea-radius: var(--control-radius-xl);
-    --textarea-gutter-x: var(--control-gutter-xl);
+    --textarea-base-height: spacing(12);
+    --textarea-font-size: var(--font-text-md-size);
+    --textarea-radius: radius(lg);
+    --textarea-gutter-x: spacing(4);
   }
 
   /* ============================================ */
   /* Gutter sizes */
   /* ============================================ */
   &:where([data-gutter-size="2xs"]) {
-    --textarea-gutter-x: var(--control-gutter-2xs);
+    --textarea-gutter-x: spacing(1.5);
   }
 
   &:where([data-gutter-size="xs"]) {
-    --textarea-gutter-x: var(--control-gutter-xs);
+    --textarea-gutter-x: spacing(2);
   }
 
   &:where([data-gutter-size="sm"]) {
-    --textarea-gutter-x: var(--control-gutter-sm);
+    --textarea-gutter-x: spacing(2.5);
   }
 
   &:where([data-gutter-size="md"]) {
-    --textarea-gutter-x: var(--control-gutter-md);
+    --textarea-gutter-x: spacing(3);
   }
 
   &:where([data-gutter-size="lg"]) {
-    --textarea-gutter-x: var(--control-gutter-lg);
+    --textarea-gutter-x: spacing(3.5);
   }
 
   &:where([data-gutter-size="xl"]) {
-    --textarea-gutter-x: var(--control-gutter-xl);
+    --textarea-gutter-x: spacing(4);
   }
 
   display: block;
@@ -123,9 +123,9 @@
   font-weight: var(--textarea-font-weight);
   line-height: var(--textarea-line-height);
   resize: none;
-  transition-duration: var(--transition-duration-basic);
+  transition-duration: 150ms;
   transition-property: color, box-shadow, background-color;
-  transition-timing-function: var(--transition-ease-basic);
+  transition-timing-function: ease;
 
   &:focus {
     outline: 0;
@@ -135,19 +135,20 @@
     Outline variant
   ============================================= */
   &:where([data-variant="outline"]) {
-    box-shadow: 0 0 0 1px var(--input-outline-border-color) inset;
+    box-shadow: 0 0 0 1px var(--input-outline-border-color, var(--color-kova-line)) inset;
 
     &:not([data-disabled]) {
       @mixin hover {
-        box-shadow: 0 0 0 1px var(--input-outline-border-color-hover) inset;
+        box-shadow: 0 0 0 1px alpha(var(--color-kova-focus), 25%) inset;
       }
 
       &:focus {
-        box-shadow: 0 0 0 1px var(--input-outline-border-color-focus) inset;
+        box-shadow: 0 0 0 1px
+          var(--input-outline-border-color-focus, alpha(var(--color-kova-focus), 50%)) inset;
       }
 
       &[aria-invalid="true"] {
-        box-shadow: 0 0 0 1px var(--input-border-color-invalid) inset;
+        box-shadow: 0 0 0 1px var(--input-border-color-invalid, var(--color-kova-danger)) inset;
       }
     }
   }
@@ -156,21 +157,21 @@
     Soft variant
   ============================================= */
   &:where([data-variant="soft"]) {
-    background-color: var(--input-soft-background-color);
+    background-color: var(--input-soft-background-color, alpha(var(--color-kova-contrast), 7%));
 
     &:not([data-disabled]) {
       &:focus {
-        box-shadow: 0 0 0 1px var(--input-soft-border-color-focus) inset;
+        box-shadow: 0 0 0 1px alpha(var(--color-kova-focus), 50%) inset;
       }
 
       &[aria-invalid="true"] {
-        box-shadow: 0 0 0 1px var(--input-border-color-invalid) inset;
+        box-shadow: 0 0 0 1px var(--input-border-color-invalid, var(--color-kova-danger)) inset;
       }
     }
   }
 
   &[aria-invalid="true"]::selection {
-    background-color: var(--color-danger-tint);
+    background-color: var(--color-kova-danger-tint);
   }
 
   &[data-disabled] {
@@ -179,7 +180,7 @@
   }
 
   &::placeholder {
-    color: var(--input-placeholder-text-color);
+    color: var(--text-color-kova-placeholder);
     /* Normalize placeholder coloring across browsers. Firefox specifically uses `opacity` instead of a different `color`. */
     opacity: 1;
   }
@@ -193,8 +194,8 @@
   &:-webkit-autofill,
   &:-webkit-autofill:focus,
   &:-webkit-autofill:hover {
-    color: var(--color-text) !important;
-    -webkit-text-fill-color: var(--color-text) !important;
+    color: var(--text-color-kova-default) !important;
+    -webkit-text-fill-color: var(--text-color-kova-default) !important;
     /* Prevent all color changes by delaying their effect for a very long time */
     /* We cannot beat the specificity of user-agent stylesheet declarations, so we must delay them. */
     transition:
@@ -206,8 +207,8 @@
   &:-webkit-autofill-and-obscured,
   &:-webkit-autofill-strong-password,
   &:-webkit-autofill-strong-password-viewable {
-    color: var(--color-text) !important;
-    -webkit-text-fill-color: var(--color-text) !important;
+    color: var(--text-color-kova-default) !important;
+    -webkit-text-fill-color: var(--text-color-kova-default) !important;
     transition:
       background-color 0s 50000s,
       box-shadow 0s 50000s,

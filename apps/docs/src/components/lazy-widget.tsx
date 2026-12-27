@@ -23,7 +23,7 @@ export function lazyWidget<P extends object>(
         <ErrorBoundary
           fallback={(error) => <ErrorNotice title={`${title} failed`} error={error} />}
         >
-          <Suspense fallback={<p className="text-fd-muted-foreground text-sm">Loading…</p>}>
+          <Suspense fallback={<p className="text-sm text-fd-muted-foreground">Loading…</p>}>
             <Widget {...props} />
           </Suspense>
         </ErrorBoundary>

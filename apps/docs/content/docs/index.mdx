@@ -8,12 +8,12 @@ AmaShona is an open platform preserving the Shona language, culture and knowledg
 - **Design tokens** for color, type, spacing, radius, shadow and motion, as CSS variables that switch between light and dark.
 - **Tailwind 4**, set up with the same tokens, so utility classes and components never drift apart.
 - **Components** with keyboard support, focus management and ARIA built in.
-- **Brand inputs**, a handful of `--kova-*` variables that rebrand every component at once.
+- **Brand tokens**, two or three `--color-kova-*` variables that rebrand every component at once.
 
 ## Principles
 
 - **Accessible by default.** Every control has a name, a visible focus ring and a keyboard path that follow the [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/). You shouldn't need to add ARIA to get there. Text tokens reach 4.5:1 on the surfaces and fills they're paired with, and focus rings 3:1, in light and dark mode, and a test checks every pair. A brand color you set is yours to check.
-- **Tokens, not values.** Components read semantic tokens like `--color-text-secondary`, never raw color values, so themes and dark mode reach everything.
+- **Tokens, not values.** Components read semantic tokens like `--text-color-kova-subtle`, never raw color values, so themes and dark mode reach everything.
 - **Few dependencies.** Heavier pieces, like Markdown rendering, live in their own package.
 - **Composable over configurable.** Components are made of parts you arrange, rather than one component with dozens of props.
 

@@ -46,7 +46,7 @@ function Example() {
           </Command>
         </Dialog.Content>
       </Dialog>
-      <p className="m-0 text-sm text-secondary" role="status">
+      <p className="m-0 text-sm text-kova-subtle" role="status">
         {ran ? `Ran ${ran}` : "Press the button, or Ctrl+K or ⌘K."}
       </p>
     </div>

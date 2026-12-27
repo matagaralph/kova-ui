@@ -1,11 +1,9 @@
 import iconsIndex from "../../../../packages/icons/src/index.tsx?raw"
-import brandCss from "../../../../packages/ui/src/styles/variables-brand.css?raw"
-import componentsCss from "../../../../packages/ui/src/styles/variables-components.css?raw"
-import primitiveCss from "../../../../packages/ui/src/styles/variables-primitive.css?raw"
-import semanticCss from "../../../../packages/ui/src/styles/variables-semantic.css?raw"
+import tokensCss from "../../../../packages/ui/src/styles/tokens.css?raw"
+import typographyCss from "../../../../packages/ui/src/styles/typography.css?raw"
 
 export type Token = {
-  /** The custom property, like `--color-neutral-100` */
+  /** The custom property, like `--color-kova-base` */
   name: string
   /** The value as written. With `light-dark()`, `light` and `dark` hold each side */
   value: string
@@ -45,51 +43,24 @@ function parseTokens(css: string, firstGroup: string): TokenGroup[] {
     }
     const name = match[2]
     const value = match[3]?.replace(/\s+/g, " ").replace(/\( /g, "(").replace(/ \)/g, ")").trim()
-    if (!name || !value || name.startsWith("--tw-")) continue
+    if (!name || !value) continue
     if (groups.length === 0) groups.push({ title: firstGroup, tokens: [] })
     groups[groups.length - 1]?.tokens.push({ name, value, ...splitLightDark(value) })
   }
   return groups.filter((group) => group.tokens.length > 0)
 }
 
-export const primitiveTokens = parseTokens(primitiveCss, "Primitives")
-export const semanticTokens = parseTokens(semanticCss, "Semantic")
-export const componentTokens = parseTokens(componentsCss, "Components")
-export const brandTokens = parseTokens(brandCss, "Brand")
-
-export const tokenSources = {
-  primitive: primitiveTokens,
-  semantic: semanticTokens,
-  components: componentTokens,
-  brand: brandTokens,
-} satisfies Record<string, TokenGroup[]>
-
-export type TokenSource = keyof typeof tokenSources
-
-const PALETTE_GROUPS = [
-  "Neutral",
-  "Kova neutral",
-  "Alpha transparency",
-  "Red",
-  "Orange",
-  "Yellow",
-  "Emerald",
-  "Teal",
-  "Blue",
-  "Purple",
-]
-
-/** The primitive color palettes, in display order */
-export const colorPalettes = PALETTE_GROUPS.flatMap((title) => {
-  const group = primitiveTokens.find((g) => g.title === title)
-  return group ? [group] : []
-})
+const tokenGroups = parseTokens(tokensCss, "Tokens")
+const FONT_GROUPS = ["Font families", "Font weights", "Typography"]
+const fontTokens = parseTokens(typographyCss, "Fonts")
+  .filter((group) => FONT_GROUPS.includes(group.title))
+  .flatMap((group) => group.tokens)
+  // `--font-weight-*: initial` clears Tailwind's weights
+  .filter((token) => token.value !== "initial")
 
 /** Whether a token holds a color, so it gets a swatch */
 export function isColorToken(token: Token) {
-  return (
-    /^--(color-|alpha-)/.test(token.name) || /-(color|background|border|fill)(-|$)/.test(token.name)
-  )
+  return /^--(text-)?color-/.test(token.name)
 }
 
 /** Every icon exported by `@kova-ui/icons`, alphabetically */
@@ -123,45 +94,12 @@ export function tokensToMarkdown(groups: TokenGroup[], headingLevel = 0) {
     .join("\n\n")
 }
 
-/** The design tokens page's filters, each with the stylesheet groups it shows */
+/** The design tokens page's filters: each group of `tokens.css`, then the fonts */
 export const tokenCategories = [
-  { id: "text", title: "Text colors", groups: [["semantic", "Text colors"]] },
-  {
-    id: "semantic",
-    title: "Semantic colors",
-    groups: [
-      ["brand", "Brand"],
-      ["semantic", "Surfaces"],
-      ["semantic", "Border colors"],
-      ["semantic", "Ring colors"],
-      ["semantic", "Primary colors"],
-      ["semantic", "Secondary colors"],
-      ["semantic", "Info colors"],
-      ["semantic", "Success colors"],
-      ["semantic", "Warning colors"],
-      ["semantic", "Caution colors"],
-      ["semantic", "Danger colors"],
-      ["semantic", "Discovery colors"],
-      ["semantic", "Disabled colors"],
-    ],
-  },
-  {
-    id: "fonts",
-    title: "Fonts",
-    groups: [
-      ["semantic", "Font families"],
-      ["semantic", "Font weights"],
-      ["semantic", "Typography"],
-    ],
-  },
-  { id: "radius", title: "Radius", groups: [["semantic", "Radius"]] },
-  { id: "shadows", title: "Shadows", groups: [["semantic", "Shadows"]] },
-  { id: "breakpoints", title: "Breakpoints", groups: [["semantic", "Breakpoints"]] },
-  { id: "motion", title: "Motion", groups: [["semantic", "Motion"]] },
-].map(({ groups, ...category }) => ({
-  ...category,
-  tokens: groups.flatMap(
-    ([source, title]) =>
-      tokenSources[source as TokenSource].find((group) => group.title === title)?.tokens ?? [],
-  ),
-}))
+  ...tokenGroups.map(({ title, tokens }) => ({
+    id: title.toLowerCase().replace(/ /g, "-"),
+    title,
+    tokens,
+  })),
+  { id: "fonts", title: "Fonts", tokens: fontTokens },
+]

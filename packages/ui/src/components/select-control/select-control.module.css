@@ -15,12 +15,12 @@
   cursor: pointer;
   font-family: inherit;
   font-size: var(--select-control-font-size);
-  font-weight: var(--select-control-font-weight);
+  font-weight: var(--select-control-font-weight, var(--font-weight-medium));
   line-height: var(--font-text-md-line-height);
   text-align: start;
-  transition-duration: var(--transition-duration-basic);
+  transition-duration: 150ms;
   transition-property: color;
-  transition-timing-function: var(--transition-ease-basic);
+  transition-timing-function: ease;
   user-select: none;
   white-space: nowrap;
 
@@ -39,9 +39,9 @@
     display: block;
     border-radius: inherit;
     content: "";
-    transition-duration: var(--transition-duration-basic);
+    transition-duration: 150ms;
     transition-property: opacity, background-color, transform, box-shadow, border-color;
-    transition-timing-function: var(--transition-ease-basic);
+    transition-timing-function: ease;
     /* Composite layer seems required in some cases to avoid visual artifacts. */
     will-change: transform;
   }
@@ -54,9 +54,9 @@
     border-radius: inherit;
     content: "";
     pointer-events: none;
-    transition-duration: var(--transition-duration-basic);
+    transition-duration: 150ms;
     transition-property: transform;
-    transition-timing-function: var(--transition-ease-basic);
+    transition-timing-function: ease;
     /* Composite layer seems required in some cases to avoid visual artifacts. */
     will-change: transform;
   }
@@ -67,7 +67,7 @@
 
   &:focus-visible {
     &::after {
-      outline: 2px solid var(--button-ring-color, var(--color-ring));
+      outline: 2px solid var(--button-ring-color, var(--color-kova-brand));
       outline-offset: var(--select-control-ring-offset, 2px);
     }
   }
@@ -77,12 +77,12 @@
   ============================================= */
   &:where([data-size="3xs"]),
   &:where([data-size="3xs"]) + .SelectControlClear {
-    --select-control-size: var(--control-size-3xs);
-    --select-control-gutter: var(--control-gutter-2xs);
-    --select-control-font-size: var(--control-font-size-sm);
+    --select-control-size: spacing(5.5);
+    --select-control-gutter: spacing(1.5);
+    --select-control-font-size: var(--font-text-xs-size);
     --select-control-gap: 4px;
-    --select-control-radius: var(--control-radius-sm);
-    --start-icon-size: var(--control-icon-size-xs);
+    --select-control-radius: radius(sm);
+    --start-icon-size: spacing(3.5);
     --start-icon-offset: 0px;
     --start-icon-pill-offset: 0px;
     --clear-size: 14px;
@@ -103,12 +103,12 @@
 
   &:where([data-size="2xs"]),
   &:where([data-size="2xs"]) + .SelectControlClear {
-    --select-control-size: var(--control-size-2xs);
-    --select-control-gutter: var(--control-gutter-xs);
-    --select-control-font-size: var(--control-font-size-sm);
+    --select-control-size: spacing(6);
+    --select-control-gutter: spacing(2);
+    --select-control-font-size: var(--font-text-xs-size);
     --select-control-gap: 6px;
-    --select-control-radius: var(--control-radius-sm);
-    --start-icon-size: var(--control-icon-size-sm);
+    --select-control-radius: radius(sm);
+    --start-icon-size: spacing(4);
     --start-icon-offset: 0px;
     --start-icon-pill-offset: -1px;
     --clear-size: 16px;
@@ -129,12 +129,12 @@
 
   &:where([data-size="xs"]),
   &:where([data-size="xs"]) + .SelectControlClear {
-    --select-control-size: var(--control-size-xs);
-    --select-control-gutter: var(--control-gutter-xs);
-    --select-control-font-size: var(--control-font-size-md);
+    --select-control-size: spacing(6.5);
+    --select-control-gutter: spacing(2);
+    --select-control-font-size: var(--font-text-sm-size);
     --select-control-gap: 6px;
-    --select-control-radius: var(--control-radius-sm);
-    --start-icon-size: var(--control-icon-size-sm);
+    --select-control-radius: radius(sm);
+    --start-icon-size: spacing(4);
     --start-icon-offset: -1px;
     --start-icon-pill-offset: -1px;
     --clear-size: 18px;
@@ -155,12 +155,12 @@
 
   &:where([data-size="sm"]),
   &:where([data-size="sm"]) + .SelectControlClear {
-    --select-control-size: var(--control-size-sm);
-    --select-control-gutter: var(--control-gutter-sm);
-    --select-control-font-size: var(--control-font-size-md);
+    --select-control-size: spacing(7);
+    --select-control-gutter: spacing(2.5);
+    --select-control-font-size: var(--font-text-sm-size);
     --select-control-gap: 8px;
-    --select-control-radius: var(--control-radius-sm);
-    --start-icon-size: var(--control-icon-size-sm);
+    --select-control-radius: radius(sm);
+    --start-icon-size: spacing(4);
     --start-icon-offset: -1px;
     --start-icon-pill-offset: -2px;
     --clear-size: 18px;
@@ -181,12 +181,12 @@
 
   &:where([data-size="md"]),
   &:where([data-size="md"]) + .SelectControlClear {
-    --select-control-size: var(--control-size-md);
-    --select-control-gutter: var(--control-gutter-md);
-    --select-control-font-size: var(--control-font-size-md);
+    --select-control-size: spacing(8);
+    --select-control-gutter: spacing(3);
+    --select-control-font-size: var(--font-text-sm-size);
     --select-control-gap: 8px;
-    --select-control-radius: var(--control-radius-md);
-    --start-icon-size: var(--control-icon-size-md);
+    --select-control-radius: radius(md);
+    --start-icon-size: spacing(4.5);
     --start-icon-offset: -1px;
     --start-icon-pill-offset: -4px;
     --clear-size: 22px;
@@ -207,12 +207,12 @@
 
   &:where([data-size="lg"]),
   &:where([data-size="lg"]) + .SelectControlClear {
-    --select-control-size: var(--control-size-lg);
-    --select-control-gutter: var(--control-gutter-md);
-    --select-control-font-size: var(--control-font-size-md);
+    --select-control-size: spacing(9);
+    --select-control-gutter: spacing(3);
+    --select-control-font-size: var(--font-text-sm-size);
     --select-control-gap: 8px;
-    --select-control-radius: var(--control-radius-md);
-    --start-icon-size: var(--control-icon-size-md);
+    --select-control-radius: radius(md);
+    --start-icon-size: spacing(4.5);
     --start-icon-offset: -2px;
     --start-icon-pill-offset: -4px;
     --clear-size: 22px;
@@ -233,12 +233,12 @@
 
   &:where([data-size="xl"]),
   &:where([data-size="xl"]) + .SelectControlClear {
-    --select-control-size: var(--control-size-xl);
-    --select-control-gutter: var(--control-gutter-lg);
-    --select-control-font-size: var(--control-font-size-md);
+    --select-control-size: spacing(10);
+    --select-control-gutter: spacing(3.5);
+    --select-control-font-size: var(--font-text-sm-size);
     --select-control-gap: 8px;
-    --select-control-radius: var(--control-radius-lg);
-    --start-icon-size: var(--control-icon-size-md);
+    --select-control-radius: radius(lg);
+    --start-icon-size: spacing(4.5);
     --start-icon-offset: -2px;
     --start-icon-pill-offset: -4px;
     --clear-size: 24px;
@@ -259,12 +259,12 @@
 
   &:where([data-size="2xl"]),
   &:where([data-size="2xl"]) + .SelectControlClear {
-    --select-control-size: var(--control-size-2xl);
-    --select-control-gutter: var(--control-gutter-lg);
-    --select-control-font-size: var(--control-font-size-lg);
+    --select-control-size: spacing(11);
+    --select-control-gutter: spacing(3.5);
+    --select-control-font-size: var(--font-text-md-size);
     --select-control-gap: 10px;
-    --select-control-radius: var(--control-radius-xl);
-    --start-icon-size: var(--control-icon-size-lg);
+    --select-control-radius: radius(lg);
+    --start-icon-size: spacing(5);
     --start-icon-offset: -2px;
     --start-icon-pill-offset: -4px;
     --clear-size: 24px;
@@ -285,12 +285,12 @@
 
   &:where([data-size="3xl"]),
   &:where([data-size="3xl"]) + .SelectControlClear {
-    --select-control-size: var(--control-size-3xl);
-    --select-control-gutter: var(--control-gutter-xl);
-    --select-control-font-size: var(--control-font-size-lg);
+    --select-control-size: spacing(12);
+    --select-control-gutter: spacing(4);
+    --select-control-font-size: var(--font-text-md-size);
     --select-control-gap: 10px;
-    --select-control-radius: var(--control-radius-xl);
-    --start-icon-size: var(--control-icon-size-lg);
+    --select-control-radius: radius(lg);
+    --start-icon-size: spacing(5);
     --start-icon-offset: -2px;
     --start-icon-pill-offset: -4px;
     --clear-size: 24px;
@@ -313,9 +313,9 @@
     Pill
   ============================================= */
   &:where([data-pill]) {
-    --select-control-radius: var(--radius-full);
+    --select-control-radius: 9999px;
 
-    padding: 0 calc(var(--select-control-gutter) * var(--control-gutter-pill-scaling));
+    padding: 0 calc(var(--select-control-gutter) * 1.33);
   }
 
   /* =============================================
@@ -335,7 +335,7 @@
     Ghost variant
   ============================================= */
   &[data-variant="ghost"] {
-    --select-control-background-color: var(--color-background-primary-ghost-hover);
+    --select-control-background-color: var(--color-kova-tint);
     --select-control-ring-offset: -1px;
 
     &::before {
@@ -361,7 +361,7 @@
 
       &:active {
         &::before {
-          --select-control-background-color: var(--color-background-primary-ghost-active);
+          --select-control-background-color: var(--color-kova-fill);
 
           opacity: 1;
           transform: scale(var(--scale));
@@ -376,14 +376,14 @@
         &::before {
           --select-control-background-color: transparent;
 
-          box-shadow: 0 0 0 1px var(--input-border-color-invalid) inset;
+          box-shadow: 0 0 0 1px var(--input-border-color-invalid, var(--color-kova-danger)) inset;
           opacity: 1;
           transform: scale(1);
         }
 
         @mixin hover {
           &::before {
-            --select-control-background-color: var(--color-background-primary-ghost-hover);
+            --select-control-background-color: var(--color-kova-tint);
           }
         }
       }
@@ -394,7 +394,7 @@
     Soft variant
   ============================================= */
   &[data-variant="soft"] {
-    --select-control-background-color: var(--color-background-primary-soft-alpha);
+    --select-control-background-color: alpha(var(--color-kova-contrast), 7%);
 
     &::before {
       background-color: var(--select-control-background-color);
@@ -402,20 +402,20 @@
 
     &:is([aria-expanded="true"], [data-open]) {
       &::before {
-        --select-control-background-color: var(--color-background-primary-soft-alpha-hover);
+        --select-control-background-color: alpha(var(--color-kova-contrast), 12%);
       }
     }
 
     &:where(:not([data-disabled])) {
       @mixin hover {
         &::before {
-          --select-control-background-color: var(--color-background-primary-soft-alpha-hover);
+          --select-control-background-color: alpha(var(--color-kova-contrast), 12%);
         }
       }
 
       &:active {
         &::before {
-          --select-control-background-color: var(--color-background-primary-soft-alpha-active);
+          --select-control-background-color: alpha(var(--color-kova-contrast), 16%);
         }
 
         &::before,
@@ -425,7 +425,7 @@
       }
 
       &[data-invalid]::before {
-        box-shadow: 0 0 0 1px var(--input-border-color-invalid) inset;
+        box-shadow: 0 0 0 1px var(--input-border-color-invalid, var(--color-kova-danger)) inset;
       }
     }
   }
@@ -434,7 +434,7 @@
     Outline variant
   ============================================= */
   &[data-variant="outline"] {
-    --select-control-border-color: var(--input-outline-border-color);
+    --select-control-border-color: var(--input-outline-border-color, var(--color-kova-line));
     --select-control-ring-offset: -1px;
 
     &::before {
@@ -443,12 +443,12 @@
     }
 
     &:is([aria-expanded="true"], [data-open]) {
-      --select-control-border-color: var(--input-outline-border-color-hover);
+      --select-control-border-color: alpha(var(--color-kova-focus), 25%);
     }
 
     &:where(:not([data-disabled])) {
       @mixin hover {
-        --select-control-border-color: var(--input-outline-border-color-hover);
+        --select-control-border-color: alpha(var(--color-kova-focus), 25%);
       }
 
       &:active {
@@ -459,7 +459,7 @@
       }
 
       &[data-invalid]::before {
-        --select-control-border-color: var(--input-border-color-invalid);
+        --select-control-border-color: var(--input-border-color-invalid, var(--color-kova-danger));
       }
     }
   }
@@ -468,7 +468,7 @@
     Invalid
   ============================================= */
   &:where([data-invalid]) {
-    --button-ring-color: var(--color-ring-danger);
+    --button-ring-color: var(--color-kova-danger);
   }
 
   /* =============================================
@@ -490,7 +490,7 @@
     Placeholder, while nothing is selected
   ============================================= */
   &[data-placeholder] {
-    color: var(--input-placeholder-text-color);
+    color: var(--text-color-kova-placeholder);
   }
 
   /* =============================================
@@ -498,14 +498,14 @@
   ============================================= */
   &[data-disabled][data-variant] {
     /* Matches disabled styling of Buttons, which is nice. */
-    --select-control-background-color: var(--color-background-disabled);
-    --select-control-border-color: var(--color-border-disabled);
+    --select-control-background-color: var(--color-kova-tint);
+    --select-control-border-color: var(--color-kova-hairline);
 
-    color: var(--color-text-disabled);
+    color: var(--text-color-kova-subtle);
     cursor: not-allowed;
 
     .SelectControlDropdownIcon {
-      color: var(--color-text-disabled);
+      color: var(--text-color-kova-subtle);
     }
 
     /* Don't press while disabled */
@@ -572,12 +572,12 @@
   position: relative;
   width: var(--dropdown-icon-width, 8px);
   height: var(--dropdown-icon-height, 12px);
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
   margin-inline-end: var(--dropdown-icon-offset);
   opacity: 0.75;
-  transition-duration: var(--transition-duration-basic);
+  transition-duration: 150ms;
   transition-property: opacity;
-  transition-timing-function: var(--transition-ease-basic);
+  transition-timing-function: ease;
   will-change: opacity;
 
   :where(.SelectControl[data-pill]) & {
@@ -620,16 +620,16 @@
   height: var(--clear-size);
   padding: 0;
   border: 0;
-  border-radius: var(--control-radius-sm);
+  border-radius: radius(sm);
   margin: 0 var(--select-control-clear-end) 0
     calc((var(--select-control-clear-end) + var(--clear-size)) * -1);
   background: transparent;
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
   cursor: pointer;
   opacity: 0.75;
-  transition-duration: var(--transition-duration-basic);
+  transition-duration: 150ms;
   transition-property: opacity, background-color;
-  transition-timing-function: var(--transition-ease-basic);
+  transition-timing-function: ease;
   vertical-align: middle;
 
   svg {
@@ -638,7 +638,7 @@
   }
 
   :where(.SelectControl[data-pill]) + & {
-    border-radius: var(--radius-full);
+    border-radius: 9999px;
   }
 
   :where(.SelectControl:is([aria-expanded="true"], [data-open])) + &,
@@ -647,16 +647,16 @@
   }
 
   @mixin hover {
-    background-color: var(--color-background-secondary-ghost-hover);
+    background-color: var(--color-kova-tint);
     opacity: 1;
   }
 
   &:active {
-    background-color: var(--color-background-secondary-ghost-active);
+    background-color: var(--color-kova-fill);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-ring);
+    outline: 2px solid var(--color-kova-brand);
     outline-offset: 0;
   }
 

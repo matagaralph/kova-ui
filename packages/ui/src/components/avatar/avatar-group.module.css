@@ -1,11 +1,12 @@
 .AvatarGroup {
-  --avatar-group-spacing: calc(var(--avatar-size) * -0.25);
+  --avatar-group-spacing: calc(var(--avatar-size, 28px) * -0.25);
 
   display: flex;
 
   > * ~ * {
     /* A cutout in the surface color: a radial mask would need a fixed size and anti-aliases harshly */
-    box-shadow: 0 0 0 var(--avatar-group-cutout-width) var(--avatar-group-cutout-color);
+    box-shadow: 0 0 0 var(--avatar-group-cutout-width, 3px)
+      var(--avatar-group-cutout-color, var(--color-kova-base));
   }
 
   &[data-stack="start"] {
@@ -24,21 +25,21 @@
 }
 
 .AvatarGroupOverflow {
-  font-size: calc(var(--avatar-size) * var(--avatar-overflow-font-size-scaling-three));
+  font-size: calc(var(--avatar-size, 28px) * 0.3);
   font-weight: var(--font-weight-semibold);
 
   &[data-letter-count="2"] {
-    font-size: calc(var(--avatar-size) * var(--avatar-overflow-font-size-scaling-two));
+    font-size: calc(var(--avatar-size, 28px) * 0.37);
   }
 
   &[data-letter-count="1"] {
-    font-size: calc(var(--avatar-size) * var(--avatar-overflow-font-size-scaling-one));
+    font-size: calc(var(--avatar-size, 28px) * 0.45);
   }
 }
 
 /* The "+" sits low on the baseline: lift it 1px per 24px of size */
 .AvatarGroupOverflowSymbol {
   position: relative;
-  top: calc(-1 * var(--avatar-size) / 24);
+  top: calc(-1 * var(--avatar-size, 28px) / 24);
   margin-inline-start: -1px;
 }

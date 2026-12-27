@@ -7,7 +7,7 @@ const providers: FilterProvider[] = [
 
 function Example() {
   return (
-    <section className="max-w-2xl flex w-full flex-col gap-2">
+    <section className="flex w-full max-w-2xl flex-col gap-2">
       <h3 className="text-sm font-semibold">Stories</h3>
       <Filter
         label="Filter stories"

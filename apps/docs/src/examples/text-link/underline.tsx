@@ -2,7 +2,7 @@ import { TextLink } from "kova-ui/components"
 
 function Example() {
   return (
-    <nav aria-label="Footer" className="flex gap-4 text-sm text-secondary">
+    <nav aria-label="Footer" className="flex gap-4 text-sm text-kova-subtle">
       <TextLink href="#privacy" underline={false}>
         Privacy
       </TextLink>

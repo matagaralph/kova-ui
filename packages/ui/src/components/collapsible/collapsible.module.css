@@ -4,11 +4,11 @@
   gap: 6px;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: radius(md);
   margin: 0;
   background: none;
   box-shadow: none;
-  color: var(--color-text);
+  color: var(--text-color-kova-default);
   cursor: pointer;
   font: inherit;
   font-size: var(--font-text-sm-size);
@@ -20,7 +20,7 @@
   user-select: none;
 
   &:focus-visible {
-    outline: 2px solid var(--color-ring);
+    outline: 2px solid var(--color-kova-brand);
     outline-offset: 2px;
   }
 
@@ -34,10 +34,10 @@
   flex-shrink: 0;
   width: 14px;
   height: 14px;
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
 
   @media (prefers-reduced-motion: no-preference) {
-    transition: rotate 100ms var(--cubic-enter);
+    transition: rotate 100ms var(--ease-kova-enter);
   }
 
   .CollapsibleTrigger[data-open] > & {
@@ -48,17 +48,17 @@
 .CollapsiblePanel {
   overflow: hidden;
   height: var(--collapsible-panel-height);
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
   font-size: var(--font-text-sm-size);
   line-height: 1.5;
 
   @media (prefers-reduced-motion: no-preference) {
     transition:
-      height 150ms var(--cubic-enter),
-      opacity 150ms var(--cubic-enter);
+      height 150ms var(--ease-kova-enter),
+      opacity 150ms var(--ease-kova-enter);
 
     &[data-ending-style] {
-      transition-timing-function: var(--cubic-exit);
+      transition-timing-function: var(--ease-kova-exit);
     }
   }
 
@@ -75,7 +75,7 @@
   flex-direction: column;
   gap: 12px;
   padding: 4px 4px 4px 16px;
-  border-inline-start: 2px solid var(--color-border);
+  border-inline-start: 2px solid var(--color-kova-line);
   margin-block: 8px;
 
   & > :is(p, ul, ol) {

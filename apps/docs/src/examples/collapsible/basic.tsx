@@ -14,7 +14,7 @@ function Example() {
         <ul className="flex flex-col gap-1">
           {forms.map((item) => (
             <li key={item.form} className="flex justify-between gap-4">
-              <span className="text-default">{item.form}</span>
+              <span className="text-kova-default">{item.form}</span>
               <span>{item.meaning}</span>
             </li>
           ))}

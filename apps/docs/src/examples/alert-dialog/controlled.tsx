@@ -10,7 +10,7 @@ function Example() {
       <Button variant="outline" onClick={() => setOpen(true)}>
         Leave group
       </Button>
-      <span className="text-sm text-secondary">Answer: {answer}</span>
+      <span className="text-sm text-kova-subtle">Answer: {answer}</span>
       <AlertDialog
         open={open}
         onOpenChange={(next, details) => {

@@ -1,7 +1,7 @@
 import { Markdown, type MarkdownComponent } from "@kova-ui/markdown"
 
 const Heading: MarkdownComponent = ({ children }) => (
-  <h3 className="text-sm font-semibold tracking-wide text-secondary uppercase">{children}</h3>
+  <h3 className="text-sm font-semibold tracking-wide text-kova-subtle uppercase">{children}</h3>
 )
 
 function Example() {

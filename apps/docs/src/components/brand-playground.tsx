@@ -6,46 +6,32 @@ import { hexToOklch } from "../lib/oklch.js"
 import { CopyButton } from "./copy-button.js"
 
 type Brand = {
-  primary: string
-  foreground: string
-  ring: string
+  brand: string
+  hover: string
   link: string
 }
 
 const PRESETS: { name: string; brand: Brand | null }[] = [
   { name: "Kova", brand: null },
-  {
-    name: "Blue",
-    brand: { primary: "#0169cc", foreground: "#ffffff", ring: "#0285ff", link: "#0169cc" },
-  },
-  {
-    name: "Green",
-    brand: { primary: "#008635", foreground: "#ffffff", ring: "#04b84c", link: "#008635" },
-  },
-  {
-    name: "Purple",
-    brand: { primary: "#8046d9", foreground: "#ffffff", ring: "#924ff7", link: "#6b3ab4" },
-  },
-  {
-    name: "Pink",
-    brand: { primary: "#e04c91", foreground: "#ffffff", ring: "#ff66ad", link: "#ba437a" },
-  },
-  {
-    name: "Yellow",
-    brand: { primary: "#ffc300", foreground: "#1a1400", ring: "#e0ac00", link: "#916f00" },
-  },
+  { name: "Blue", brand: { brand: "#0169cc", hover: "#0157a8", link: "#0169cc" } },
+  { name: "Green", brand: { brand: "#008635", hover: "#006c2a", link: "#008635" } },
+  { name: "Purple", brand: { brand: "#8046d9", hover: "#6b3ab4", link: "#6b3ab4" } },
+  { name: "Pink", brand: { brand: "#e04c91", hover: "#ba437a", link: "#ba437a" } },
+  { name: "Yellow", brand: { brand: "#ffc300", hover: "#e0ac00", link: "#916f00" } },
 ]
 
 const FIELDS: { key: keyof Brand; variable: string; label: string }[] = [
-  { key: "primary", variable: "--kova-primary", label: "Primary" },
-  { key: "foreground", variable: "--kova-primary-foreground", label: "On primary" },
-  { key: "ring", variable: "--kova-ring", label: "Focus ring" },
-  { key: "link", variable: "--kova-link", label: "Link" },
+  { key: "brand", variable: "--color-kova-brand", label: "Brand" },
+  { key: "hover", variable: "--color-kova-brand-hover", label: "Brand, hovered" },
+  { key: "link", variable: "--text-color-kova-link", label: "Link" },
 ]
+
+/** Kova's own light colors, as the hex a color input needs */
+const DEFAULT_BRAND: Brand = { brand: "#086ff5", hover: "#1447e6", link: "#193cb8" }
 
 function toCss(brand: Brand | null) {
   if (!brand) return "/* Kova's defaults: set nothing */"
-  return `:root {\n${FIELDS.map((field) => `  ${field.variable}: ${hexToOklch(brand[field.key])};`).join("\n")}\n}`
+  return `:root,\n[data-theme] {\n${FIELDS.map((field) => `  ${field.variable}: ${hexToOklch(brand[field.key])};`).join("\n")}\n}`
 }
 
 /** Pick brand colors and see Kova components pick them up */
@@ -76,7 +62,7 @@ export default function BrandPlayground() {
                 <span
                   aria-hidden="true"
                   className="docs-chip-swatch"
-                  style={{ background: preset.brand?.primary ?? "var(--brand-primary-default)" }}
+                  style={{ background: preset.brand?.brand ?? "var(--color-kova-brand)" }}
                 />
                 {preset.name}
               </button>
@@ -94,20 +80,15 @@ export default function BrandPlayground() {
                   id={`${id}-${field.key}`}
                   type="color"
                   className="docs-color-input"
-                  value={brand?.[field.key] ?? "#181818"}
+                  value={(brand ?? DEFAULT_BRAND)[field.key]}
                   onChange={(event) =>
                     setBrand((current) => ({
-                      ...(current ?? {
-                        primary: "#181818",
-                        foreground: "#ffffff",
-                        ring: "#0169cc",
-                        link: "#0169cc",
-                      }),
+                      ...(current ?? DEFAULT_BRAND),
                       [field.key]: event.target.value,
                     }))
                   }
                 />
-                <code className="text-fd-muted-foreground text-xs">{field.variable}</code>
+                <code className="text-xs text-fd-muted-foreground">{field.variable}</code>
               </div>
             </div>
           ))}
@@ -140,7 +121,7 @@ export default function BrandPlayground() {
             Remember me
           </Label>
         </div>
-        <p className="text-sm text-secondary">
+        <p className="text-sm text-kova-subtle">
           Read the{" "}
           <TextLink href="#theming-with-css-variables" primary>
             brand guide

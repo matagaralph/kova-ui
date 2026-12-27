@@ -26,7 +26,7 @@ function Example() {
         <Field.Error />
       </Field>
       <Button type="submit">Subscribe</Button>
-      {subscribed && <p className="text-sm text-secondary">Subscribed {subscribed}</p>}
+      {subscribed && <p className="text-sm text-kova-subtle">Subscribed {subscribed}</p>}
     </form>
   )
 }

@@ -12,7 +12,7 @@ function Example() {
         </Checkbox>
         Show English meanings
       </Label>
-      <p className="text-sm text-secondary">
+      <p className="text-sm text-kova-subtle">
         English meanings are {checked === true ? "shown" : "hidden"}.
       </p>
     </div>

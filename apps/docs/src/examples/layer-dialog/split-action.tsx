@@ -13,7 +13,7 @@ function Example() {
           </LayerDialog.Description>
         </LayerDialog.Header>
         <LayerDialog.Body>
-          <p className="text-secondary">You can unpublish it at any time.</p>
+          <p className="text-kova-subtle">You can unpublish it at any time.</p>
         </LayerDialog.Body>
         <LayerDialog.Actions>
           <ButtonGroup aria-label="Publish">

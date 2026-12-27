@@ -3,10 +3,13 @@
   max-width: 300px;
   padding: 12px 16px;
   border: 0;
-  border-radius: var(--radius-md);
-  background: var(--color-surface-elevated);
-  box-shadow: var(--shadow), var(--shadow-hairline);
-  color: var(--color-text);
+  border-radius: radius(md);
+  background: var(--color-kova-base);
+  box-shadow:
+    0 10px 15px -3px var(--color-kova-shadow-drop),
+    0 4px 6px -4px var(--color-kova-shadow-drop),
+    0 0 0 1px var(--color-kova-shadow-edge);
+  color: var(--text-color-kova-default);
   cursor: default;
   font-size: 14px;
   line-height: 1.45;
@@ -21,8 +24,8 @@
 
   &[data-compact] {
     padding: 2px 8px;
-    background: var(--color-base);
-    color: var(--color-text);
+    background: var(--color-kova-base);
+    color: var(--text-color-kova-default);
     font-size: 14px;
   }
 }

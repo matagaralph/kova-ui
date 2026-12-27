@@ -12,7 +12,7 @@ function Example() {
           {open ? "Hide details" : "Show details"}
         </TextLink>
       </p>
-      {open && <pre className="text-xs text-secondary">Error: upload timed out after 60s</pre>}
+      {open && <pre className="text-xs text-kova-subtle">Error: upload timed out after 60s</pre>}
     </div>
   )
 }

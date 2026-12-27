@@ -12,7 +12,7 @@
   position: absolute;
   top: 0;
   left: 0;
-  stroke: var(--circular-progress-track-color, var(--color-success-tint));
+  stroke: var(--circular-progress-track-color, var(--color-kova-success-tint));
   transition: stroke 0.15s ease;
 }
 
@@ -21,7 +21,7 @@
   top: 0;
   left: 0;
   z-index: 2;
-  stroke: var(--circular-progress-track-active-color, var(--kova-primary, var(--color-success)));
+  stroke: var(--circular-progress-track-active-color, var(--color-kova-brand));
   stroke-dasharray: 50px;
   stroke-dashoffset: 50px;
   stroke-linecap: round;

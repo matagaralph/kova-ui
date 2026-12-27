@@ -17,7 +17,7 @@ function Example() {
         <Popover.Trigger render={<Button variant="outline" />}>Details</Popover.Trigger>
         <Popover.Content className="p-4 text-sm">Press Escape or outside to close.</Popover.Content>
       </Popover>
-      <span className="text-sm text-secondary">
+      <span className="text-sm text-kova-subtle">
         {open ? "Open" : "Closed"}, last reason: {reason}
       </span>
     </div>

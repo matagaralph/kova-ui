@@ -32,33 +32,37 @@
     color: var(--badge-text-color);
 
     &:where([data-color="secondary"]) {
-      --badge-background-color: var(--color-background-primary-soft-alpha);
-      --badge-text-color: var(--color-text-primary-soft);
+      --badge-background-color: alpha(var(--color-kova-contrast), 7%);
+      --badge-text-color: var(--text-color-kova-default);
     }
 
     &:where([data-color="success"]) {
-      --badge-background-color: var(--color-background-success-soft-alpha);
-      --badge-text-color: var(--color-text-success-soft);
+      --badge-background-color: var(--color-kova-success-tint);
+      --badge-text-color: var(--text-color-kova-success);
     }
 
     &:where([data-color="warning"]) {
-      --badge-background-color: var(--color-background-warning-soft-alpha);
-      --badge-text-color: var(--color-text-warning-soft);
+      --badge-background-color: var(--color-kova-warning-tint);
+      --badge-text-color: var(--text-color-kova-warning);
     }
 
     &:where([data-color="danger"]) {
-      --badge-background-color: var(--color-background-danger-soft-alpha);
-      --badge-text-color: var(--color-text-danger-soft);
+      --badge-background-color: var(--color-kova-danger-tint);
+      --badge-text-color: var(--text-color-kova-danger);
     }
 
     &:where([data-color="info"]) {
-      --badge-background-color: var(--color-background-info-soft-alpha);
-      --badge-text-color: var(--color-text-info-soft);
+      --badge-background-color: var(--color-kova-info-tint);
+      --badge-text-color: var(--text-color-kova-info);
     }
 
     &:where([data-color="discovery"]) {
-      --badge-background-color: var(--color-background-discovery-soft-alpha);
-      --badge-text-color: var(--color-text-discovery-soft);
+      --badge-background-color: alpha(var(--color-kova-badge-purple), 15%);
+      --badge-text-color: color-mix(
+        in oklab,
+        var(--color-kova-badge-purple),
+        var(--text-color-kova-default) 35%
+      );
     }
   }
 
@@ -67,33 +71,33 @@
     color: var(--badge-text-color);
 
     &:where([data-color="secondary"]) {
-      --badge-background-color: var(--color-background-secondary-solid);
-      --badge-text-color: var(--color-text-secondary-solid);
+      --badge-background-color: var(--color-kova-badge-neutral);
+      --badge-text-color: oklch(100% 0 0deg);
     }
 
     &:where([data-color="success"]) {
-      --badge-background-color: var(--color-background-success-solid);
-      --badge-text-color: var(--color-text-success-solid);
+      --badge-background-color: var(--color-kova-badge-green);
+      --badge-text-color: oklch(100% 0 0deg);
     }
 
     &:where([data-color="warning"]) {
-      --badge-background-color: var(--color-background-warning-solid);
-      --badge-text-color: var(--color-text-warning-solid);
+      --badge-background-color: var(--color-kova-warning);
+      --badge-text-color: oklch(0% 0 0deg);
     }
 
     &:where([data-color="danger"]) {
-      --badge-background-color: var(--color-background-danger-solid);
-      --badge-text-color: var(--color-text-danger-solid);
+      --badge-background-color: var(--color-kova-badge-red);
+      --badge-text-color: oklch(100% 0 0deg);
     }
 
     &:where([data-color="info"]) {
-      --badge-background-color: var(--color-background-info-solid);
-      --badge-text-color: var(--color-text-info-solid);
+      --badge-background-color: var(--color-kova-badge-blue);
+      --badge-text-color: oklch(100% 0 0deg);
     }
 
     &:where([data-color="discovery"]) {
-      --badge-background-color: var(--color-background-discovery-solid);
-      --badge-text-color: var(--color-text-discovery-solid);
+      --badge-background-color: var(--color-kova-badge-purple);
+      --badge-text-color: oklch(100% 0 0deg);
     }
   }
 
@@ -103,33 +107,37 @@
     color: var(--badge-text-color);
 
     &:where([data-color="secondary"]) {
-      --badge-border-color: var(--color-border-secondary-outline);
-      --badge-text-color: var(--color-text-secondary-outline);
+      --badge-border-color: var(--color-kova-line);
+      --badge-text-color: var(--text-color-kova-default);
     }
 
     &:where([data-color="success"]) {
-      --badge-border-color: var(--color-border-success-outline);
-      --badge-text-color: var(--color-text-success-outline);
+      --badge-border-color: var(--color-kova-success);
+      --badge-text-color: var(--text-color-kova-success);
     }
 
     &:where([data-color="warning"]) {
-      --badge-border-color: var(--color-border-warning-outline);
-      --badge-text-color: var(--color-text-warning-outline);
+      --badge-border-color: var(--color-kova-warning);
+      --badge-text-color: var(--text-color-kova-warning);
     }
 
     &:where([data-color="danger"]) {
-      --badge-border-color: var(--color-border-danger-outline);
-      --badge-text-color: var(--color-text-danger-outline);
+      --badge-border-color: var(--color-kova-danger);
+      --badge-text-color: var(--text-color-kova-danger);
     }
 
     &:where([data-color="info"]) {
-      --badge-border-color: var(--color-border-info-outline);
-      --badge-text-color: var(--color-text-info-outline);
+      --badge-border-color: var(--color-kova-info);
+      --badge-text-color: var(--text-color-kova-info);
     }
 
     &:where([data-color="discovery"]) {
-      --badge-border-color: var(--color-border-discovery-outline);
-      --badge-text-color: var(--color-text-discovery-outline);
+      --badge-border-color: var(--color-kova-badge-purple);
+      --badge-text-color: color-mix(
+        in oklab,
+        var(--color-kova-badge-purple),
+        var(--text-color-kova-default) 35%
+      );
     }
   }
 
@@ -137,44 +145,44 @@
     Sizes
   ============================================= */
   &:where([data-size="sm"]) {
-    --badge-size: var(--badge-size-sm);
-    --badge-gutter: var(--badge-gutter-sm);
-    --badge-font-size: var(--badge-font-size-sm);
-    --badge-font-weight: var(--badge-font-weight-sm);
-    --badge-tracking: var(--badge-tracking-sm);
-    --badge-radius: var(--badge-radius-sm);
-    --badge-icon-font-size: var(--badge-icon-font-size-sm);
-    --badge-indicator-size: var(--badge-indicator-size-sm);
+    --badge-size: calc(spacing(5.5) - 2px);
+    --badge-gutter: calc(spacing(1.5) - 1px);
+    --badge-font-size: var(--font-text-xs-size);
+    --badge-font-weight: var(--font-weight-semibold);
+    --badge-tracking: var(--tracking-wide);
+    --badge-radius: 9999px;
+    --badge-icon-font-size: var(--font-text-xs-size);
+    --badge-indicator-size: var(--font-text-xs-size);
   }
 
   &:where([data-size="md"]) {
-    --badge-size: var(--badge-size-md);
-    --badge-gutter: var(--badge-gutter-md);
-    --badge-font-size: var(--badge-font-size-md);
-    --badge-font-weight: var(--badge-font-weight-md);
-    --badge-tracking: var(--badge-tracking-md);
-    --badge-radius: var(--badge-radius-md);
-    --badge-icon-font-size: var(--badge-icon-font-size-md);
-    --badge-indicator-size: var(--badge-indicator-size-md);
+    --badge-size: spacing(5.5);
+    --badge-gutter: spacing(1.5);
+    --badge-font-size: var(--font-text-sm-size);
+    --badge-font-weight: var(--font-weight-semibold);
+    --badge-tracking: var(--tracking-normal);
+    --badge-radius: 9999px;
+    --badge-icon-font-size: var(--font-text-md-size);
+    --badge-indicator-size: var(--font-text-xs-size);
   }
 
   &:where([data-size="lg"]) {
-    --badge-size: var(--badge-size-lg);
-    --badge-gutter: var(--badge-gutter-lg);
-    --badge-font-size: var(--badge-font-size-lg);
-    --badge-font-weight: var(--badge-font-weight-lg);
-    --badge-tracking: var(--badge-tracking-lg);
-    --badge-radius: var(--badge-radius-lg);
-    --badge-icon-font-size: var(--badge-icon-font-size-lg);
-    --badge-indicator-size: var(--badge-indicator-size-lg);
+    --badge-size: spacing(6);
+    --badge-gutter: spacing(2);
+    --badge-font-size: var(--font-text-sm-size);
+    --badge-font-weight: var(--font-weight-semibold);
+    --badge-tracking: var(--tracking-normal);
+    --badge-radius: 9999px;
+    --badge-icon-font-size: var(--font-text-md-size);
+    --badge-indicator-size: var(--font-text-sm-size);
   }
 
   /* =============================================
     Pill
   ============================================= */
   &:where([data-pill]) {
-    --badge-radius: var(--radius-full);
+    --badge-radius: 9999px;
 
-    padding: 0 calc(var(--badge-gutter) * var(--control-gutter-pill-scaling));
+    padding: 0 calc(var(--badge-gutter) * 1.33);
   }
 }

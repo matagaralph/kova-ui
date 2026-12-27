@@ -16,9 +16,7 @@ function Example() {
           exitDuration={300}
           className="transition-opacity duration-300 data-exiting-active:opacity-0 [&[data-entering]:not([data-entering-active])]:opacity-0"
         >
-          {visible && (
-            <div key="card" className="size-32 rounded-lg bg-(--color-background-primary-solid)" />
-          )}
+          {visible && <div key="card" className="size-32 rounded-lg bg-kova-brand" />}
         </TransitionGroup>
       </div>
     </div>

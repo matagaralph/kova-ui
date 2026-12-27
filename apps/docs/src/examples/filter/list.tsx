@@ -47,7 +47,7 @@ function Example() {
   const filtered = value.trim() !== ""
 
   return (
-    <div className="max-w-2xl flex w-full flex-col gap-3">
+    <div className="flex w-full max-w-2xl flex-col gap-3">
       <Filter
         label="Filter entries"
         providers={providers}
@@ -55,7 +55,7 @@ function Example() {
         onChange={setValue}
       />
       <div className="flex min-h-8 items-center justify-between gap-2">
-        <p role="status" className="text-sm text-secondary">
+        <p role="status" className="text-sm text-kova-subtle">
           {results.length} {results.length === 1 ? "entry" : "entries"}
           {filtered && " match your filters"}
         </p>

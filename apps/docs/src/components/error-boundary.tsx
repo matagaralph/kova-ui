@@ -28,10 +28,10 @@ export function ErrorNotice({ title, error }: { title: string; error: Error }) {
   return (
     <div
       role="alert"
-      className="border-fd-border max-w-full rounded-lg border border-dashed px-4 py-3 text-sm"
+      className="max-w-full rounded-lg border border-dashed border-fd-border px-4 py-3 text-sm"
     >
-      <p className="text-fd-foreground font-medium">{title}</p>
-      <p className="text-fd-muted-foreground mt-1 font-mono text-xs break-words">{error.message}</p>
+      <p className="font-medium text-fd-foreground">{title}</p>
+      <p className="mt-1 font-mono text-xs break-words text-fd-muted-foreground">{error.message}</p>
     </div>
   )
 }

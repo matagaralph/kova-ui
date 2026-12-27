@@ -47,11 +47,11 @@ Three text colors cover most needs. They switch with the theme, so they need no 
 
 | Utility | Token | Use for |
 | --- | --- | --- |
-| `text-default` | `--color-text` | Body text and headings |
-| `text-secondary` | `--color-text-secondary` | Descriptions, labels and metadata |
-| `text-tertiary` | `--color-text-tertiary` | Placeholders and hints |
+| `text-kova-default` | `--text-color-kova-default` | Body text and headings |
+| `text-kova-strong` | `--text-color-kova-strong` | Text that needs more emphasis |
+| `text-kova-subtle` | `--text-color-kova-subtle` | Descriptions, labels and metadata |
 
-See [Design tokens](/docs/foundations/design-tokens#text-colors) for the rest, like the text colors of each semantic color.
+See [Colors](/docs/foundations/colors#text) for the rest.
 
 ## Weights
 
@@ -72,10 +72,10 @@ Line heights are tuned to each font size, so text centers on a pixel grid next t
 
 ## Font family
 
-Kova uses the system font stack by default, through `--font-sans` and `--font-mono`, and a system serif stack through `--font-serif`. Set them to use your own fonts.
+`--font-sans` prefers Inter, then Geist, then the system font. Kova doesn't ship font files, so load Inter or Geist in your app, or people only see them if they're installed. `--font-mono` and `--font-serif` use system stacks. Set any of them to use your own fonts.
 
 ```css
 :root {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
 }
 ```

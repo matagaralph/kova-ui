@@ -8,12 +8,12 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  border-radius: var(--menu-radius);
-  background-color: var(--color-surface-elevated);
-  box-shadow: var(--shadow-hairline);
-  color: var(--color-text);
-  font-size: var(--menu-font-size);
-  line-height: var(--menu-line-height);
+  border-radius: var(--menu-radius, radius(lg));
+  background-color: var(--color-kova-base);
+  box-shadow: 0 0 0 1px var(--color-kova-shadow-edge);
+  color: var(--text-color-kova-default);
+  font-size: var(--menu-font-size, var(--font-text-sm-size));
+  line-height: var(--menu-line-height, var(--font-text-sm-line-height));
 
   /* In a dialog, the dialog draws the surface */
   :where([data-slot="dialog-content"]) & {
@@ -28,7 +28,7 @@
   align-items: center;
   gap: spacing(2);
   flex-shrink: 0;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-kova-line);
   padding-inline: spacing(3);
 }
 
@@ -36,7 +36,7 @@
   flex-shrink: 0;
   width: 16px;
   height: 16px;
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
 }
 
 .CommandInput {
@@ -53,17 +53,17 @@
   outline: none;
 
   &::placeholder {
-    color: var(--input-placeholder-text-color);
+    color: var(--text-color-kova-placeholder);
   }
 }
 
 :is(.CommandList, .Command [data-slot="command-list"]) {
   max-height: var(--command-list-max-height);
-  padding: var(--menu-gutter);
+  padding: var(--menu-gutter, spacing(1.5));
   outline: none;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scroll-padding-block: var(--menu-gutter);
+  scroll-padding-block: var(--menu-gutter, spacing(1.5));
 
   &:not(:has([data-slot="command-item"])) {
     display: none;
@@ -74,25 +74,25 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: var(--menu-item-gap);
-  padding: var(--menu-item-padding);
-  color: var(--color-text);
+  gap: var(--menu-item-gap, spacing(1.5));
+  padding: var(--menu-item-padding, spacing(1.5) spacing(2));
+  color: var(--text-color-kova-default);
   cursor: pointer;
   isolation: isolate;
-  scroll-margin-block: var(--menu-gutter);
+  scroll-margin-block: var(--menu-gutter, spacing(1.5));
   user-select: none;
 
   &::before {
     position: absolute;
     inset: 0;
     z-index: -1;
-    border-radius: calc(var(--menu-radius) - var(--menu-gutter));
-    background: var(--menu-item-background-color);
+    border-radius: calc(var(--menu-radius, radius(lg)) - var(--menu-gutter, spacing(1.5)));
+    background: var(--menu-item-background-color, var(--color-kova-tint));
     content: "";
     opacity: 0;
-    transition-duration: var(--transition-duration-basic);
+    transition-duration: 150ms;
     transition-property: opacity, background-color;
-    transition-timing-function: var(--cubic-enter);
+    transition-timing-function: var(--ease-kova-enter);
   }
 
   &[data-highlighted]::before {
@@ -115,14 +115,14 @@
   /* Without an icon of its own, an item lines up with its neighbours' text */
   :where([data-has-icons]) > &:not([data-has-icon]),
   :where([data-has-icons]) > [data-slot="command-group"] > &:not([data-has-icon]) {
-    padding-inline-start: calc(spacing(2) + 16px + var(--menu-item-gap));
+    padding-inline-start: calc(spacing(2) + 16px + var(--menu-item-gap, spacing(1.5)));
   }
 }
 
 :is(.CommandItemIcon, .Command [data-slot="command-item-icon"]) {
   display: inline-flex;
   flex-shrink: 0;
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
 
   & svg {
     width: 16px;
@@ -148,7 +148,7 @@
 }
 
 :is(.CommandShortcut, .Command [data-slot="command-shortcut"]) {
-  color: var(--color-text-tertiary);
+  color: var(--text-color-kova-subtle);
   font-size: var(--font-text-xs-size);
   margin-inline-start: auto;
   padding-inline-start: spacing(3);
@@ -161,21 +161,24 @@
 }
 
 :is(.CommandGroupLabel, .Command [data-slot="command-group-label"]) {
-  padding: var(--menu-item-padding);
-  color: var(--color-text-secondary);
+  padding: var(--menu-item-padding, spacing(1.5) spacing(2));
+  color: var(--text-color-kova-subtle);
   font-size: var(--font-text-xs-size);
   font-weight: var(--font-weight-medium);
 }
 
 :is(.CommandSeparator, .Command [data-slot="command-separator"]) {
   height: 1px;
-  margin: var(--menu-separator-gutter);
-  background: var(--menu-separator-background-color);
+  margin: var(
+    --menu-separator-gutter,
+    var(--menu-gutter, spacing(1.5)) calc(-1 * var(--menu-gutter, spacing(1.5)))
+  );
+  background: var(--menu-separator-background-color, var(--color-kova-line));
 }
 
 :is(.CommandEmpty, .Command [data-slot="command-empty"]) {
   padding: spacing(8) spacing(4);
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
   text-align: center;
 
   &:empty {
@@ -184,8 +187,8 @@
 }
 
 :is(.CommandStatus, .Command [data-slot="command-status"]) {
-  padding: var(--menu-item-padding);
-  color: var(--color-text-secondary);
+  padding: var(--menu-item-padding, spacing(1.5) spacing(2));
+  color: var(--text-color-kova-subtle);
 
   &:empty {
     display: none;

@@ -1,30 +1,30 @@
 .OTPInput {
   display: inline-flex;
   align-items: center;
-  gap: var(--otp-input-group-gap);
+  gap: var(--otp-input-group-gap, 8px);
 
   &:where([data-size="sm"]) {
-    --otp-input-slot-size: var(--control-size-sm);
-    --otp-input-font-size: var(--control-font-size-md);
-    --otp-input-radius: var(--control-radius-md);
+    --otp-input-slot-size: spacing(7);
+    --otp-input-font-size: var(--font-text-sm-size);
+    --otp-input-radius: radius(md);
   }
 
   &:where([data-size="md"]) {
-    --otp-input-slot-size: var(--control-size-md);
-    --otp-input-font-size: var(--control-font-size-md);
-    --otp-input-radius: var(--control-radius-md);
+    --otp-input-slot-size: spacing(8);
+    --otp-input-font-size: var(--font-text-sm-size);
+    --otp-input-radius: radius(md);
   }
 
   &:where([data-size="lg"]) {
-    --otp-input-slot-size: var(--control-size-lg);
-    --otp-input-font-size: var(--control-font-size-lg);
-    --otp-input-radius: var(--control-radius-md);
+    --otp-input-slot-size: spacing(9);
+    --otp-input-font-size: var(--font-text-md-size);
+    --otp-input-radius: radius(md);
   }
 
   &:where([data-size="xl"]) {
-    --otp-input-slot-size: var(--control-size-xl);
-    --otp-input-font-size: var(--control-font-size-lg);
-    --otp-input-radius: var(--control-radius-lg);
+    --otp-input-slot-size: spacing(10);
+    --otp-input-font-size: var(--font-text-md-size);
+    --otp-input-radius: radius(lg);
   }
 
   /* The native input sits on top of the slots, so it sets the cursor for all of them */
@@ -40,7 +40,7 @@
 .OTPInputGroup {
   display: flex;
   align-items: center;
-  gap: var(--otp-input-slot-gap);
+  gap: var(--otp-input-slot-gap, 6px);
 }
 
 .OTPInputSlot {
@@ -51,39 +51,39 @@
   width: var(--otp-input-slot-size);
   height: var(--otp-input-slot-size);
   border-radius: var(--otp-input-radius);
-  box-shadow: 0 0 0 1px var(--input-outline-border-color) inset;
-  color: var(--input-text-color);
+  box-shadow: 0 0 0 1px var(--input-outline-border-color, var(--color-kova-line)) inset;
+  color: var(--text-color-kova-default);
   font-size: var(--otp-input-font-size);
   font-variant-numeric: tabular-nums;
   font-weight: var(--font-weight-medium);
   line-height: 1;
-  transition-duration: var(--transition-duration-basic);
+  transition-duration: 150ms;
   transition-property: color, box-shadow;
-  transition-timing-function: var(--transition-ease-basic);
+  transition-timing-function: ease;
 
   :where(.OTPInput:not([data-disabled]):hover) > .OTPInputGroup > & {
-    box-shadow: 0 0 0 1px var(--input-outline-border-color-hover) inset;
+    box-shadow: 0 0 0 1px alpha(var(--color-kova-focus), 25%) inset;
   }
 
   &[data-active] {
     box-shadow:
-      0 0 0 1px var(--input-outline-border-color-focus) inset,
-      0 0 0 2px var(--color-ring);
+      0 0 0 1px var(--input-outline-border-color-focus, alpha(var(--color-kova-focus), 50%)) inset,
+      0 0 0 2px var(--color-kova-brand);
   }
 
   :where(.OTPInput:has(> [aria-invalid="true"])) > .OTPInputGroup > & {
-    box-shadow: 0 0 0 1px var(--input-border-color-invalid) inset;
+    box-shadow: 0 0 0 1px var(--input-border-color-invalid, var(--color-kova-danger)) inset;
   }
 
   :where(.OTPInput:has(> [aria-invalid="true"])) > .OTPInputGroup > &[data-active] {
     box-shadow:
-      0 0 0 1px var(--input-border-color-invalid) inset,
-      0 0 0 2px var(--color-ring-danger);
+      0 0 0 1px var(--input-border-color-invalid, var(--color-kova-danger)) inset,
+      0 0 0 2px var(--color-kova-danger);
   }
 
   &[data-disabled] {
-    box-shadow: 0 0 0 1px var(--color-border-disabled) inset;
-    color: var(--color-text-disabled);
+    box-shadow: 0 0 0 1px var(--color-kova-hairline) inset;
+    color: var(--text-color-kova-subtle);
   }
 
   /* The input's own caret is hidden, so the empty active slot draws one */
@@ -100,15 +100,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-text-tertiary);
+  color: var(--text-color-kova-subtle);
 
   > svg {
-    width: var(--control-icon-size-sm);
-    height: var(--control-icon-size-sm);
+    width: spacing(4);
+    height: spacing(4);
   }
 
   &[data-disabled] {
-    color: var(--color-text-disabled);
+    color: var(--text-color-kova-subtle);
   }
 }
 

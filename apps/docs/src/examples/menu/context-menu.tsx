@@ -5,7 +5,7 @@ function Example() {
     <Menu>
       <Menu.ContextTrigger
         tabIndex={0}
-        className="flex h-32 w-72 items-center justify-center rounded-lg border border-dashed text-sm text-secondary"
+        className="flex h-32 w-72 items-center justify-center rounded-lg border border-dashed text-sm text-kova-subtle"
       >
         Right-click here
       </Menu.ContextTrigger>

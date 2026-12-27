@@ -10,7 +10,7 @@ function Example() {
       <Button variant="secondary-destructive" disabled={deleted} onClick={() => setOpen(true)}>
         Delete recording
       </Button>
-      {deleted && <span className="text-sm text-secondary">Recording deleted</span>}
+      {deleted && <span className="text-sm text-kova-subtle">Recording deleted</span>}
       <DeleteResource
         open={open}
         onOpenChange={setOpen}

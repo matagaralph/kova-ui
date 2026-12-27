@@ -220,7 +220,7 @@ export default defineConfig({
       ],
     },
     sortTailwindcss: {
-      stylesheet: "./packages/ui/src/styles/index.css",
+      stylesheet: "./apps/docs/src/styles/app.css",
       functions: ["cn"],
     },
     ignorePatterns: ["*.mdx", ".agents/**"],

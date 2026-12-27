@@ -14,11 +14,11 @@ function Example() {
         {roles.map((role) => (
           <Label
             key={role.value}
-            className="w-full justify-between rounded-lg border border-default p-3 hover:bg-surface-secondary has-data-checked:border-(--color-primary)"
+            className="w-full justify-between rounded-lg border border-kova-line p-3 hover:bg-kova-elevated has-data-checked:border-kova-brand"
           >
             <span className="flex flex-col">
               <span className="font-medium">{role.label}</span>
-              <span className="text-secondary">{role.description}</span>
+              <span className="text-kova-subtle">{role.description}</span>
             </span>
             <Radio value={role.value}>
               <Radio.Indicator />

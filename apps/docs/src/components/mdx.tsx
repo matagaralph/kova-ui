@@ -19,10 +19,9 @@ import { Preview } from "./preview.js"
 // Loaded on demand: they're large, or built with Kova components that may be mid-change
 const BrandPlayground = lazyWidget("The brand playground", () => import("./brand-playground.js"))
 const IconGallery = lazyWidget("The icon gallery", () => import("./icon-gallery.js"))
-const ColorPalette = lazyWidget("The palette", () => import("./color-palette.js"))
 const DesignTokens = lazyWidget("The design tokens", () => import("./design-tokens.js"))
 
-await Promise.all([BrandPlayground, IconGallery, ColorPalette, DesignTokens].map((w) => w.ready))
+await Promise.all([BrandPlayground, IconGallery, DesignTokens].map((w) => w.ready))
 
 const DefaultLink = defaultMdxComponents.a
 
@@ -136,7 +135,6 @@ export function getMDXComponents(components?: MDXComponents) {
     ComponentsGrid,
     BrandPlayground,
     IconGallery,
-    ColorPalette,
     DesignTokens,
     ...components,
   } satisfies MDXComponents

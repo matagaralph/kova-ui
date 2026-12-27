@@ -23,7 +23,7 @@ function Example() {
           ))}
         </Select.Content>
       </Select>
-      <p className="text-sm text-secondary">Showing data for: {interval ?? "nothing"}</p>
+      <p className="text-sm text-kova-subtle">Showing data for: {interval ?? "nothing"}</p>
     </div>
   )
 }

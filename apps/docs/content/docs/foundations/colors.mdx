@@ -1,6 +1,67 @@
 ---
 title: Colors
-description: An overview of all available color palettes.
+description: What each color token is for, and how to use it.
 ---
 
-<ColorPalette />
+Kova has one small set of color tokens, named for what they do. Each one switches with the theme, so it needs no `dark:` variant.
+
+## Naming
+
+Text colors are `--text-color-kova-*`, and every other color is `--color-kova-*`. Both are Tailwind utilities.
+
+```tsx
+<div className="border border-kova-line bg-kova-base text-kova-default">…</div>
+```
+
+In CSS, read the variable.
+
+```css
+.note {
+  background: var(--color-kova-info-tint);
+  color: var(--text-color-kova-info);
+}
+```
+
+## Text
+
+| Utility | Use for |
+| --- | --- |
+| `text-kova-default` | Body text and headings |
+| `text-kova-strong` | Text that needs more weight than the default |
+| `text-kova-subtle` | Descriptions, labels and metadata |
+| `text-kova-placeholder` | Placeholders in inputs, and nothing else: it's too light for text people need to read |
+| `text-kova-inactive` | Decoration that isn't in use |
+| `text-kova-inverse` | Text on `bg-kova-contrast` |
+| `text-kova-link` | Links |
+| `text-kova-info`, `-success`, `-warning`, `-danger` | Messages with a meaning |
+
+## Surfaces
+
+| Utility | Use for |
+| --- | --- |
+| `bg-kova-canvas` | The page, behind everything |
+| `bg-kova-base` | Cards, popups and other raised surfaces |
+| `bg-kova-elevated` | A section set apart from the base |
+| `bg-kova-recessed` | Tracks and wells, one step below the base |
+| `bg-kova-tint` | Hovered rows and quiet fills |
+| `bg-kova-fill` | Pressed rows and stronger fills |
+| `bg-kova-interact` | Hovered fills and strong borders |
+| `bg-kova-contrast` | The opposite of the page |
+
+## Lines
+
+| Utility | Use for |
+| --- | --- |
+| `border-kova-line` | The default border |
+| `border-kova-hairline` | A fainter divider |
+| `border-kova-focus` | The border of a focused input |
+
+## Status
+
+`info`, `success`, `warning` and `danger` each have a solid color, like `bg-kova-danger`, and a tint to put behind text of the same status, like `bg-kova-danger-tint`.
+
+## Other colors
+
+Kova has no color scales of its own. For a one-off color, use [Tailwind's palette](https://tailwindcss.com/docs/colors).
+
+[Design tokens](/docs/foundations/design-tokens) lists every token with its light and dark values.

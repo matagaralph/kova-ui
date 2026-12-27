@@ -5,7 +5,7 @@
   html,
   :host {
     /* Apply default color */
-    color: var(--color-text);
+    color: var(--text-color-kova-default);
     /* Smooth font rendering by default */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -23,7 +23,7 @@
 
   * {
     /* Aesthetic scrollbar defaults */
-    scrollbar-color: var(--scrollbar-color) transparent;
+    scrollbar-color: alpha(var(--color-kova-contrast), 30%) transparent;
     scrollbar-width: thin;
   }
 
@@ -34,7 +34,7 @@
 
   /* Default placeholder text color */
   ::placeholder {
-    color: var(--color-text-tertiary);
+    color: var(--text-color-kova-placeholder);
   }
 
   /* Use semibold weight as the defacto bold */

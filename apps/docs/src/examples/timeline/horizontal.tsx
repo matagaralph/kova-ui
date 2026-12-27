@@ -13,7 +13,7 @@ function Example() {
       orientation="horizontal"
       loop={false}
       aria-label="Roadmap"
-      className="max-w-lg w-full"
+      className="w-full max-w-lg"
     >
       {milestones.map((milestone) => (
         <Timeline.Item key={milestone.title}>

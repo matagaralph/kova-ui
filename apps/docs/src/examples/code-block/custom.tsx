@@ -9,8 +9,8 @@ const code = `export async function getEntry(headword: string) {
 function Example() {
   return (
     <CodeBlockBase>
-      <div className="flex items-center justify-between border-b border-(--alpha-06) bg-(--alpha-02) px-4 py-1">
-        <span className="text-sm font-semibold text-secondary">entry.ts</span>
+      <div className="flex items-center justify-between border-b border-kova-line bg-kova-elevated px-4 py-1">
+        <span className="text-sm font-semibold text-kova-subtle">entry.ts</span>
         <CopyButton
           copyValue={code}
           variant="ghost"

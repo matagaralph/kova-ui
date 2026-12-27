@@ -9,7 +9,7 @@ function Example() {
   return (
     <div className="flex items-center gap-4">
       <CircularProgress aria-label="Uploading recordings" value={uploaded} max={total} />
-      <span className="text-sm text-secondary">
+      <span className="text-sm text-kova-subtle">
         {uploaded} of {total} recordings
       </span>
       <Button

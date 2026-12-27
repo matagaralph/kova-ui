@@ -16,7 +16,7 @@
   border: 0;
   margin: 16px;
   background: transparent;
-  color: var(--color-text);
+  color: var(--text-color-kova-default);
 
   &[data-expanded] {
     height: calc(var(--toast-stack-height) + (var(--toast-count) - 1) * var(--toast-gap));
@@ -69,10 +69,12 @@
   height: var(--toast-height);
   box-sizing: border-box;
   padding: 14px 16px;
-  border-radius: var(--radius-xl);
-  background-color: var(--color-surface-elevated);
-  box-shadow: var(--shadow-300), var(--shadow-hairline);
-  color: var(--color-text);
+  border-radius: radius(xl);
+  background-color: var(--color-kova-base);
+  box-shadow:
+    0 4px 8px -2px var(--color-kova-shadow-drop),
+    0 0 0 1px var(--color-kova-shadow-edge);
+  color: var(--text-color-kova-default);
   font-size: var(--font-text-sm-size);
   inset-inline: 0;
   line-height: var(--font-text-sm-line-height);
@@ -80,7 +82,7 @@
   scale: calc(1 - var(--toast-index) * 0.05);
   transition-duration: 400ms;
   transition-property: translate, scale, opacity, height;
-  transition-timing-function: var(--cubic-enter);
+  transition-timing-function: var(--ease-kova-enter);
   translate: var(--toast-swipe-x, 0) calc(var(--y) + var(--toast-swipe-y, 0px));
   user-select: none;
 
@@ -93,14 +95,14 @@
 
   &:focus-visible {
     box-shadow:
-      var(--shadow-300),
-      0 0 0 2px var(--color-ring);
+      0 4px 8px -2px var(--color-kova-shadow-drop),
+      0 0 0 2px var(--color-kova-brand);
   }
 
   &[data-type="error"] {
     box-shadow:
-      var(--shadow-300),
-      0 0 0 1px var(--color-danger-tint);
+      0 4px 8px -2px var(--color-kova-shadow-drop),
+      0 0 0 1px var(--color-kova-danger-tint);
   }
 
   /* Toasts behind a collapsed stack peek out at the front toast's height */
@@ -145,7 +147,7 @@
   align-self: flex-start;
   flex-shrink: 0;
   margin-top: 2px;
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
 
   svg {
     width: 16px;
@@ -153,19 +155,19 @@
   }
 
   &[data-type="success"] {
-    color: var(--color-text-success);
+    color: var(--text-color-kova-success);
   }
 
   &[data-type="error"] {
-    color: var(--color-text-danger);
+    color: var(--text-color-kova-danger);
   }
 
   &[data-type="warning"] {
-    color: var(--color-text-warning);
+    color: var(--text-color-kova-warning);
   }
 
   &[data-type="info"] {
-    color: var(--color-text-info);
+    color: var(--text-color-kova-info);
   }
 }
 
@@ -189,7 +191,7 @@
 
 .ToastDescription {
   margin: 0;
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
   font-size: var(--font-text-xs-size);
   line-height: var(--font-text-xs-line-height);
 
@@ -213,20 +215,20 @@
   height: 28px;
   padding: 0 10px;
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: radius(md);
   margin: 0;
   cursor: pointer;
   font: inherit;
   font-size: var(--font-text-xs-size);
   font-weight: var(--font-weight-medium);
   text-decoration: none;
-  transition-duration: var(--transition-duration-basic);
+  transition-duration: 150ms;
   transition-property: background-color, box-shadow, color, opacity;
-  transition-timing-function: var(--transition-ease-basic);
+  transition-timing-function: ease;
   white-space: nowrap;
 
   &:focus-visible {
-    outline: 2px solid var(--color-ring);
+    outline: 2px solid var(--color-kova-brand);
     outline-offset: 2px;
   }
 
@@ -237,22 +239,22 @@
 }
 
 .ToastAction {
-  background-color: var(--color-background-primary-solid);
-  color: var(--color-text-primary-solid);
+  background-color: var(--color-kova-brand);
+  color: text-on(var(--color-kova-brand));
 
   @mixin hover {
-    background-color: var(--color-background-primary-solid-hover);
+    background-color: var(--color-kova-brand-hover);
   }
 }
 
 .ToastClose {
   background-color: transparent;
-  box-shadow: 0 0 0 1px var(--color-border-secondary-outline) inset;
-  color: var(--color-text);
+  box-shadow: 0 0 0 1px var(--color-kova-line) inset;
+  color: var(--text-color-kova-default);
 
   @mixin hover {
-    background-color: var(--color-background-secondary-outline-hover);
-    box-shadow: 0 0 0 1px var(--color-border-secondary-outline-hover) inset;
+    background-color: var(--color-kova-tint);
+    box-shadow: 0 0 0 1px alpha(var(--color-kova-focus), 25%) inset;
   }
 
   &[data-icon] {
@@ -261,12 +263,12 @@
     height: 24px;
     padding: 0;
     box-shadow: none;
-    color: var(--color-text-secondary);
+    color: var(--text-color-kova-subtle);
 
     @mixin hover {
-      background-color: var(--color-background-secondary-ghost-hover);
+      background-color: var(--color-kova-tint);
       box-shadow: none;
-      color: var(--color-text);
+      color: var(--text-color-kova-default);
     }
 
     svg {

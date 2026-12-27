@@ -8,15 +8,18 @@
   min-width: var(--select-content-min-width, max(var(--anchor-width), 10rem));
   max-width: var(--select-content-max-width, none);
   max-height: min(var(--select-content-max-height, 400px), var(--available-height));
-  padding: var(--menu-gutter);
+  padding: var(--menu-gutter, spacing(1.5));
   border: 0;
-  border-radius: var(--menu-radius);
+  border-radius: var(--menu-radius, radius(lg));
   margin: 0;
-  background: var(--color-surface-elevated);
-  box-shadow: var(--shadow), var(--shadow-hairline);
-  color: var(--color-text);
-  font-size: var(--menu-font-size);
-  line-height: var(--menu-line-height);
+  background: var(--color-kova-base);
+  box-shadow:
+    0 10px 15px -3px var(--color-kova-shadow-drop),
+    0 4px 6px -4px var(--color-kova-shadow-drop),
+    0 0 0 1px var(--color-kova-shadow-edge);
+  color: var(--text-color-kova-default);
+  font-size: var(--menu-font-size, var(--font-text-sm-size));
+  line-height: var(--menu-line-height, var(--font-text-sm-line-height));
   outline: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -33,7 +36,7 @@
 .SelectList {
   flex: 1;
   min-height: 0;
-  padding: var(--menu-gutter);
+  padding: var(--menu-gutter, spacing(1.5));
   outline: 0;
   overflow-y: auto;
 }
@@ -70,14 +73,14 @@
     inset: 0;
     z-index: -1;
     display: block;
-    border-radius: calc(var(--menu-radius) - var(--menu-gutter));
-    background: var(--menu-item-background-color);
+    border-radius: calc(var(--menu-radius, radius(lg)) - var(--menu-gutter, spacing(1.5)));
+    background: var(--menu-item-background-color, var(--color-kova-tint));
     content: "";
     opacity: 0;
     transform: scale(var(--scale, 0.98));
-    transition-duration: var(--transition-duration-basic);
+    transition-duration: 150ms;
     transition-property: opacity, background-color, transform;
-    transition-timing-function: var(--cubic-enter);
+    transition-timing-function: var(--ease-kova-enter);
     will-change: opacity, transform;
   }
 
@@ -110,7 +113,10 @@
   position: absolute;
   top: calc(
     var(--select-item-padding-block) +
-      (var(--menu-line-height) - var(--select-item-indicator-size)) / 2
+      (
+        var(--menu-line-height, var(--font-text-sm-line-height)) - var(--select-item-indicator-size)
+      ) /
+      2
   );
   display: block;
   width: var(--select-item-indicator-size);
@@ -144,7 +150,7 @@
 
 .SelectItemDescription {
   flex-basis: 100%;
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
   font-weight: var(--font-weight-normal);
 }
 
@@ -152,9 +158,9 @@
   Groups
 ============================================= */
 .SelectGroupLabel {
-  padding: var(--menu-item-padding);
+  padding: var(--menu-item-padding, spacing(1.5) spacing(2));
   margin-top: spacing(1.5);
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
 
   :where(.SelectGroup:first-child) > &:first-child {
     margin-top: 0;
@@ -163,8 +169,11 @@
 
 .SelectSeparator {
   height: 1px;
-  margin: var(--menu-separator-gutter);
-  background: var(--menu-separator-background-color);
+  margin: var(
+    --menu-separator-gutter,
+    var(--menu-gutter, spacing(1.5)) calc(-1 * var(--menu-gutter, spacing(1.5)))
+  );
+  background: var(--menu-separator-background-color, var(--color-kova-line));
 }
 
 /* =============================================
@@ -175,51 +184,52 @@
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  padding: var(--menu-gutter) var(--menu-gutter) 0;
+  padding: var(--menu-gutter, spacing(1.5)) var(--menu-gutter, spacing(1.5)) 0;
 }
 
 .SelectSearchIcon {
   position: absolute;
   width: 16px;
   height: 16px;
-  color: var(--color-text-secondary);
-  inset-inline-start: calc(var(--menu-gutter) + var(--control-gutter-md));
+  color: var(--text-color-kova-subtle);
+  inset-inline-start: calc(var(--menu-gutter, spacing(1.5)) + spacing(3));
   pointer-events: none;
 }
 
 .SelectInput {
   width: 100%;
-  height: var(--control-size-md);
-  padding: 0 var(--control-gutter-md);
+  height: spacing(8);
+  padding: 0 spacing(3);
   border: 0;
-  border-radius: var(--control-radius-md);
+  border-radius: radius(md);
   margin: 0;
   background: transparent;
-  box-shadow: 0 0 0 1px var(--input-outline-border-color) inset;
-  color: var(--color-text);
+  box-shadow: 0 0 0 1px var(--input-outline-border-color, var(--color-kova-line)) inset;
+  color: var(--text-color-kova-default);
   font: inherit;
-  font-size: var(--control-font-size-md);
+  font-size: var(--font-text-sm-size);
   outline: 0;
-  padding-inline-start: calc(var(--control-gutter-md) + 16px + spacing(2));
-  transition: box-shadow var(--transition-duration-basic) var(--transition-ease-basic);
+  padding-inline-start: calc(spacing(3) + 16px + spacing(2));
+  transition: box-shadow 150ms ease;
 
   &::placeholder {
-    color: var(--input-placeholder-text-color);
+    color: var(--text-color-kova-placeholder);
   }
 
   @mixin hover {
-    box-shadow: 0 0 0 1px var(--input-outline-border-color-hover) inset;
+    box-shadow: 0 0 0 1px alpha(var(--color-kova-focus), 25%) inset;
   }
 
   &:focus {
-    box-shadow: 0 0 0 1px var(--input-outline-border-color-focus) inset;
+    box-shadow: 0 0 0 1px
+      var(--input-outline-border-color-focus, alpha(var(--color-kova-focus), 50%)) inset;
   }
 }
 
 .SelectEmpty {
-  padding: var(--menu-gutter);
+  padding: var(--menu-gutter, spacing(1.5));
   margin: spacing(4) 0;
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
   text-align: center;
 
   &:empty {
@@ -228,6 +238,6 @@
 }
 
 .SelectStatus {
-  padding: var(--menu-item-padding);
-  color: var(--color-text-secondary);
+  padding: var(--menu-item-padding, spacing(1.5) spacing(2));
+  color: var(--text-color-kova-subtle);
 }

@@ -5,75 +5,64 @@
   ============================================= */
   display: flex;
   align-items: flex-start;
-  gap: var(--alert-gap);
+  gap: var(--alert-gap, spacing(3));
   width: 100%;
-  padding: var(--alert-gutter);
-  border-radius: var(--alert-border-radius);
-  font-size: var(--alert-font-size);
-  line-height: var(--alert-line-height);
+  padding: var(--alert-gutter, spacing(4));
+  border-radius: var(--alert-border-radius, radius(xl));
+  font-size: var(--alert-font-size, var(--font-text-sm-size));
+  line-height: var(--alert-line-height, var(--font-text-sm-line-height));
 
   &:where([data-color="primary"]) {
-    --alert-tint: var(--color-background-primary-surface);
-    --alert-tint-border: var(--color-border-primary-surface);
-    --alert-accent: var(--color-text);
-    --alert-outline: var(--color-border);
+    --alert-tint: var(--color-kova-elevated);
+    --alert-tint-border: var(--color-kova-hairline);
+    --alert-accent: var(--text-color-kova-default);
+    --alert-outline: var(--color-kova-line);
   }
 
   &:where([data-color="info"]) {
-    --alert-tint: light-dark(oklch(95.4% 0.028 228deg), oklch(64.6% 0.188 257.4deg / 10%));
-    --alert-tint-border: light-dark(
-      oklch(73.1% 0.146 248.3deg / 40%),
-      oklch(64.6% 0.188 257.4deg / 40%)
-    );
-    --alert-accent: light-dark(oklch(54% 0.191 257.5deg), oklch(66.3% 0.169 255.9deg));
-    --alert-outline: light-dark(oklch(54% 0.191 257.5deg), oklch(56.9% 0.202 259.7deg));
+    --alert-tint: var(--color-kova-info-tint);
+    --alert-tint-border: alpha(var(--color-kova-info), 40%);
+    --alert-accent: var(--text-color-kova-info);
+    --alert-outline: var(--color-kova-info);
   }
 
   &:where([data-color="success"]) {
-    --alert-tint: light-dark(oklch(95.7% 0.049 151.6deg), oklch(62.2% 0.166 146.2deg / 15%));
-    --alert-tint-border: light-dark(
-      oklch(72.6% 0.164 149.5deg / 40%),
-      oklch(62.2% 0.166 146.2deg / 40%)
-    );
-    --alert-accent: light-dark(oklch(52.4% 0.14 148deg), oklch(69.5% 0.181 145.6deg));
-    --alert-outline: light-dark(oklch(55.2% 0.145 148.2deg), oklch(54.6% 0.147 146.3deg));
+    --alert-tint: var(--color-kova-success-tint);
+    --alert-tint-border: alpha(var(--color-kova-success), 40%);
+    --alert-accent: var(--text-color-kova-success);
+    --alert-outline: var(--color-kova-success);
   }
 
   &:where([data-color="caution"]) {
-    --alert-tint: light-dark(oklch(97.2% 0.066 101deg), oklch(64.4% 0.133 75.9deg / 15%));
-    --alert-tint-border: light-dark(
-      oklch(75% 0.141 87.1deg / 40%),
-      oklch(64.4% 0.133 75.9deg / 40%)
-    );
-    --alert-accent: light-dark(oklch(55.4% 0.117 75deg), oklch(72% 0.14 79.9deg));
-    --alert-outline: light-dark(oklch(55.4% 0.117 75deg), oklch(56.5% 0.118 74.9deg));
+    --alert-tint: var(--color-kova-banner-warning);
+    --alert-tint-border: alpha(var(--color-kova-badge-orange), 40%);
+    --alert-accent: var(--text-color-kova-badge-orange-subtle);
+    --alert-outline: var(--color-kova-badge-orange);
   }
 
   &:where([data-color="warning"]) {
-    --alert-tint: light-dark(oklch(96.6% 0.022 63.2deg), oklch(65.4% 0.158 48.4deg / 10%));
-    --alert-tint-border: light-dark(
-      oklch(75.3% 0.157 52.4deg / 40%),
-      oklch(65.4% 0.158 48.4deg / 40%)
-    );
-    --alert-accent: light-dark(oklch(55.7% 0.16 44.7deg), oklch(65.4% 0.158 48.4deg));
-    --alert-outline: light-dark(oklch(55.7% 0.16 44.7deg), oklch(57.4% 0.148 45.3deg));
+    --alert-tint: var(--color-kova-warning-tint);
+    --alert-tint-border: alpha(var(--color-kova-warning), 40%);
+    --alert-accent: var(--text-color-kova-warning);
+    --alert-outline: var(--color-kova-warning);
   }
 
   &:where([data-color="danger"]) {
-    --alert-tint: light-dark(oklch(95.5% 0.022 24.4deg), oklch(66.5% 0.205 27deg / 10%));
-    --alert-tint-border: light-dark(oklch(74.6% 0.154 21deg / 40%), oklch(66.5% 0.205 27deg / 40%));
-    --alert-accent: light-dark(oklch(55.7% 0.206 24.6deg), oklch(66.5% 0.205 27deg));
-    --alert-outline: light-dark(oklch(55.2% 0.205 24.5deg), oklch(58.6% 0.201 26.8deg));
+    --alert-tint: var(--color-kova-danger-tint);
+    --alert-tint-border: alpha(var(--color-kova-danger), 40%);
+    --alert-accent: var(--text-color-kova-danger);
+    --alert-outline: var(--color-kova-danger);
   }
 
   &:where([data-color="discovery"]) {
-    --alert-tint: light-dark(oklch(96.6% 0.025 317.7deg), oklch(68.8% 0.178 298.9deg / 15%));
-    --alert-tint-border: light-dark(
-      oklch(75.6% 0.151 302deg / 40%),
-      oklch(68.8% 0.178 298.9deg / 40%)
+    --alert-tint: alpha(var(--color-kova-badge-purple), 15%);
+    --alert-tint-border: alpha(var(--color-kova-badge-purple), 40%);
+    --alert-accent: color-mix(
+      in oklab,
+      var(--color-kova-badge-purple),
+      var(--text-color-kova-default) 35%
     );
-    --alert-accent: light-dark(oklch(56.3% 0.207 295deg), oklch(68.8% 0.178 298.9deg));
-    --alert-outline: light-dark(oklch(56.3% 0.207 295deg), oklch(58.4% 0.205 295.6deg));
+    --alert-outline: var(--color-kova-badge-purple);
   }
 
   /* =============================================
@@ -84,14 +73,14 @@
 
     background-color: var(--alert-tint);
     box-shadow: 0 0 0 1px var(--alert-tint-border) inset;
-    color: var(--color-text);
+    color: var(--text-color-kova-default);
   }
 
   &[data-variant="outline"] {
     --alert-icon-color: var(--alert-accent);
 
     box-shadow: 0 0 0 1px var(--alert-outline) inset;
-    color: var(--color-text);
+    color: var(--text-color-kova-default);
   }
 }
 
@@ -123,7 +112,7 @@
 }
 
 .Title {
-  font-weight: var(--alert-title-font-weight);
+  font-weight: var(--alert-title-font-weight, var(--font-weight-semibold));
   text-wrap: pretty;
 
   /* Slight spacing when paired with a description */
@@ -144,10 +133,10 @@
   :where(.Alert[data-actions-placement="end"]) & {
     align-self: center;
     /* Additional padding between right side or actions */
-    margin-left: var(--alert-gutter);
+    margin-left: var(--alert-gutter, spacing(4));
   }
 
   :where(.Alert[data-actions-placement="bottom"]) & {
-    margin-top: var(--alert-gutter);
+    margin-top: var(--alert-gutter, spacing(4));
   }
 }

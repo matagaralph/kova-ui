@@ -53,13 +53,13 @@ function Home() {
     >
       <div
         id="nd-page"
-        className="max-w-5xl sm:pt-16 sm:pb-28 mx-auto flex w-full flex-1 flex-col px-6 pt-12 pb-20"
+        className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-6 pt-12 pb-20 sm:pt-16 sm:pb-28"
       >
         <section>
-          <h1 className="max-w-3xl sm:text-5xl text-4xl font-semibold tracking-tight text-balance">
+          <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
             The interface of a language worth keeping.
           </h1>
-          <p className="max-w-2xl mt-5 text-lg text-pretty text-secondary">
+          <p className="mt-5 max-w-2xl text-lg text-pretty text-kova-subtle">
             AmaShona is an open platform preserving the Shona language, culture and knowledge for
             future generations. Kova UI is what it's built from: design tokens, a Tailwind 4 setup
             and accessible React components, so every word, proverb and song reads the same on every
@@ -80,7 +80,7 @@ function Home() {
               llms.txt
             </Button>
           </div>
-          <div className="mt-8 flex w-fit items-center gap-2 rounded-lg py-1.5 ps-4 pe-1.5 shadow-hairline">
+          <div className="shadow-hairline mt-8 flex w-fit items-center gap-2 rounded-lg py-1.5 ps-4 pe-1.5">
             <code className="font-mono text-sm">pnpm add kova-ui</code>
             <CopyButton
               copyValue="pnpm add kova-ui"
@@ -92,17 +92,17 @@ function Home() {
           </div>
         </section>
 
-        <section className="lg:grid-cols-2 mt-24 grid items-start gap-10" aria-labelledby="why">
+        <section className="mt-24 grid items-start gap-10 lg:grid-cols-2" aria-labelledby="why">
           <div>
             <h2 id="why" className="text-2xl font-semibold tracking-tight text-balance">
               Knowledge that lives in conversations
             </h2>
-            <p className="mt-4 text-pretty text-secondary">
+            <p className="mt-4 text-pretty text-kova-subtle">
               Much of the Shona language lives in conversations, songs, books, families and
               communities. Some of it is hard to find online, some depends on context, and some
               loses its meaning when translated word for word.
             </p>
-            <p className="mt-4 text-pretty text-secondary">
+            <p className="mt-4 text-pretty text-kova-subtle">
               AmaShona is building a structured, searchable, community-supported reference for
               words, meanings, translations, idioms, proverbs, riddles and songs, so that knowledge
               stays within reach. Kova gives every part of it the same look and the same accessible
@@ -117,15 +117,17 @@ function Home() {
                 <p className="m-0 text-lg font-semibold text-pretty">
                   Chara chimwe hachitswanyi inda.
                 </p>
-                <p className="m-0 text-secondary">One thumb can't crush a louse.</p>
-                <p className="m-0 text-sm text-secondary">Some things can only be done together.</p>
+                <p className="m-0 text-kova-subtle">One thumb can't crush a louse.</p>
+                <p className="m-0 text-sm text-kova-subtle">
+                  Some things can only be done together.
+                </p>
               </LayerCard.Primary>
             </LayerCard>
             <LayerCard>
               <LayerCard.Secondary>Duramazwi · Dictionary</LayerCard.Secondary>
               <LayerCard.Primary>
                 <p className="m-0 text-lg font-semibold">rudo</p>
-                <p className="m-0 text-secondary">love</p>
+                <p className="m-0 text-kova-subtle">love</p>
               </LayerCard.Primary>
             </LayerCard>
           </div>

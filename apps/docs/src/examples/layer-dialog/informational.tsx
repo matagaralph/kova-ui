@@ -34,7 +34,7 @@ function Example() {
             {shortcuts.map(([action, keys]) => (
               <div key={action} className="flex items-center justify-between gap-4">
                 <dt>{action}</dt>
-                <dd className="text-secondary">{keys}</dd>
+                <dd className="text-kova-subtle">{keys}</dd>
               </div>
             ))}
           </dl>

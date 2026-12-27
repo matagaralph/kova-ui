@@ -74,7 +74,7 @@ function Content({ path, url }: { path: string; url: string }) {
       tableOfContent={{ style: "clerk" }}
       breadcrumb={{ enabled: false }}
       footer={{ enabled: false }}
-      className="md:pt-8 xl:pt-10 gap-0"
+      className="gap-0 md:pt-8 xl:pt-10"
     >
       <header className="mb-10">
         <DocsTitle className="text-3xl font-medium tracking-tight text-balance">

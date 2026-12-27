@@ -5,7 +5,7 @@ function Example() {
   return (
     <div className="flex w-80 flex-col gap-4">
       <Input.Group>
-        <Search className="fill-tertiary" />
+        <Search className="fill-(--text-color-kova-subtle)" />
         <Input
           type="search"
           aria-label="Search the dictionary"
@@ -16,8 +16,8 @@ function Example() {
       <Field name="website">
         <Field.Label>Website</Field.Label>
         <Input.Group variant="soft">
-          <Globe className="fill-tertiary" />
-          <span className="text-secondary">https://</span>
+          <Globe className="fill-(--text-color-kova-subtle)" />
+          <span className="text-kova-subtle">https://</span>
           <Input placeholder="example.com" />
         </Input.Group>
       </Field>

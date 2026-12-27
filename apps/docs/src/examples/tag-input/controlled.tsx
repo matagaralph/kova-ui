@@ -16,7 +16,7 @@ function Example() {
         <Button size="sm" variant="secondary" onClick={() => setTags([])}>
           Clear all
         </Button>
-        <p className="text-sm text-secondary">{tags.length} labels</p>
+        <p className="text-sm text-kova-subtle">{tags.length} labels</p>
       </div>
     </div>
   )

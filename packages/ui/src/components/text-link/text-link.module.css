@@ -1,23 +1,23 @@
 .TextLink {
   display: inline-flex;
   align-items: center;
-  gap: var(--link-gap);
+  gap: var(--link-gap, spacing(0.5));
   /* Used to round the focus ring */
-  border-radius: var(--link-radius);
+  border-radius: var(--link-radius, radius(md));
   color: currentcolor;
   cursor: pointer;
-  font-weight: var(--link-font-weight);
+  font-weight: var(--link-font-weight, inherit);
   overflow-wrap: anywhere;
-  transition-duration: var(--transition-duration-basic);
+  transition-duration: 150ms;
   transition-property: opacity, color, box-shadow, text-decoration-color;
-  transition-timing-function: var(--transition-ease-basic);
+  transition-timing-function: ease;
 
   &:where(button) {
     padding: 0;
     border: 0;
     background: none;
     font: inherit;
-    font-weight: var(--link-font-weight);
+    font-weight: var(--link-font-weight, inherit);
     letter-spacing: inherit;
     text-align: inherit;
   }
@@ -27,31 +27,31 @@
 
     /* stylelint-disable-next-line */
     :global(.text-secondary) & {
-      color: var(--color-text);
+      color: var(--text-color-kova-default);
     }
 
     /* stylelint-disable-next-line */
     :global(.text-tertiary) & {
-      color: var(--color-text-secondary);
+      color: var(--text-color-kova-subtle);
     }
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-ring);
+    outline: 2px solid var(--color-kova-brand);
     outline-offset: 1px;
   }
 
   &[data-underline] {
     text-decoration: underline;
     text-decoration-color: color-mix(in oklab, currentcolor 70%, transparent);
-    text-underline-offset: var(--link-underline-decoration-offset);
+    text-underline-offset: var(--link-underline-decoration-offset, 0.1em);
   }
 
   &[data-primary] {
-    color: var(--link-primary-text-color);
+    color: var(--link-primary-text-color, var(--text-color-kova-link));
 
     @mixin hover {
-      color: var(--link-primary-text-color-hover);
+      color: var(--link-primary-text-color-hover, alpha(var(--text-color-kova-link), 70%));
     }
   }
 }

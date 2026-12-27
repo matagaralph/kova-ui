@@ -8,9 +8,9 @@ function Example() {
     <Field className="w-72">
       <Field.Label>Username</Field.Label>
       <Input.Group>
-        <span className="text-tertiary">@</span>
+        <span className="text-kova-subtle">@</span>
         <Input value={username} maxLength={16} onValueChange={setUsername} />
-        <span className="text-[.875em] text-tertiary tabular-nums">{username.length}/16</span>
+        <span className="text-[.875em] text-kova-subtle tabular-nums">{username.length}/16</span>
       </Input.Group>
     </Field>
   )

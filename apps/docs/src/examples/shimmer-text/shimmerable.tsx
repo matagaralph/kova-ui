@@ -7,7 +7,7 @@ function Example() {
   return (
     <div className="flex flex-col items-center gap-4">
       <div role="status">
-        <ShimmerableText shimmer={searching} className="text-secondary">
+        <ShimmerableText shimmer={searching} className="text-kova-subtle">
           {searching ? "Searching the dictionary…" : "Found 24 entries"}
         </ShimmerableText>
       </div>

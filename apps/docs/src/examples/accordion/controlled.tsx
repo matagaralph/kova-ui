@@ -24,7 +24,7 @@ function Example() {
   const [value, setValue] = useState<string[]>(["week-1"])
 
   return (
-    <div className="max-w-md flex w-full flex-col gap-4">
+    <div className="flex w-full max-w-md flex-col gap-4">
       <div className="flex gap-2">
         <Button variant="outline" size="sm" onClick={() => syllabus.openAll()}>
           Expand all

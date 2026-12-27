@@ -13,20 +13,20 @@
 .Description {
   max-width: 65ch;
   margin: 0;
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
   font-size: var(--font-text-sm-size);
   line-height: var(--font-text-sm-line-height);
   text-wrap: pretty;
 }
 
 .ResourceName {
-  color: var(--color-text);
+  color: var(--text-color-kova-default);
   font-weight: var(--font-weight-medium);
 }
 
 .Prompt {
   margin: 0;
-  color: var(--color-text);
+  color: var(--text-color-kova-default);
   font-size: var(--font-text-sm-size);
   line-height: 1.75rem;
 }
@@ -37,23 +37,23 @@
   gap: 6px;
   padding: 2px 8px;
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: radius(md);
   margin: 0;
-  background-color: light-dark(var(--alpha-06), var(--alpha-10));
-  color: var(--color-text);
+  background-color: alpha(var(--color-kova-contrast), 7%);
+  color: var(--text-color-kova-default);
   cursor: pointer;
   font-family: var(--font-mono);
   font-size: var(--font-text-sm-size);
   font-weight: var(--font-weight-semibold);
   line-height: var(--font-text-sm-line-height);
-  transition: background-color 150ms var(--transition-ease-basic);
+  transition: background-color 150ms ease;
 
   &:hover {
-    background-color: light-dark(var(--alpha-10), var(--alpha-15));
+    background-color: alpha(var(--color-kova-contrast), 12%);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-ring);
+    outline: 2px solid var(--color-kova-brand);
     outline-offset: 1px;
   }
 }
@@ -62,15 +62,15 @@
   flex-shrink: 0;
   width: 14px;
   height: 14px;
-  color: var(--color-text-secondary);
+  color: var(--text-color-kova-subtle);
 
   .CopyButton:hover &,
   &[data-copied] {
-    color: var(--color-text);
+    color: var(--text-color-kova-default);
   }
 }
 
 /* Separate the footer buttons from the body, matching the line under the header */
 .Footer {
-  box-shadow: 0 -1px 0 var(--color-border);
+  box-shadow: 0 -1px 0 var(--color-kova-line);
 }

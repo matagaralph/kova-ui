@@ -249,12 +249,12 @@ function getAnimationProperties({
     enter?.duration ??
     (isCubicTransition ? DEFAULT_ENTER_DURATION_MS_CUBIC : DEFAULT_ENTER_DURATION_MS_EASE)
   const enterTimingFunction =
-    enter?.timingFunction ?? (isCubicTransition ? "var(--cubic-enter)" : "ease")
+    enter?.timingFunction ?? (isCubicTransition ? "var(--ease-kova-enter)" : "ease")
   const exitDuration =
     exit?.duration ??
     (isCubicTransition ? DEFAULT_EXIT_DURATION_MS_CUBIC : DEFAULT_EXIT_DURATION_MS_EASE)
   const exitTimingFunction =
-    exit?.timingFunction ?? (isCubicTransition ? "var(--cubic-exit)" : "ease")
+    exit?.timingFunction ?? (isCubicTransition ? "var(--ease-kova-exit)" : "ease")
 
   // Generate variable overrides from props
   const variables = toCssVariables({
@@ -280,17 +280,17 @@ function getAnimationProperties({
     "tg-layout-enter-delay": toMsDurationProperty(
       layoutEnter?.delay ?? DEFAULT_LAYOUT_ENTER_DELAY_MS,
     ),
-    "tg-layout-enter-timing-function": layoutEnter?.timingFunction ?? "var(--cubic-move)",
+    "tg-layout-enter-timing-function": layoutEnter?.timingFunction ?? "var(--ease-kova-move)",
     "tg-layout-exit-duration": toMsDurationProperty(
       layoutExit?.duration ?? DEFAULT_LAYOUT_EXIT_DURATION_MS,
     ),
     "tg-layout-exit-delay": toMsDurationProperty(layoutExit?.delay ?? DEFAULT_LAYOUT_EXIT_DELAY_MS),
-    "tg-layout-exit-timing-function": layoutExit?.timingFunction ?? "var(--cubic-move)",
+    "tg-layout-exit-timing-function": layoutExit?.timingFunction ?? "var(--ease-kova-move)",
     "tg-layout-move-duration": toMsDurationProperty(
       layoutMove?.duration ?? DEFAULT_LAYOUT_MOVE_DURATION_MS,
     ),
     "tg-layout-move-delay": toMsDurationProperty(layoutMove?.delay ?? DEFAULT_LAYOUT_MOVE_DELAY_MS),
-    "tg-layout-move-timing-function": layoutMove?.timingFunction ?? "var(--cubic-move)",
+    "tg-layout-move-timing-function": layoutMove?.timingFunction ?? "var(--ease-kova-move)",
   } satisfies Record<string, string>)
 
   const enterTotalDuration =

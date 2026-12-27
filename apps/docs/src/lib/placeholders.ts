@@ -4,7 +4,6 @@ export const MARKDOWN_PLACEHOLDERS = [
   "ComponentsGrid",
   "BrandPlayground",
   "IconGallery",
-  "ColorPalette",
   "DesignTokens",
   "Callout",
 ]

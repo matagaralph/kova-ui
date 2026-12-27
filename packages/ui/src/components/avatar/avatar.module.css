@@ -5,11 +5,11 @@
   justify-content: center;
   flex-grow: 0;
   flex-shrink: 0;
-  width: var(--avatar-size);
-  height: var(--avatar-size);
-  border-radius: var(--avatar-radius);
-  background-color: var(--color-background-primary-soft);
-  color: var(--color-text-secondary);
+  width: var(--avatar-size, 28px);
+  height: var(--avatar-size, 28px);
+  border-radius: var(--avatar-radius, 9999px);
+  background-color: var(--color-kova-tint);
+  color: var(--text-color-kova-subtle);
   user-select: none;
 
   /* A translucent edge on top gives light images and the placeholder a clear outline without changing their size */
@@ -17,7 +17,7 @@
     position: absolute;
     inset: 0;
     display: block;
-    border: 1px solid var(--avatar-border-color);
+    border: 1px solid var(--avatar-border-color, var(--color-kova-line));
     border-radius: inherit;
     content: "";
     pointer-events: none;
@@ -31,7 +31,7 @@
     font: inherit;
 
     &:focus-visible {
-      outline: 2px solid var(--color-ring);
+      outline: 2px solid var(--color-kova-brand);
       outline-offset: 2px;
     }
   }
@@ -62,31 +62,31 @@
   width: 100%;
   height: 100%;
   border-radius: inherit;
-  font-size: calc(var(--avatar-size) * var(--avatar-font-size-scaling));
+  font-size: calc(var(--avatar-size, 28px) * var(--avatar-font-size-scaling, 0.38));
   font-weight: var(--font-weight-medium);
   line-height: 1;
 
   > svg {
     display: block;
     flex-shrink: 0;
-    font-size: calc(var(--avatar-size) * 0.7);
+    font-size: calc(var(--avatar-size, 28px) * 0.7);
   }
 }
 
 .AvatarBadge {
   position: absolute;
-  right: calc(var(--avatar-size) * -0.08);
-  bottom: calc(var(--avatar-size) * -0.08);
+  right: calc(var(--avatar-size, 28px) * -0.08);
+  bottom: calc(var(--avatar-size, 28px) * -0.08);
   z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: max(12px, calc(var(--avatar-size) * 0.44));
-  height: max(12px, calc(var(--avatar-size) * 0.44));
-  border-radius: var(--radius-full);
-  background-color: var(--color-surface);
-  box-shadow: 0 0 0 1px var(--avatar-border-color);
-  color: var(--color-text);
+  width: max(12px, calc(var(--avatar-size, 28px) * 0.44));
+  height: max(12px, calc(var(--avatar-size, 28px) * 0.44));
+  border-radius: 9999px;
+  background-color: var(--color-kova-base);
+  box-shadow: 0 0 0 1px var(--avatar-border-color, var(--color-kova-line));
+  color: var(--text-color-kova-default);
 
   > svg {
     width: 80%;

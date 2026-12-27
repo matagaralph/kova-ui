@@ -47,7 +47,7 @@ export default function IconGallery() {
         />
         <Menu>
           <Menu.Trigger render={<Button variant="outline" size="md" />} className="docs-icon-view">
-            <span className="text-secondary">View:</span>{" "}
+            <span className="text-kova-subtle">View:</span>{" "}
             {VIEWS.find((option) => option.value === view)?.label}
             <Icons.ChevronDown aria-hidden />
           </Menu.Trigger>

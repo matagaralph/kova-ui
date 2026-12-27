@@ -19,7 +19,7 @@ function Example() {
         {(state) => (
           <span className="flex flex-col">
             <span>History of “mbira”</span>
-            <span className="text-xs font-normal text-secondary">
+            <span className="text-xs font-normal text-kova-subtle">
               {state.open ? "3 changes" : "Published today"}
             </span>
           </span>
@@ -29,7 +29,7 @@ function Example() {
         <ol className="flex flex-col gap-1">
           {steps.map((step) => (
             <li key={step.label} className="flex justify-between gap-4">
-              <span className="text-default">{step.label}</span>
+              <span className="text-kova-default">{step.label}</span>
               <span>{step.time}</span>
             </li>
           ))}

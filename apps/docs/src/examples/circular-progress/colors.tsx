@@ -5,8 +5,8 @@ function Example() {
     <CircularProgress
       aria-label="Syncing bookmarks"
       value={70}
-      trackColor="var(--alpha-15)"
-      trackActiveColor="var(--color-text)"
+      trackColor="var(--color-kova-interact)"
+      trackActiveColor="var(--text-color-kova-default)"
     />
   )
 }

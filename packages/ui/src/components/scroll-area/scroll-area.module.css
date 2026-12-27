@@ -11,7 +11,7 @@
   outline: none;
 
   &:focus-visible {
-    outline: 2px solid var(--color-ring);
+    outline: 2px solid var(--color-kova-brand);
     outline-offset: -2px;
   }
 
@@ -27,15 +27,21 @@
       linear-gradient(
         to bottom,
         transparent,
-        black min(var(--scroll-area-fade-size), var(--scroll-area-overflow-y-start, 0px)),
-        black calc(100% - min(var(--scroll-area-fade-size), var(--scroll-area-overflow-y-end, 0px))),
+        black min(var(--scroll-area-fade-size, 2rem), var(--scroll-area-overflow-y-start, 0px)),
+        black
+          calc(
+            100% - min(var(--scroll-area-fade-size, 2rem), var(--scroll-area-overflow-y-end, 0px))
+          ),
         transparent
       ),
       linear-gradient(
         to right,
         transparent,
-        black min(var(--scroll-area-fade-size), var(--scroll-area-overflow-x-start, 0px)),
-        black calc(100% - min(var(--scroll-area-fade-size), var(--scroll-area-overflow-x-end, 0px))),
+        black min(var(--scroll-area-fade-size, 2rem), var(--scroll-area-overflow-x-start, 0px)),
+        black
+          calc(
+            100% - min(var(--scroll-area-fade-size, 2rem), var(--scroll-area-overflow-x-end, 0px))
+          ),
         transparent
       );
   }
@@ -48,10 +54,10 @@
 .ScrollAreaScrollbar {
   z-index: 1;
   display: flex;
-  padding: var(--scroll-area-scrollbar-padding);
+  padding: var(--scroll-area-scrollbar-padding, 2px);
   opacity: 0;
   touch-action: none;
-  transition: opacity 150ms var(--transition-ease-basic);
+  transition: opacity 150ms ease;
   user-select: none;
 
   &[data-visible] {
@@ -59,25 +65,25 @@
   }
 
   &[data-orientation="vertical"] {
-    width: var(--scroll-area-scrollbar-size);
+    width: var(--scroll-area-scrollbar-size, 10px);
   }
 
   &[data-orientation="horizontal"] {
     flex-direction: column;
-    height: var(--scroll-area-scrollbar-size);
+    height: var(--scroll-area-scrollbar-size, 10px);
   }
 }
 
 .ScrollAreaThumb {
   position: relative;
   flex: 1;
-  border-radius: var(--radius-full);
-  background-color: var(--scroll-area-thumb-color);
-  transition: background-color 150ms var(--transition-ease-basic);
+  border-radius: 9999px;
+  background-color: var(--scroll-area-thumb-color, alpha(var(--color-kova-contrast), 30%));
+  transition: background-color 150ms ease;
 
   :where(.ScrollAreaScrollbar:hover) > &,
   &[data-dragging] {
-    background-color: var(--scroll-area-thumb-color-active);
+    background-color: var(--scroll-area-thumb-color-active, alpha(var(--color-kova-contrast), 50%));
   }
 }
 
@@ -94,8 +100,8 @@
   opacity: 0;
   transform: translate(-50%, 4px);
   transition:
-    opacity 150ms var(--transition-ease-basic),
-    transform 150ms var(--transition-ease-basic);
+    opacity 150ms ease,
+    transform 150ms ease;
 
   &[data-visible] {
     opacity: 1;
