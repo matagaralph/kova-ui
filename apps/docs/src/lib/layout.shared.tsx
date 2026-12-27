@@ -10,6 +10,6 @@ export function baseOptions(): BaseLayoutProps {
       url: "/",
     },
     githubUrl,
-    themeSwitch: { mode: "light-dark-system" },
+    themeSwitch: { mode: "light-dark" },
   }
 }

@@ -1,10 +1,12 @@
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import { DocsLayout } from "fumadocs-ui/layouts/docs"
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from "fumadocs-ui/layouts/docs/page"
+import { SidebarProvider, SidebarTrigger, useSidebar } from "fumadocs-ui/layouts/docs/slots/sidebar"
 import { Suspense, use } from "react"
 
 import { getMDXComponents } from "../../components/mdx.js"
 import { PageFooter } from "../../components/page-footer.js"
+import { Sidebar } from "../../components/sidebar.js"
 import { baseOptions } from "../../lib/layout.shared.js"
 import { absoluteUrl, markdownPath, siteName, withBase } from "../../lib/shared.js"
 import { docs, source } from "../../lib/source.js"
@@ -49,11 +51,15 @@ export const Route = createFileRoute("/docs/$")({
   },
 })
 
+const slots = {
+  sidebar: { provider: SidebarProvider, root: Sidebar, trigger: SidebarTrigger, useSidebar },
+}
+
 function Page() {
   const { path, url } = Route.useLoaderData()
 
   return (
-    <DocsLayout {...baseOptions()} tree={source.getPageTree()}>
+    <DocsLayout {...baseOptions()} tree={source.getPageTree()} slots={slots}>
       <Suspense>
         <Content path={path} url={url} />
       </Suspense>

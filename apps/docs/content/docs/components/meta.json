@@ -1,4 +1,12 @@
 {
   "title": "Components",
-  "pages": ["!index", "...", "!markdown", "!code-block", "---Markdown---", "markdown", "code-block"]
+  "pages": [
+    "!index",
+    "...",
+    "!markdown",
+    "!code-block",
+    "---[FileCode]Markdown---",
+    "markdown",
+    "code-block"
+  ]
 }

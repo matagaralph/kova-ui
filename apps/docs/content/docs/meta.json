@@ -2,17 +2,17 @@
   "title": "Kova UI",
   "description": "The tokens, Tailwind 4 setup and accessible React components AmaShona is built from.",
   "pages": [
-    "---Getting Started---",
+    "---[PlayCircleFilled]Getting Started---",
     "index",
     "installation",
     "theming",
     "dark-mode",
     "ai",
-    "---Foundations---",
+    "---[Stack]Foundations---",
     "...foundations",
-    "---Components---",
+    "---[Cube]Components---",
     "...components",
-    "---Transitions---",
+    "---[Blend]Transitions---",
     "...transitions"
   ]
 }

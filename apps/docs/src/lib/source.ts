@@ -1,6 +1,7 @@
 import { loader } from "fumadocs-core/source"
 import { defineDocs } from "fumadocs-mdx/macro"
 
+import { navIcon } from "./nav-icons.js"
 import { MARKDOWN_PLACEHOLDERS } from "./placeholders.js"
 import { docsRoute } from "./shared.js"
 
@@ -26,6 +27,7 @@ export const docs = defineDocs({
 export const source = loader({
   source: docs.toFumadocsSource(),
   baseUrl: docsRoute,
+  icon: navIcon,
 })
 
 export type Page = NonNullable<ReturnType<typeof source.getPage>>
