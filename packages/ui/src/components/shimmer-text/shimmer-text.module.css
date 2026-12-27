@@ -21,6 +21,13 @@
     background-clip: unset;
     -webkit-text-fill-color: unset;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    background: none;
+    background-clip: unset;
+    -webkit-text-fill-color: unset;
+  }
 }
 
 @keyframes shimmer {

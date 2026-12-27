@@ -74,5 +74,6 @@ Renders a `<div>` with three dots. It takes every `<div>` attribute except `chil
 
 - Both are plain `<div>` elements with no role or name, so screen readers ignore them.
 - When the wait needs announcing, add `role="status"` and an `aria-label` like "Loading", or put it in a status region beside visible text.
+- With reduced motion on, the spinner fades in and out instead of turning, and the dots pulse more slowly.
 - Set `aria-busy="true"` on the region that's loading so assistive technology knows it's changing.
 - Inside a [Button](/docs/components/button), use its `loading` prop instead. It shows the spinner and handles the pending state.

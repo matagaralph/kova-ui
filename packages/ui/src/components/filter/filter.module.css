@@ -248,8 +248,11 @@
 .Skeleton {
   height: 12px;
   border-radius: radius(sm);
-  animation: filter-skeleton 1.2s ease-in-out infinite;
   background-color: alpha(var(--color-kova-contrast), 7%);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: filter-skeleton 1.2s ease-in-out infinite;
+  }
 
   &:nth-child(2) {
     width: 80%;

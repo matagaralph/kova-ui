@@ -27,6 +27,17 @@
     background-color: var(--indicator-color, currentcolor);
     content: "";
   }
+
+  /* Fades instead of stopping, since a still ring looks like the app has hung */
+  @media (prefers-reduced-motion: reduce) {
+    animation: fade 2s ease-in-out infinite;
+  }
+}
+
+@keyframes fade {
+  50% {
+    opacity: 0.4;
+  }
 }
 
 @keyframes rotate {

@@ -21,6 +21,10 @@
   &:nth-child(3) {
     animation-delay: 0.4s;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: 3s;
+  }
 }
 
 @keyframes pulse {
