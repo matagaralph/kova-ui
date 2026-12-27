@@ -14,7 +14,7 @@ import { mergeClassName } from "../../lib/cn.js"
 import { handlePressableMouseEnter } from "../../lib/helpers.js"
 import { wrapTextNodeSiblings } from "../../lib/render-helpers.js"
 import { type ControlSize, type Sizes } from "../../types.js"
-import { LoadingIndicator } from "../indicator/index.js"
+import { Spinner } from "../indicator/index.js"
 import { useLinkComponent } from "../kova-provider/internal.js"
 import { TransitionGroup } from "../transition/index.js"
 import s from "./button.module.css"
@@ -62,7 +62,7 @@ function ButtonContent({ loading, children }: { loading: boolean; children: Reac
   return (
     <>
       <TransitionGroup className={s.ButtonLoader} enterDuration={250} exitDuration={150}>
-        {loading && <LoadingIndicator key="loader" />}
+        {loading && <Spinner key="loader" />}
       </TransitionGroup>
       <span className={s.ButtonInner}>{wrapTextNodeSiblings(children)}</span>
     </>

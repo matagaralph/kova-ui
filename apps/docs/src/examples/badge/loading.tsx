@@ -1,9 +1,9 @@
-import { Badge, LoadingIndicator } from "kova-ui/components"
+import { Badge, Spinner } from "kova-ui/components"
 
 function Example() {
   return (
     <Badge size="lg" className="gap-1.5">
-      <LoadingIndicator />
+      <Spinner />
       In review
     </Badge>
   )

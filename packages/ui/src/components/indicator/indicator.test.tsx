@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vite-plus/test"
 import { CircularProgress } from "./circular-progress.js"
 import { LoadingDots } from "./loading-dots.js"
-import { LoadingIndicator } from "./loading-indicator.js"
+import { Spinner } from "./spinner.js"
 
 describe("CircularProgress", () => {
   it("is a named progressbar with its value", () => {
@@ -56,17 +56,17 @@ describe("CircularProgress", () => {
   })
 })
 
-describe("LoadingIndicator and LoadingDots", () => {
+describe("Spinner and LoadingDots", () => {
   it("pass their props through and carry a data-slot", () => {
     render(
       <>
-        <LoadingIndicator role="status" aria-label="Loading" size={24} />
+        <Spinner role="status" aria-label="Loading" size={24} />
         <LoadingDots data-testid="dots" />
       </>,
     )
 
     const spinner = screen.getByRole("status", { name: "Loading" })
-    expect(spinner).toHaveAttribute("data-slot", "loading-indicator")
+    expect(spinner).toHaveAttribute("data-slot", "spinner")
     expect(spinner.style.getPropertyValue("--indicator-size")).toBe("24px")
     expect(screen.getByTestId("dots")).toHaveAttribute("data-slot", "loading-dots")
   })

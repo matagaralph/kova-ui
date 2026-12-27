@@ -1,4 +1,4 @@
-import { LoadingIndicator, Tree } from "kova-ui/components"
+import { Spinner, Tree } from "kova-ui/components"
 import { useState } from "react"
 
 type Collection = { value: string; label: string }
@@ -40,7 +40,7 @@ function Example() {
               <>
                 <Tree.ItemIndicator />
                 <span>{collection.label}</span>
-                {state.loading && <LoadingIndicator size={14} className="ms-auto" />}
+                {state.loading && <Spinner size={14} className="ms-auto" />}
               </>
             )}
           </Tree.ItemLabel>

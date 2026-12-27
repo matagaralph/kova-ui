@@ -1,4 +1,4 @@
-.LoadingIndicator {
+.Spinner {
   position: relative;
   width: var(--indicator-size, 1em);
   height: var(--indicator-size, 1em);

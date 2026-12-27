@@ -1,4 +1,4 @@
-import { LoadingIndicator, Tree, treeFromPaths, type TreeItemData } from "kova-ui/components"
+import { Spinner, Tree, treeFromPaths, type TreeItemData } from "kova-ui/components"
 import { useState } from "react"
 
 const paths = [
@@ -23,7 +23,7 @@ function Items({ items }: { items: TreeItemData[] }) {
           <>
             {item.children && <Tree.ItemIndicator />}
             <span>{item.label}</span>
-            {state.pending && <LoadingIndicator size={14} className="ms-auto" />}
+            {state.pending && <Spinner size={14} className="ms-auto" />}
           </>
         )}
       </Tree.ItemLabel>

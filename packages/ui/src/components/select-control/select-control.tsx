@@ -5,7 +5,7 @@ import { cn } from "../../lib/cn.js"
 import { handlePressableMouseEnter } from "../../lib/helpers.js"
 import { ChevronDownWide, ChevronUpDownLg, X } from "../../lib/icons.js"
 import type { ControlSize, Variants } from "../../types.js"
-import { LoadingIndicator } from "../indicator/index.js"
+import { Spinner } from "../indicator/index.js"
 import s from "./select-control.module.css"
 
 export type DropdownIconType = "chevronDown" | "dropdown" | "none"
@@ -109,7 +109,7 @@ export function SelectControl({
       {(loading || showDropdownIcon) && (
         <span className={s.SelectControlIndicator}>
           {loading ? (
-            <LoadingIndicator className={s.SelectControlLoading} />
+            <Spinner className={s.SelectControlLoading} />
           ) : dropdownIconType === "chevronDown" ? (
             <ChevronDownWide
               aria-hidden

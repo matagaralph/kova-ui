@@ -13,7 +13,7 @@ import {
 import type { ComponentProps } from "react"
 import { cn, mergeClassName } from "../../lib/cn.js"
 import { CheckCircle, Info, Warning, X, XCircle } from "../../lib/icons.js"
-import { LoadingIndicator } from "../indicator/index.js"
+import { Spinner } from "../indicator/index.js"
 import s from "./toast.module.css"
 
 export type ToastRegionProps = ToastRegionPrimitiveProps
@@ -62,7 +62,7 @@ function ToastIcon({ type = "default", className, ...props }: ToastIconProps) {
     ) : type === "info" ? (
       <Info />
     ) : type === "loading" ? (
-      <LoadingIndicator size={16} />
+      <Spinner size={16} />
     ) : null
   if (!icon) return null
   return (

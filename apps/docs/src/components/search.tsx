@@ -1,7 +1,7 @@
 import { FileDocument } from "@kova-ui/icons"
 import { useNavigate } from "@tanstack/react-router"
 import type { SharedProps } from "fumadocs-ui/contexts/search"
-import { Alert, Command, type CommandData, Dialog, LoadingIndicator } from "kova-ui/components"
+import { Alert, Command, type CommandData, Dialog, Spinner } from "kova-ui/components"
 import { useEffect, useMemo, useRef, useState } from "react"
 
 import { withBase } from "../lib/shared.js"
@@ -121,7 +121,7 @@ export function SearchDialog({ open, onOpenChange }: SharedProps) {
               />
             ) : results ? null : (
               <>
-                <LoadingIndicator size={20} aria-hidden="true" />
+                <Spinner size={20} aria-hidden="true" />
                 <span className="sr-only">Loading results</span>
               </>
             )}
