@@ -64,16 +64,24 @@ createRoot(document.getElementById("root")!).render(
 import "./app.css"
 
 import { KovaProvider } from "kova-ui/components"
+import type { ComponentProps } from "react"
+import { createRoot } from "react-dom/client"
 import { Link } from "react-router"
+import { App } from "./App"
+
+// Kova links pass `href`; React Router's Link navigates with `to`
+function RouterLink({ href = "", ...props }: ComponentProps<"a">) {
+  return <Link to={href} {...props} />
+}
 
 declare global {
   interface KovaConfig {
-    LinkComponent: typeof Link
+    LinkComponent: typeof RouterLink
   }
 }
 
 createRoot(document.getElementById("root")!).render(
-  <KovaProvider linkComponent={Link}>
+  <KovaProvider linkComponent={RouterLink}>
     <App />
   </KovaProvider>,
 )
