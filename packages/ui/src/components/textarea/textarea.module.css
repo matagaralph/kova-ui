@@ -13,27 +13,6 @@
   /* ============================================ */
   /* Sizes */
   /* ============================================ */
-  &:where([data-size="3xs"]) {
-    --textarea-base-height: spacing(5.5);
-    --textarea-font-size: var(--font-text-xs-size);
-    --textarea-radius: radius(sm);
-    --textarea-gutter-x: spacing(2);
-  }
-
-  &:where([data-size="2xs"]) {
-    --textarea-base-height: spacing(6);
-    --textarea-font-size: var(--font-text-xs-size);
-    --textarea-radius: radius(sm);
-    --textarea-gutter-x: spacing(2);
-  }
-
-  &:where([data-size="xs"]) {
-    --textarea-base-height: spacing(6.5);
-    --textarea-font-size: var(--font-text-sm-size);
-    --textarea-radius: radius(sm);
-    --textarea-gutter-x: spacing(2);
-  }
-
   &:where([data-size="sm"]) {
     --textarea-base-height: spacing(7);
     --textarea-font-size: var(--font-text-sm-size);
@@ -61,20 +40,6 @@
     --textarea-font-size: var(--font-text-md-size);
     --textarea-radius: radius(lg);
     --textarea-gutter-x: spacing(3.5);
-  }
-
-  &:where([data-size="2xl"]) {
-    --textarea-base-height: spacing(11);
-    --textarea-font-size: var(--font-text-md-size);
-    --textarea-radius: radius(lg);
-    --textarea-gutter-x: spacing(4);
-  }
-
-  &:where([data-size="3xl"]) {
-    --textarea-base-height: spacing(12);
-    --textarea-font-size: var(--font-text-md-size);
-    --textarea-radius: radius(lg);
-    --textarea-gutter-x: spacing(4);
   }
 
   /* ============================================ */

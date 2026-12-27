@@ -40,7 +40,7 @@ function Changes({ changes }: { changes: string[] }) {
     <div className="mt-2">
       <Button
         variant="ghost"
-        size="xs"
+        size="sm"
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen(!open)}

@@ -67,20 +67,6 @@
     --tag-input-height: 24px;
     --tag-input-tag-spacing: 8px;
   }
-
-  /* 28 + 8 + 8 = 44 */
-  &:where([data-size="2xl"]) {
-    --tag-input-font-size: var(--font-text-md-size);
-    --tag-input-height: 28px;
-    --tag-input-tag-spacing: 8px;
-  }
-
-  /* 32 + 8 + 8 = 48 */
-  &:where([data-size="3xl"]) {
-    --tag-input-font-size: var(--font-text-md-size);
-    --tag-input-height: 32px;
-    --tag-input-tag-spacing: 8px;
-  }
 }
 
 .TagInputTag {

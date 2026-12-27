@@ -30,7 +30,7 @@ export type ButtonVariant =
 type ButtonVisualProps = {
   /** The button's style. */
   variant?: ButtonVariant
-  /** The button's height, with matching gutter, icon and font sizes: `22px` (`3xs`) to `48px` (`3xl`). */
+  /** The button's height, with matching gutter, icon and font sizes: `28px` (`sm`) to `40px` (`xl`). */
   size?: ControlSize
   /** Rounds the button fully. */
   pill?: boolean
@@ -45,7 +45,7 @@ type ButtonVisualProps = {
   /** Overrides the icon size that `size` sets. */
   iconSize?: Sizes<"sm" | "md" | "lg" | "xl" | "2xl">
   /** Overrides the gutter that `size` sets. */
-  gutterSize?: Sizes<"3xs" | "2xs" | "xs" | "sm" | "md" | "lg" | "xl">
+  gutterSize?: Sizes<"2xs" | "xs" | "sm" | "md" | "lg" | "xl">
   /** `"relaxed"` keeps the default cursor while disabled. */
   disabledTone?: "relaxed"
 }

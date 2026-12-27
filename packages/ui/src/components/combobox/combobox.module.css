@@ -54,27 +54,6 @@
     cursor: not-allowed;
   }
 
-  &:where([data-size="3xs"]) {
-    --combobox-control-size: spacing(5.5);
-    --combobox-control-gutter: spacing(1.5);
-    --combobox-control-font-size: var(--font-text-xs-size);
-    --combobox-control-radius: radius(sm);
-  }
-
-  &:where([data-size="2xs"]) {
-    --combobox-control-size: spacing(6);
-    --combobox-control-gutter: spacing(2);
-    --combobox-control-font-size: var(--font-text-xs-size);
-    --combobox-control-radius: radius(sm);
-  }
-
-  &:where([data-size="xs"]) {
-    --combobox-control-size: spacing(6.5);
-    --combobox-control-gutter: spacing(2);
-    --combobox-control-font-size: var(--font-text-sm-size);
-    --combobox-control-radius: radius(sm);
-  }
-
   &:where([data-size="sm"]) {
     --combobox-control-size: spacing(7);
     --combobox-control-gutter: spacing(2.5);
@@ -100,20 +79,6 @@
     --combobox-control-size: spacing(10);
     --combobox-control-gutter: spacing(3.5);
     --combobox-control-font-size: var(--font-text-sm-size);
-    --combobox-control-radius: radius(lg);
-  }
-
-  &:where([data-size="2xl"]) {
-    --combobox-control-size: spacing(11);
-    --combobox-control-gutter: spacing(3.5);
-    --combobox-control-font-size: var(--font-text-md-size);
-    --combobox-control-radius: radius(lg);
-  }
-
-  &:where([data-size="3xl"]) {
-    --combobox-control-size: spacing(12);
-    --combobox-control-gutter: spacing(4);
-    --combobox-control-font-size: var(--font-text-md-size);
     --combobox-control-radius: radius(lg);
   }
 }

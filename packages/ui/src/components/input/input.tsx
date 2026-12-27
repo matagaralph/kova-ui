@@ -22,7 +22,7 @@ import s from "./input.module.css"
 type InputVisualProps = {
   /** The field's fill style. */
   variant?: Variants<"outline" | "soft">
-  /** The field's height, with matching gutter and font sizes: `22px` (`3xs`) to `48px` (`3xl`). */
+  /** The field's height, with matching gutter and font sizes: `28px` (`sm`) to `40px` (`xl`). */
   size?: ControlSize
   /** Overrides the gutter that `size` sets. */
   gutterSize?: Sizes<"2xs" | "xs" | "sm" | "md" | "lg" | "xl">

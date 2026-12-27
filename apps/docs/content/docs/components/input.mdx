@@ -30,7 +30,7 @@ function Example() {
 
 ## Sizes
 
-`size` sets the height, from `3xs` (22px) to `3xl` (48px), with matching gutters, font size and radius, so an input lines up with a `Button` of the same size. `gutterSize` overrides the gutter.
+`size` sets the height, from `sm` (28px) to `xl` (40px), with matching gutters, font size and radius, so an input lines up with a `Button` of the same size. `gutterSize` overrides the gutter.
 
 <Preview name="input/sizes" />
 
@@ -76,7 +76,7 @@ Renders an `<input>`. It takes every native input prop.
 | `value`                   | `string`                                                                  |             | The value. Pass it to control the input.                                 |
 | `onValueChange`           | `(value, details) => void`                                                |             | Runs on typing, a clear, a form reset or a controller. `details.cancel()` keeps the old value. |
 | `variant`                 | `"outline" \| "soft"`                                                     | `"outline"` | The field's fill. Ignored inside an `Input.Group`.                        |
-| `size`                    | `"3xs" \| "2xs" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl" \| "3xl"` | `"md"`      | The height, with matching gutter and font size. Ignored inside an `Input.Group`. |
+| `size`                    | `"sm" \| "md" \| "lg" \| "xl"` | `"md"`      | The height, with matching gutter and font size. Ignored inside an `Input.Group`. |
 | `gutterSize`              | `"2xs" \| "xs" \| "sm" \| "md" \| "lg" \| "xl"`                           |             | Overrides the gutter `size` sets.                                        |
 | `pill`                    | `boolean`                                                                 | `false`     | Rounds the field fully.                                                  |
 | `opticallyAlign`          | `"start" \| "end"`                                                        |             | Pulls the field out by its gutter on that side.                          |
@@ -104,7 +104,7 @@ Kova adds, on a standalone input or on the `Input.Group` around it:
 | Attribute              | Values                | Description                         |
 | ---------------------- | --------------------- | ----------------------------------- |
 | `data-variant`         | `"outline" \| "soft"` | The fill style, from `variant`.     |
-| `data-size`            | `"3xs"` to `"3xl"`    | The height, from `size`.            |
+| `data-size`            | `"sm"` to `"xl"`    | The height, from `size`.            |
 | `data-gutter-size`     | `"2xs"` to `"xl"`     | From `gutterSize`, when it's set.   |
 | `data-pill`            |                       | Present when `pill` is set.         |
 | `data-optically-align` | `"start" \| "end"`    | From `opticallyAlign`, when it's set. |

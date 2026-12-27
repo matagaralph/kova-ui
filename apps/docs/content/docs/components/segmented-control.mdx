@@ -25,7 +25,7 @@ function Example() {
 
 ## Sizes
 
-`size` runs from `3xs` (22px) to `3xl` (48px), with `md` (32px) as the default. `gutterSize` changes the space on each side of an item's content, from `2xs` (6px) to `xl` (16px), when the default for the size doesn't fit.
+`size` runs from `sm` (28px) to `xl` (40px), with `md` (32px) as the default. `gutterSize` changes the space on each side of an item's content, from `2xs` (6px) to `xl` (16px), when the default for the size doesn't fit.
 
 <Preview name="segmented-control/sizes" />
 
@@ -76,7 +76,7 @@ Renders a `<div>` with the `radiogroup` role.
 | `defaultValue`  | `string \| null`                                                           |                | The item checked at first, when uncontrolled.                        |
 | `value`         | `string \| null`                                                           |                | The checked item's value. Pass it to control the control.            |
 | `onValueChange` | `(value, details) => void`                                                 |                | Runs when a press, an arrow key, a form reset or a controller changes the value. |
-| `size`          | `"3xs" \| "2xs" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl" \| "3xl"` | `"md"`         | Height and font size.                                                |
+| `size`          | `"sm" \| "md" \| "lg" \| "xl"` | `"md"`         | Height and font size.                                                |
 | `gutterSize`    | `"2xs" \| "xs" \| "sm" \| "md" \| "lg" \| "xl"`                            | From `size`    | The space on each side of an item's content.                         |
 | `pill`          | `boolean`                                                                  | `false`        | Fully rounded control and thumb.                                     |
 | `block`         | `boolean`                                                                  | `false`        | Fills the container, with items of equal width.                      |
@@ -108,7 +108,7 @@ Kova adds, on the control:
 
 | Attribute          | Values             | Description                       |
 | ------------------ | ------------------ | --------------------------------- |
-| `data-size`        | `"3xs"` to `"3xl"` | The height, from `size`.          |
+| `data-size`        | `"sm"` to `"xl"` | The height, from `size`.          |
 | `data-gutter-size` | `"2xs"` to `"xl"`  | From `gutterSize`, when it's set. |
 | `data-pill`        |                    | Present when `pill` is set.       |
 | `data-block`       |                    | Present when `block` is set.      |

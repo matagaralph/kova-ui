@@ -147,7 +147,7 @@ export type TagInputControlProps = ComponentProps<typeof ComboboxChipsPrimitive>
    * Matches the height of an `Input` of the same size, for one row.
    * @default "xl"
    */
-  size?: Sizes<"md" | "lg" | "xl" | "2xl" | "3xl">
+  size?: Sizes<"md" | "lg" | "xl">
   /**
    * How many rows of tags it is tall at least.
    * @default 1

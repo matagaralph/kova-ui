@@ -39,27 +39,6 @@
   /* =============================================
     Sizes
   ============================================= */
-  &:where([data-size="3xs"]) {
-    --segmented-control-size: spacing(5.5);
-    --segmented-control-font-size: var(--font-text-xs-size);
-    --segmented-control-radius: radius(md);
-    --segmented-control-option-gutter: spacing(2);
-  }
-
-  &:where([data-size="2xs"]) {
-    --segmented-control-size: spacing(6);
-    --segmented-control-font-size: var(--font-text-xs-size);
-    --segmented-control-radius: radius(md);
-    --segmented-control-option-gutter: spacing(2);
-  }
-
-  &:where([data-size="xs"]) {
-    --segmented-control-size: spacing(6.5);
-    --segmented-control-font-size: var(--font-text-sm-size);
-    --segmented-control-radius: radius(md);
-    --segmented-control-option-gutter: spacing(2);
-  }
-
   &:where([data-size="sm"]) {
     --segmented-control-size: spacing(7);
     --segmented-control-font-size: var(--font-text-sm-size);
@@ -86,20 +65,6 @@
     --segmented-control-font-size: var(--font-text-sm-size);
     --segmented-control-radius: radius(md);
     --segmented-control-option-gutter: spacing(3.5);
-  }
-
-  &:where([data-size="2xl"]) {
-    --segmented-control-size: spacing(11);
-    --segmented-control-font-size: var(--font-text-md-size);
-    --segmented-control-radius: radius(md);
-    --segmented-control-option-gutter: spacing(4);
-  }
-
-  &:where([data-size="3xl"]) {
-    --segmented-control-size: spacing(12);
-    --segmented-control-font-size: var(--font-text-md-size);
-    --segmented-control-radius: radius(md);
-    --segmented-control-option-gutter: spacing(4);
   }
 
   /* =============================================

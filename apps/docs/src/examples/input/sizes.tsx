@@ -1,6 +1,6 @@
 import { Input } from "kova-ui/components"
 
-const sizes = ["3xs", "2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"] as const
+const sizes = ["sm", "md", "lg", "xl"] as const
 
 function Example() {
   return (

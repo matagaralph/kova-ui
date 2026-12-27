@@ -181,33 +181,6 @@
   /* =============================================
     Sizes
   ============================================= */
-  &:where([data-size="3xs"]) {
-    --input-size: spacing(5.5);
-    --input-font-size: var(--font-text-xs-size);
-    --input-radius: radius(sm);
-    --input-gutter: spacing(2);
-    --input-gap: 4px;
-    --input-adornment-offset: -1px;
-  }
-
-  &:where([data-size="2xs"]) {
-    --input-size: spacing(6);
-    --input-font-size: var(--font-text-xs-size);
-    --input-radius: radius(sm);
-    --input-gutter: spacing(2);
-    --input-gap: 4px;
-    --input-adornment-offset: -1px;
-  }
-
-  &:where([data-size="xs"]) {
-    --input-size: spacing(6.5);
-    --input-font-size: var(--font-text-sm-size);
-    --input-radius: radius(sm);
-    --input-gutter: spacing(2);
-    --input-gap: 6px;
-    --input-adornment-offset: -1px;
-  }
-
   &:where([data-size="sm"]) {
     --input-size: spacing(7);
     --input-font-size: var(--font-text-sm-size);
@@ -239,24 +212,6 @@
     --input-radius: radius(lg);
     --input-gutter: spacing(3.5);
     --input-gap: 10px;
-  }
-
-  &:where([data-size="2xl"]) {
-    --input-size: spacing(11);
-    --input-font-size: var(--font-text-md-size);
-    --input-radius: radius(lg);
-    --input-gutter: spacing(4);
-    --input-gap: 10px;
-    --input-adornment-offset: -4px;
-  }
-
-  &:where([data-size="3xl"]) {
-    --input-size: spacing(12);
-    --input-font-size: var(--font-text-md-size);
-    --input-radius: radius(lg);
-    --input-gutter: spacing(4);
-    --input-gap: 10px;
-    --input-adornment-offset: -4px;
   }
 
   /* =============================================

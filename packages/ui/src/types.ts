@@ -1,23 +1,9 @@
 /// <reference path="./global.ts" preserve="true" />
 
-export type Size =
-  | "5xs"
-  | "4xs"
-  | "3xs"
-  | "2xs"
-  | "xs"
-  | "sm"
-  | "md"
-  | "lg"
-  | "xl"
-  | "2xl"
-  | "3xl"
-  | "4xl"
-  | "5xl"
-  | "6xl"
+export type Size = "2xs" | "xs" | "sm" | "md" | "lg" | "xl" | "2xl"
 export type Sizes<T extends Size = Size> = T
 
-export type ControlSize = Sizes<"3xs" | "2xs" | "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl">
+export type ControlSize = Sizes<"sm" | "md" | "lg" | "xl">
 
 export type Radius = "2xs" | "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "full"
 export type Radii<T extends Radius = Radius> = T

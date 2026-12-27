@@ -1,6 +1,6 @@
 import { Select } from "kova-ui/components"
 
-const sizes = ["3xs", "2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"] as const
+const sizes = ["sm", "md", "lg", "xl"] as const
 
 const dialects = [
   { value: "zezuru", label: "Zezuru" },
@@ -15,7 +15,7 @@ function Example() {
         <Select key={size} defaultValue="zezuru" items={dialects}>
           <Select.Trigger
             size={size}
-            pill={size === "3xl"}
+            pill={size === "xl"}
             block={false}
             aria-label={`Dialect, ${size}`}
           />

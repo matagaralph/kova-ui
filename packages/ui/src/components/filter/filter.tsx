@@ -528,7 +528,7 @@ export function Filter(props: FilterProps) {
               <Button
                 className={s.ClearButton}
                 variant="ghost"
-                size="2xs"
+                size="sm"
                 uniform
                 aria-label="Clear filter"
                 onClick={clear}

@@ -21,7 +21,7 @@ function Example() {
           <Field.Label>Playback speed</Field.Label>
           {speed !== DEFAULT_SPEED && (
             <Button
-              size="2xs"
+              size="sm"
               variant="ghost"
               uniform
               aria-label="Reset playback speed"

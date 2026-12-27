@@ -1,6 +1,6 @@
 import { Textarea } from "kova-ui/components"
 
-const sizes = ["xs", "md", "xl", "3xl"] as const
+const sizes = ["sm", "md", "lg", "xl"] as const
 
 function Example() {
   return (

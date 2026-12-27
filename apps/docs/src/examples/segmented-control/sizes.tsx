@@ -1,6 +1,6 @@
 import { SegmentedControl } from "kova-ui/components"
 
-const sizes = ["xs", "sm", "md", "lg", "xl"] as const
+const sizes = ["sm", "md", "lg", "xl"] as const
 
 function Example() {
   return (

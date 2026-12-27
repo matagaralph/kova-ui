@@ -40,7 +40,7 @@ function Example() {
 
 ## Sizes and variants
 
-`size` on `Combobox.Control` runs from `3xs` to `3xl`, like other Kova controls, with `md` as the default. `variant` is `outline` (the default) or `soft`, and `pill` rounds the ends.
+`size` on `Combobox.Control` runs from `sm` to `xl`, like other Kova controls, with `md` as the default. `variant` is `outline` (the default) or `soft`, and `pill` rounds the ends.
 
 <Preview name="combobox/sizes" />
 
@@ -107,7 +107,7 @@ Renders a `<div>` that draws Kova's field frame around the input, the clear butt
 | Prop      | Type                                                                       | Default     | Description                    |
 | --------- | -------------------------------------------------------------------------- | ----------- | ------------------------------ |
 | `variant` | `"outline" \| "soft"`                                                      | `"outline"` | The frame's style.             |
-| `size`    | `"3xs" \| "2xs" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl" \| "3xl"` | `"md"`      | Height, padding and font size. |
+| `size`    | `"sm" \| "md" \| "lg" \| "xl"` | `"md"`      | Height, padding and font size. |
 | `pill`    | `boolean`                                                                  | `false`     | Fully rounded ends.            |
 
 ### Combobox.Chips
@@ -116,7 +116,7 @@ Renders a `<div>` with the `toolbar` role, holding the chips and the input, fram
 
 | Prop   | Type                                     | Default | Description                       |
 | ------ | ---------------------------------------- | ------- | --------------------------------- |
-| `size` | `"md" \| "lg" \| "xl" \| "2xl" \| "3xl"` | `"md"`  | The height of a row of chips.     |
+| `size` | `"md" \| "lg" \| "xl"` | `"md"`  | The height of a row of chips.     |
 
 ### Combobox.Content
 
@@ -176,7 +176,7 @@ Kova adds:
 | Attribute      | Values                                                                     | Description                                                                         |
 | -------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | `data-variant` | `"outline" \| "soft"`                                                      | On `Combobox.Control`, its `variant`.                                               |
-| `data-size`    | `"3xs" \| "2xs" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl" \| "3xl"` | On `Combobox.Control` and `Combobox.Chips`, their `size`. Chips take `"md"` and up. |
+| `data-size`    | `"sm" \| "md" \| "lg" \| "xl"` | On `Combobox.Control` and `Combobox.Chips`, their `size`. Chips take `"md"` and up. |
 | `data-pill`    |                                                                            | On `Combobox.Control`, `pill` is set.                                               |
 
 `Combobox.Control` is Kova's own frame, and has no `data-slot`.

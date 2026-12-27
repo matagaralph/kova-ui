@@ -93,42 +93,6 @@
   /* =============================================
     Sizes
   ============================================= */
-  &:where([data-size="3xs"]) {
-    --button-size: spacing(5.5);
-    --button-gutter: spacing(2.5);
-    --button-font-size: var(--font-text-xs-size);
-    --button-icon-size: spacing(3.5);
-    --button-gap: 4px;
-    --button-radius: radius(sm);
-    --button-icon-offset: -4px;
-    --indicator-size: 11px;
-    --circular-progress-size: 11px;
-  }
-
-  &:where([data-size="2xs"]) {
-    --button-size: spacing(6);
-    --button-gutter: spacing(3);
-    --button-font-size: var(--font-text-xs-size);
-    --button-icon-size: spacing(4);
-    --button-gap: 4px;
-    --button-radius: radius(sm);
-    --button-icon-offset: -4px;
-    --indicator-size: 12px;
-    --circular-progress-size: 12px;
-  }
-
-  &:where([data-size="xs"]) {
-    --button-size: spacing(6.5);
-    --button-gutter: spacing(3);
-    --button-font-size: var(--font-text-sm-size);
-    --button-icon-size: spacing(4);
-    --button-gap: 4px;
-    --button-radius: radius(sm);
-    --button-icon-offset: -4px;
-    --indicator-size: 13px;
-    --circular-progress-size: 14px;
-  }
-
   &:where([data-size="sm"]) {
     --button-size: spacing(7);
     --button-gutter: spacing(3.5);
@@ -175,30 +139,6 @@
     --button-icon-offset: -6px;
     --indicator-size: 18px;
     --circular-progress-size: 18px;
-  }
-
-  &:where([data-size="2xl"]) {
-    --button-size: spacing(11);
-    --button-gutter: spacing(5.5);
-    --button-font-size: var(--font-text-md-size);
-    --button-icon-size: spacing(5.5);
-    --button-gap: 6px;
-    --button-radius: radius(lg);
-    --button-icon-offset: -8px;
-    --indicator-size: 18px;
-    --circular-progress-size: 18px;
-  }
-
-  &:where([data-size="3xl"]) {
-    --button-size: spacing(12);
-    --button-gutter: spacing(6);
-    --button-font-size: var(--font-text-md-size);
-    --button-icon-size: spacing(6);
-    --button-gap: 6px;
-    --button-radius: radius(lg);
-    --button-icon-offset: -8px;
-    --indicator-size: 20px;
-    --circular-progress-size: 20px;
   }
 
   /* =============================================

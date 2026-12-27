@@ -70,7 +70,7 @@ Renders a `<textarea>`. It takes every native textarea prop.
 | `value`                   | `string`                                                                  |             | The value. Pass it to control the textarea.                     |
 | `onValueChange`           | `(value, details) => void`                                                |             | Runs on typing, a form reset or a controller. `details.cancel()` keeps the old value. |
 | `variant`                 | `"outline" \| "soft"`                                                     | `"outline"` | The field's fill.                                               |
-| `size`                    | `"3xs" \| "2xs" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl" \| "3xl"` | `"md"`      | The gutters, font size and radius.                              |
+| `size`                    | `"sm" \| "md" \| "lg" \| "xl"` | `"md"`      | The gutters, font size and radius.                              |
 | `gutterSize`              | `"2xs" \| "xs" \| "sm" \| "md" \| "lg" \| "xl"`                           |             | Overrides the side gutter `size` sets.                          |
 | `rows`                    | `number`                                                                  | `3`         | The lines it shows when empty.                                  |
 | `autoResize`              | `boolean`                                                                 | `false`     | Grows and shrinks with the text.                                |
@@ -91,7 +91,7 @@ Kova adds:
 | Attribute          | Values                                                                        | Description                    |
 | ------------------ | ----------------------------------------------------------------------------- | ------------------------------ |
 | `data-variant`     | `"outline" \| "soft"`                                                         | Its `variant`.                 |
-| `data-size`        | `"3xs" \| "2xs" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl" \| "3xl"` | Its `size`.                    |
+| `data-size`        | `"sm" \| "md" \| "lg" \| "xl"` | Its `size`.                    |
 | `data-gutter-size` | `"2xs" \| "xs" \| "sm" \| "md" \| "lg" \| "xl"`                              | Its `gutterSize`, when it's set. |
 
 ### CSS variables

@@ -14,9 +14,9 @@ export type SelectControlProps = ComponentProps<"button"> & {
   /** @default "outline" */
   variant?: Variants<"soft" | "outline" | "ghost">
   /**
-   * | 3xs    | 2xs    | xs     | sm     | md     | lg     | xl     | 2xl    | 3xl    |
-   * | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ |
-   * | `22px` | `24px` | `26px` | `28px` | `32px` | `36px` | `40px` | `44px` | `48px` |
+   * | sm     | md     | lg     | xl     |
+   * | ------ | ------ | ------ | ------ |
+   * | `28px` | `32px` | `36px` | `40px` |
    * @default "md"
    */
   size?: ControlSize

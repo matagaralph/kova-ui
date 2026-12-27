@@ -1,6 +1,6 @@
 import { TagInput } from "kova-ui/components"
 
-const sizes = ["md", "lg", "xl", "2xl", "3xl"] as const
+const sizes = ["md", "lg", "xl"] as const
 
 function Example() {
   return (

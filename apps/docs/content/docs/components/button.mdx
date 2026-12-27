@@ -49,7 +49,7 @@ Use one `primary` button per view, for its main action. Use `destructive` for an
 
 ### Sizes
 
-`size` sets the height, from `3xs` (22px) to `3xl` (48px), with matching gutters, icon and font sizes. `gutterSize` and `iconSize` override them.
+`size` sets the height, from `sm` (28px) to `xl` (40px), with matching gutters, icon and font sizes. `gutterSize` and `iconSize` override them.
 
 <Preview name="button/sizes" />
 
@@ -134,8 +134,8 @@ Renders a `<button>`.
 | Prop                    | Type                                                                                                | Default     | Description                                                                          |
 | ----------------------- | --------------------------------------------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------ |
 | `variant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "secondary-destructive"` | `"primary"` | The button's style. |
-| `size`                  | `"3xs" \| "2xs" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl" \| "3xl"`                          | `"md"`      | The height, with matching gutter, icon and font sizes.                               |
-| `gutterSize`            | `"3xs" \| "2xs" \| "xs" \| "sm" \| "md" \| "lg" \| "xl"`                                            |             | Overrides the gutter `size` sets.                                                    |
+| `size`                  | `"sm" \| "md" \| "lg" \| "xl"`                          | `"md"`      | The height, with matching gutter, icon and font sizes.                               |
+| `gutterSize`            | `"2xs" \| "xs" \| "sm" \| "md" \| "lg" \| "xl"`                                            |             | Overrides the gutter `size` sets.                                                    |
 | `iconSize`              | `"sm" \| "md" \| "lg" \| "xl" \| "2xl"`                                                             |             | Overrides the icon size `size` sets.                                                 |
 | `pill`                  | `boolean`                                                                                           | `false`     | Rounds the button fully.                                                             |
 | `uniform`               | `boolean`                                                                                           | `false`     | Makes it as wide as it is tall, for an icon.                                         |
@@ -180,7 +180,7 @@ Kova adds:
 | Attribute              | Values                                                                                                 | Description                                                                                      |
 | ---------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
 | `data-variant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "secondary-destructive"` | Its `variant`. |
-| `data-size`            | `"3xs" \| "2xs" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl" \| "3xl"`                             | Its `size`.                                                                                      |
+| `data-size`            | `"sm" \| "md" \| "lg" \| "xl"`                             | Its `size`.                                                                                      |
 | `data-pill`            |                                                                                                        | `pill` is set.                                                                                   |
 | `data-uniform`         |                                                                                                        | `uniform` is set.                                                                                |
 | `data-block`           |                                                                                                        | `block` is set.                                                                                  |
@@ -189,7 +189,7 @@ Kova adds:
 | `data-inert`           |                                                                                                        | It's inert or loading without being disabled, so it keeps its look. It also has `data-disabled`. |
 | `data-optically-align` | `"start" \| "end"`                                                                                     | Its `opticallyAlign`.                                                                            |
 | `data-icon-size`       | `"sm" \| "md" \| "lg" \| "xl" \| "2xl"`                                                                | Its `iconSize`.                                                                                  |
-| `data-gutter-size`     | `"3xs" \| "2xs" \| "xs" \| "sm" \| "md" \| "lg" \| "xl"`                                               | Its `gutterSize`.                                                                                |
+| `data-gutter-size`     | `"2xs" \| "xs" \| "sm" \| "md" \| "lg" \| "xl"`                                               | Its `gutterSize`.                                                                                |
 | `data-disabled-tone`   | `"relaxed"`                                                                                            | Its `disabledTone`, while it's disabled.                                                         |
 
 ### CSS variables

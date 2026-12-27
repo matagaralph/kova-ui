@@ -43,7 +43,7 @@ The value is an array of strings. A tag that's already there isn't added again. 
 
 ## Sizes
 
-`size` on `TagInput.Control` matches the height of an input of the same size for one row, from `md` (32px) to `3xl` (48px), with `xl` (40px) as the default.
+`size` on `TagInput.Control` matches the height of an input of the same size for one row, from `md` (32px) to `xl` (40px), which is the default.
 
 <Preview name="tag-input/sizes" />
 
@@ -97,7 +97,7 @@ Renders a `<div>` with the `toolbar` role. It's the field's frame, holding the t
 
 | Prop        | Type                                     | Default | Description                              |
 | ----------- | ---------------------------------------- | ------- | ---------------------------------------- |
-| `size`      | `"md" \| "lg" \| "xl" \| "2xl" \| "3xl"` | `"xl"`  | The height of a row.                     |
+| `size`      | `"md" \| "lg" \| "xl"` | `"xl"`  | The height of a row.                     |
 | `rows`      | `number`                                 | `1`     | How many rows tall it is at least.       |
 
 ### TagInput.Value
@@ -132,7 +132,7 @@ Kova adds:
 
 | Attribute        | Values                                   | Description                                                      |
 | ---------------- | ---------------------------------------- | ---------------------------------------------------------------- |
-| `data-size`      | `"md" \| "lg" \| "xl" \| "2xl" \| "3xl"` | On `TagInput.Control`, its `size`.                               |
+| `data-size`      | `"md" \| "lg" \| "xl"` | On `TagInput.Control`, its `size`.                               |
 | `data-invalid`   |                                          | On a tag that `validator` returned false for.                    |
 | `data-duplicate` |                                          | On a tag someone just tried to add again. Clears after the shake. |
 

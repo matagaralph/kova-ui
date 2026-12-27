@@ -46,7 +46,7 @@ Pass the same options to `items` on `Select` as well, as most examples here do. 
 
 ## Sizes and pill
 
-`size` runs from `3xs` (22px) to `3xl` (48px), matching Kova's other controls, with `md` (32px) as the default. `pill` rounds the ends fully.
+`size` runs from `sm` (28px) to `xl` (40px), matching Kova's other controls, with `md` (32px) as the default. `pill` rounds the ends fully.
 
 <Preview name="select/sizes" />
 
@@ -142,7 +142,7 @@ Renders Kova's [`SelectControl`](/docs/components/select-control) as a `<button>
 | Prop               | Type                                                                    | Default                     | Description                                                       |
 | ------------------ | ----------------------------------------------------------------------- | --------------------------- | ----------------------------------------------------------------- |
 | `variant`          | `"outline" \| "soft" \| "ghost"`                                        | `"outline"`                 | The trigger's style.                                              |
-| `size`             | `"3xs" \| "2xs" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl" \| "3xl"` | `"md"`                      | Height, padding and font size, from 22px to 48px.                 |
+| `size`             | `"sm" \| "md" \| "lg" \| "xl"` | `"md"`                      | Height, padding and font size, from 28px to 40px.                 |
 | `pill`             | `boolean`                                                               | `false`                     | Fully rounded ends.                                               |
 | `block`            | `boolean`                                                               | `true`, `false` for ghost   | Fills its container's width.                                      |
 | `opticallyAlign`   | `"start" \| "end"`                                                      |                             | Pulls it out by its gutter, to line its text up with content.     |
@@ -215,7 +215,7 @@ Kova adds, on the trigger:
 | Attribute              | Values                           | Description                                                   |
 | ---------------------- | -------------------------------- | ------------------------------------------------------------- |
 | `data-variant`         | `"outline" \| "soft" \| "ghost"` | The fill style, from `variant`.                               |
-| `data-size`            | `"3xs"` to `"3xl"`               | The height, from `size`.                                      |
+| `data-size`            | `"sm"` to `"xl"`               | The height, from `size`.                                      |
 | `data-pill`            |                                  | Present when `pill` is set.                                   |
 | `data-block`           |                                  | Present when `block` is set, which it is unless `variant` is `"ghost"`. |
 | `data-loading`         |                                  | Present when `loading` is set.                                |

@@ -31,7 +31,7 @@ function Row({ token }: { token: Token }) {
         <CopyButton
           className="docs-tokens-copy"
           variant="secondary"
-          size="2xs"
+          size="sm"
           copyValue={`var(${token.name})`}
         >
           {token.name.slice(2)}

@@ -146,7 +146,7 @@ function ComboboxClear({
 
 export type ComboboxChipsProps = ComponentProps<typeof ComboboxChipsPrimitive> & {
   /** @default "md" */
-  size?: Sizes<"md" | "lg" | "xl" | "2xl" | "3xl">
+  size?: Sizes<"md" | "lg" | "xl">
 }
 
 /** Kova's field frame around the chips and input of a multiple combobox. */

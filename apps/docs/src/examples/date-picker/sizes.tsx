@@ -1,6 +1,6 @@
 import { DatePicker } from "kova-ui/components"
 
-const sizes = ["2xs", "sm", "md", "lg", "xl"] as const
+const sizes = ["sm", "md", "lg", "xl"] as const
 
 function Example() {
   return (
