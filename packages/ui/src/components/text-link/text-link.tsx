@@ -14,7 +14,7 @@ import s from "./text-link.module.css"
 
 export type TextLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children"> & {
   children: ReactNode
-  /** Colors the link with the primary link color, and drops the underline unless `underline` is set. */
+  /** Drops the underline unless `underline` is set. Every link uses the link color. */
   primary?: boolean
   /**
    * Underlines the link.

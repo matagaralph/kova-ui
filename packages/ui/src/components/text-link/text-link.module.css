@@ -4,7 +4,7 @@
   gap: var(--link-gap, spacing(0.5));
   /* Used to round the focus ring */
   border-radius: var(--link-radius, radius(md));
-  color: currentcolor;
+  color: var(--link-primary-text-color, var(--text-color-kova-link));
   cursor: pointer;
   font-weight: var(--link-font-weight, inherit);
   overflow-wrap: anywhere;
@@ -23,17 +23,10 @@
   }
 
   @mixin hover {
-    color: color-mix(in oklab, currentcolor 80%, transparent);
-
-    /* stylelint-disable-next-line */
-    :global(.text-secondary) & {
-      color: var(--text-color-kova-default);
-    }
-
-    /* stylelint-disable-next-line */
-    :global(.text-tertiary) & {
-      color: var(--text-color-kova-subtle);
-    }
+    color: var(
+      --link-primary-text-color-hover,
+      alpha(var(--link-primary-text-color, var(--text-color-kova-link)), 70%)
+    );
   }
 
   &:focus-visible {
@@ -45,13 +38,5 @@
     text-decoration: underline;
     text-decoration-color: color-mix(in oklab, currentcolor 70%, transparent);
     text-underline-offset: var(--link-underline-decoration-offset, 0.1em);
-  }
-
-  &[data-primary] {
-    color: var(--link-primary-text-color, var(--text-color-kova-link));
-
-    @mixin hover {
-      color: var(--link-primary-text-color-hover, alpha(var(--text-color-kova-link), 70%));
-    }
   }
 }

@@ -17,15 +17,21 @@ function Example() {
 }
 ```
 
+## Color
+
+Links are blue and underlined by default, in every kind of text, and fade a little on hover. The color is `--text-color-kova-link`, which switches with the theme. Set it to change every link in your app, as shown in [Theming](/docs/theming).
+
+<Preview name="text-link/color" />
+
 ## Color from the text around it
 
-A text link takes the color of the text around it and is underlined, so it differs from that text without a color of its own. On hover it fades a little, and inside `text-kova-subtle` or `text-kova-subtle` text it darkens by one step instead.
+Add `text-inherit` where a link should blend in, like a quiet footer. Keep the underline inside a sentence, since nothing else marks the link.
 
 <Preview name="text-link/inherit" />
 
 ## Primary
 
-`primary` colors the link with the link color and drops the underline. Pass `underline` to keep it.
+`primary` drops the underline, for a link that stands on its own. Pass `underline` to keep it.
 
 <Preview name="text-link/primary" />
 
@@ -80,7 +86,7 @@ Renders the `KovaProvider` link component for internal paths, an `<a>` for exter
 | Prop            | Type                          | Default                         | Description                                                   |
 | --------------- | ----------------------------- | ------------------------------- | ------------------------------------------------------------- |
 | `href`          | `string`                      |                                 | Where the link goes.                                          |
-| `primary`       | `boolean`                     | `false`                         | Uses the link color and drops the underline.                  |
+| `primary`       | `boolean`                     | `false`                         | Drops the underline.                                          |
 | `underline`     | `boolean`                     | `!primary`                      | Underlines the link.                                          |
 | `external`      | `boolean`                     | Detected from the URL           | Opens the link in a new tab.                                  |
 | `onClick`       | `(event) => void`             |                                 | Runs when it's pressed.                                       |
@@ -103,7 +109,7 @@ The link has `data-slot="text-link"`.
 | `--link-radius`                    | `--radius-md`, for the focus ring |
 | `--link-underline-decoration-offset` | `0.1em`                |
 | `--link-primary-text-color`        | `--text-color-kova-link`           |
-| `--link-primary-text-color-hover`  | `--text-color-kova-link` at 70%     |
+| `--link-primary-text-color-hover`  | The link color at 70%     |
 
 ## Accessibility
 
