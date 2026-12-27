@@ -24,7 +24,7 @@ function Example() {
 
 ## Group
 
-`AvatarGroup` stacks avatars, each cut out of the one under it in the surface color. `size` sizes every avatar in it. `AvatarGroup.Overflow` as the last child counts the people who aren't shown, written compactly, like `+1k`.
+`AvatarGroup` stacks avatars, each cut out of the one under it in the surface color. `size` sizes every avatar in it. `AvatarGroup.Overflow` as the last child counts the people who aren't shown, written compactly, like `+1k`. Its text never goes below 12px, so a long count in a small group widens into a pill.
 
 <Preview name="avatar/group" />
 
@@ -128,7 +128,7 @@ Renders a `<span>` in the avatar's shape with `+` and the count.
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `count` | `number` | | How many people aren't shown. |
-| `size` | `number` | | Width and height, in pixels. |
+| `size` | `number` | | Height and minimum width, in pixels. |
 
 ### Data attributes
 

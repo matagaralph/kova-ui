@@ -48,7 +48,7 @@ export function AvatarGroup({
 export type AvatarGroupOverflowProps = Omit<ComponentProps<"span">, "children" | "color"> & {
   /** How many avatars aren't shown. Written compactly, like "+1.2k". */
   count: number
-  /** Width and height, in pixels. */
+  /** Height and minimum width, in pixels. A long count widens it. */
   size?: number
 }
 

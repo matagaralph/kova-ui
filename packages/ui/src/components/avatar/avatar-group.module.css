@@ -12,6 +12,13 @@
   &[data-stack="start"] {
     flex-direction: row-reverse;
 
+    /* The avatar before the count paints over its start edge, so keep the text clear of it */
+    > .AvatarGroupOverflow:not(:only-child) {
+      padding-inline-start: calc(
+        max(0px, -1 * var(--avatar-group-spacing)) + var(--avatar-group-cutout-width, 3px)
+      );
+    }
+
     > * ~ * {
       margin-inline-end: var(--avatar-group-spacing);
     }
@@ -25,15 +32,18 @@
 }
 
 .AvatarGroupOverflow {
-  font-size: calc(var(--avatar-size, 28px) * 0.3);
+  /* Widens into a pill when the count doesn't fit the circle */
+  min-width: max-content;
+  font-size: max(var(--font-text-xs-size), calc(var(--avatar-size, 28px) * 0.3));
   font-weight: var(--font-weight-semibold);
+  padding-inline: 4px;
 
   &[data-letter-count="2"] {
-    font-size: calc(var(--avatar-size, 28px) * 0.37);
+    font-size: max(var(--font-text-xs-size), calc(var(--avatar-size, 28px) * 0.37));
   }
 
   &[data-letter-count="1"] {
-    font-size: calc(var(--avatar-size, 28px) * 0.45);
+    font-size: max(var(--font-text-xs-size), calc(var(--avatar-size, 28px) * 0.45));
   }
 }
 

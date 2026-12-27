@@ -1,6 +1,7 @@
 ---
 title: Typography
 description: An overview of all available typography CSS variables.
+icon: Text
 ---
 
 ## Scale
@@ -22,9 +23,10 @@ Each step sets `font-size`, `line-height`, `font-weight` and `letter-spacing` to
 | `text-base` | 16px | 400 | 24px |
 | `text-sm` | 14px | 400 | 20px |
 | `text-xs` | 12px | 400 | 18px |
-| `text-2xs` | 10px | 400 | 14px |
 
-Headings from `heading-xl` up use tight tracking (`-0.02em`), and `text-xs` and `text-2xs` use wide tracking (`0.01em`), so each step stays readable.
+Headings from `heading-xl` up use tight tracking (`-0.02em`), and `text-xs` uses wide tracking (`0.01em`), so each step stays readable.
+
+`text-xs` is the smallest step. Text below 12px is too hard to read, so there is nothing under it.
 
 <Preview name="foundations/type-scale" />
 

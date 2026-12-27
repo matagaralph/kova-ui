@@ -85,10 +85,6 @@
     --font-text-xs-line-height: 1.125rem; /* 18px */
     --font-text-xs-weight: var(--font-weight-normal);
     --font-text-xs-tracking: var(--tracking-wide);
-    --font-text-2xs-size: 0.625rem; /* 10px  */
-    --font-text-2xs-line-height: 0.875rem; /* 14px */
-    --font-text-2xs-weight: var(--font-weight-normal);
-    --font-text-2xs-tracking: var(--tracking-wide);
   }
 }
 
@@ -114,10 +110,6 @@
   --text-xs--line-height: var(--font-text-xs-line-height);
   --text-xs--font-weight: var(--font-text-xs-weight);
   --text-xs--letter-spacing: var(--font-text-xs-tracking);
-  --text-2xs: var(--font-text-2xs-size);
-  --text-2xs--line-height: var(--font-text-2xs-line-height);
-  --text-2xs--font-weight: var(--font-text-2xs-weight);
-  --text-2xs--letter-spacing: var(--font-text-2xs-tracking);
   /* Maintaining parity with Tailwind defaults, but use heading classes instead of these! */
   --text-xl: var(--font-heading-md-size);
   --text-xl--line-height: var(--font-heading-md-line-height);
