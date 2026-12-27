@@ -31,8 +31,8 @@ export default function platformUIFunctions() {
           if (!(step in RADII)) throw new Error(`"${step}" is not a radius step`)
           return `var(--radius-${step}, ${RADII[step]})`
         },
-        // Near-black on light colors and white on dark ones. Both clear 4.5:1 on either side of
-        // oklch lightness 0.6, where white and near-black text contrast about equally
+        // Near-black on light colors and white on dark ones. Mid-tones near the 0.6 cutoff can
+        // fall under 4.5:1, since oklch lightness isn't luminance
         "text-on": (color) =>
           `oklch(from ${color} calc(0.145 + 0.855 * clamp(0, (0.6 - l) * 1000, 1)) 0 0)`,
       },
