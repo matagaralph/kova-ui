@@ -66,10 +66,16 @@ jobs:
       - name: Pack
         run: pnpm --filter "./packages/*" pack --pack-destination "$RUNNER_TEMP/packages"
 
-      # Prereleases move `latest` too, so a plain install always gets the newest release.
+      # A prerelease goes out under its identifier ("rc"), so it never replaces a stable `latest`.
+      # Those of 0.1.0 are the exception: no stable version exists yet, so they move `latest`.
       - name: Publish
         run: |
           version="$(node -p "require('./packages/ui/package.json').version")"
+          case "$version" in
+            0.1.0-*) tag="latest" ;;
+            *-*) tag="${version#*-}"; tag="${tag%%.*}" ;;
+            *) tag="latest" ;;
+          esac
           for name in kova-ui-icons kova-ui kova-ui-markdown; do
-            npm publish "$RUNNER_TEMP/packages/$name-$version.tgz" --access public --tag latest --loglevel verbose
+            npm publish "$RUNNER_TEMP/packages/$name-$version.tgz" --access public --tag "$tag" --loglevel verbose
           done
