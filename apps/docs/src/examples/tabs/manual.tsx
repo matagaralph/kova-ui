@@ -8,10 +8,10 @@ function Example() {
         <Tabs.Tab value="code">Code</Tabs.Tab>
         <Tabs.Indicator />
       </Tabs.List>
-      <Tabs.Panel value="preview" className="p-4 text-sm">
+      <Tabs.Panel value="preview" className="px-3 py-4 text-sm">
         Mhoro, Tendai. You have 3 words to review.
       </Tabs.Panel>
-      <Tabs.Panel value="code" className="p-4 font-mono text-sm">
+      <Tabs.Panel value="code" className="px-3 py-4 font-mono text-sm">
         {'<Welcome name="Tendai" toReview={3} />'}
       </Tabs.Panel>
     </Tabs>

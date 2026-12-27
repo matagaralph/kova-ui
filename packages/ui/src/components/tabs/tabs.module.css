@@ -12,14 +12,13 @@
   overflow: auto hidden;
   display: flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: 4px;
   width: 100%;
   min-height: spacing(12);
   padding-top: 8px;
 
   /* A box-shadow instead of a border, so it isn't clipped by the horizontal overflow */
   box-shadow: inset 0 -1px var(--color-kova-line);
-  padding-inline: 16px;
   white-space: nowrap;
 
   &[data-orientation="vertical"] {
@@ -50,7 +49,7 @@
   flex-shrink: 0;
   max-width: 100%;
   height: spacing(8);
-  padding: 6px 8px;
+  padding: 6px 12px;
   border: 0;
   border-radius: radius(md);
   margin-bottom: 8px;
@@ -141,8 +140,8 @@
   bottom: 0;
   left: var(--active-tab-left);
   width: var(--active-tab-width);
-  height: 2px;
-  background-color: var(--tabs-indicator-color, var(--color-kova-brand));
+  height: 1.5px;
+  background-color: var(--tabs-indicator-color, var(--color-kova-contrast));
   pointer-events: none;
   transition-duration: 200ms;
   transition-property: left, width, top, height;
@@ -154,7 +153,7 @@
 
   &[data-orientation="vertical"] {
     inset: var(--active-tab-top) 0 auto auto;
-    width: 2px;
+    width: 1.5px;
     height: var(--active-tab-height);
 
     &:dir(rtl) {

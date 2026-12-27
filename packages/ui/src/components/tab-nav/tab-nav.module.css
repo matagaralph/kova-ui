@@ -73,9 +73,13 @@
   overflow: hidden;
   display: flex;
   flex-wrap: wrap;
+  align-content: flex-start;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
   flex-grow: 1;
+
+  /* One row tall, since links count as clipped only once they wrap outside the list */
+  height: spacing(10);
   padding: 0;
   margin: 0;
   contain: layout;
@@ -85,7 +89,7 @@
 
 /* Cancels the list gap so the first real link has no leading gap */
 .WrapSpacer {
-  margin-inline-end: -8px;
+  margin-inline-end: -4px;
 }
 
 .TabNavItem {
@@ -107,7 +111,7 @@
   align-items: center;
   max-width: 100%;
   height: spacing(8);
-  padding: 6px 8px;
+  padding: 6px 12px;
   border: 0;
   border-radius: radius(md);
   margin-bottom: 8px;
@@ -136,7 +140,7 @@
   &::after {
     position: absolute;
     inset: auto 0 0;
-    height: 2px;
+    height: 1.5px;
     margin-bottom: -8px;
     background-color: transparent;
     content: "";
@@ -144,7 +148,7 @@
   }
 
   &[data-current]::after {
-    background-color: var(--tabs-indicator-color, var(--color-kova-brand));
+    background-color: var(--tabs-indicator-color, var(--color-kova-contrast));
 
     @media (forced-colors: active) {
       background-color: LinkText;
@@ -322,8 +326,8 @@
     &::after {
       position: absolute;
       inset: 2px auto 2px 0;
-      width: 2px;
-      background: var(--tabs-indicator-color, var(--color-kova-brand));
+      width: 1.5px;
+      background: var(--tabs-indicator-color, var(--color-kova-contrast));
       content: "";
     }
   }

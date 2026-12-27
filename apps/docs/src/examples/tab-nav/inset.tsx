@@ -2,9 +2,9 @@ import { TabNav } from "kova-ui/components"
 
 function Example() {
   return (
-    <div className="flex w-full max-w-md flex-col gap-2">
-      <h3 className="text-lg font-semibold">mvura</h3>
-      <TabNav aria-label="mvura" variant="flush">
+    <div className="flex w-full max-w-md flex-col">
+      <h3 className="px-4 text-lg font-semibold">mvura</h3>
+      <TabNav aria-label="mvura" variant="inset">
         <TabNav.Link href="#meaning" current>
           Meaning
         </TabNav.Link>

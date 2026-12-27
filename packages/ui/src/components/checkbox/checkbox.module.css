@@ -24,8 +24,8 @@
 
   &[data-indeterminate],
   &[data-checked] {
-    border-color: var(--checkbox-color-checked, var(--color-kova-brand));
-    background-color: var(--checkbox-color-checked, var(--color-kova-brand));
+    border-color: var(--checkbox-color-checked, var(--color-kova-contrast));
+    background-color: var(--checkbox-color-checked, var(--color-kova-contrast));
   }
 
   &:focus {
@@ -57,7 +57,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--checkbox-check-color-checked, text-on(var(--color-kova-brand)));
+  color: var(--checkbox-check-color-checked, var(--text-color-kova-inverse));
   transition:
     opacity 150ms ease,
     transform 150ms ease;
@@ -89,7 +89,7 @@
     &::after {
       position: absolute;
       display: block;
-      background: var(--checkbox-check-color-checked, text-on(var(--color-kova-brand)));
+      background: var(--checkbox-check-color-checked, var(--text-color-kova-inverse));
       content: "";
       will-change: transform;
     }

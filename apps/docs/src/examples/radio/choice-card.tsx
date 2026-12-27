@@ -14,7 +14,7 @@ function Example() {
         {roles.map((role) => (
           <Label
             key={role.value}
-            className="w-full justify-between rounded-lg border border-kova-line p-3 hover:bg-kova-elevated has-data-checked:border-kova-brand"
+            className="w-full justify-between rounded-lg border border-kova-line p-3 hover:bg-kova-elevated has-data-checked:border-kova-contrast"
           >
             <span className="flex flex-col">
               <span className="font-medium">{role.label}</span>

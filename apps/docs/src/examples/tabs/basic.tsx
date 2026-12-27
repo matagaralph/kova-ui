@@ -9,13 +9,13 @@ function Example() {
         <Tabs.Tab value="history">History</Tabs.Tab>
         <Tabs.Indicator />
       </Tabs.List>
-      <Tabs.Panel value="meaning" className="p-4 text-sm">
+      <Tabs.Panel value="meaning" className="px-3 py-4 text-sm">
         mvura, noun. Water.
       </Tabs.Panel>
-      <Tabs.Panel value="recordings" className="p-4 text-sm">
+      <Tabs.Panel value="recordings" className="px-3 py-4 text-sm">
         Tendai Moyo recorded it in Zezuru, and Chipo Ncube in Karanga.
       </Tabs.Panel>
-      <Tabs.Panel value="history" className="p-4 text-sm">
+      <Tabs.Panel value="history" className="px-3 py-4 text-sm">
         Added by Farai Mutasa, and reviewed by Nyasha Gumbo last week.
       </Tabs.Panel>
     </Tabs>

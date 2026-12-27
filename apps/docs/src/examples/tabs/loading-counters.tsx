@@ -16,10 +16,10 @@ function Example() {
           </Tabs.Tab>
           <Tabs.Indicator />
         </Tabs.List>
-        <Tabs.Panel value="in-review" className="p-4 text-sm">
+        <Tabs.Panel value="in-review" className="px-3 py-4 text-sm">
           8 recordings are waiting for review.
         </Tabs.Panel>
-        <Tabs.Panel value="published" className="p-4 text-sm">
+        <Tabs.Panel value="published" className="px-3 py-4 text-sm">
           312 recordings published this year.
         </Tabs.Panel>
       </Tabs>

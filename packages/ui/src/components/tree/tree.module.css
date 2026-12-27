@@ -134,7 +134,7 @@
   height: 16px;
   border: 1px solid var(--color-kova-line);
   border-radius: radius(sm);
-  color: var(--checkbox-check-color-checked, text-on(var(--color-kova-brand)));
+  color: var(--checkbox-check-color-checked, var(--text-color-kova-inverse));
   transition:
     border-color 150ms ease,
     background-color 150ms ease;
@@ -146,8 +146,8 @@
   }
 
   &:is([data-checked], [data-indeterminate]) {
-    border-color: var(--checkbox-color-checked, var(--color-kova-brand));
-    background-color: var(--checkbox-color-checked, var(--color-kova-brand));
+    border-color: var(--checkbox-color-checked, var(--color-kova-contrast));
+    background-color: var(--checkbox-color-checked, var(--color-kova-contrast));
   }
 
   &[data-checked] > .TreeItemCheckboxCheck,

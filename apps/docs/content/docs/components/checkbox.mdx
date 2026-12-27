@@ -107,8 +107,10 @@ Every part carries its state as data attributes, like `data-checked` on a checke
 
 | Variable                         | Default                             |
 | -------------------------------- | ----------------------------------- |
-| `--checkbox-color-checked`       | `--color-kova-brand` |
-| `--checkbox-check-color-checked` | The primary foreground color        |
+| `--checkbox-color-checked`       | `--color-kova-contrast`: near-black, or near-white in dark mode |
+| `--checkbox-check-color-checked` | `--text-color-kova-inverse`         |
+
+A checked checkbox is neutral, so it doesn't follow your brand color. Set both variables to color it.
 
 ## Accessibility
 

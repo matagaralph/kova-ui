@@ -3,7 +3,7 @@ title: NavList
 description: Vertical navigation between the pages of an app.
 ---
 
-NavList renders a vertical list of navigation links, usually in a sidebar. Items can have icons, counts, descriptions and nested sub-navigation, and can be grouped under headings. The current page shows with a subtle background and a heavier label. For a row of links between views of the same thing, use [TabNav](/docs/components/tab-nav).
+NavList renders a vertical list of navigation links, usually in a sidebar. Items can have icons, counts, descriptions and nested sub-navigation, and can be grouped under headings. Items use subtle text, and the current page a gray fill with full-strength text. For a row of links between views of the same thing, use [TabNav](/docs/components/tab-nav).
 
 <Preview name="nav-list/basic" />
 
@@ -171,7 +171,7 @@ Renders a divider between items. It takes `className`.
 | `Enter` `Space` | Opens or closes a sub-navigation.               |
 
 - Name the navigation with `NavList.Heading`, `aria-label` or `aria-labelledby`.
-- `aria-current` marks the current page, shown with a background and a heavier label, not color alone.
+- `aria-current` marks the current page, shown with a filled background and darker text, and announced by screen readers.
 - An item with a sub-navigation is a button with `aria-expanded` that controls its list, following the [disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/). The list is labelled by its item.
 - Group lists are labelled by their heading.
 - Inactive items aren't links. Their warning icon is a focusable button whose tooltip says why the page is unavailable.

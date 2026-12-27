@@ -15,13 +15,13 @@ function Example() {
         </Tabs.Tab>
         <Tabs.Indicator />
       </Tabs.List>
-      <Tabs.Panel value="in-review" className="p-4 text-sm">
+      <Tabs.Panel value="in-review" className="px-3 py-4 text-sm">
         24 proverbs waiting for review, 3 of them assigned to you.
       </Tabs.Panel>
-      <Tabs.Panel value="published" className="p-4 text-sm">
+      <Tabs.Panel value="published" className="px-3 py-4 text-sm">
         1,204 proverbs published since the collection started.
       </Tabs.Panel>
-      <Tabs.Panel value="drafts" className="p-4 text-sm">
+      <Tabs.Panel value="drafts" className="px-3 py-4 text-sm">
         No drafts. Proverbs you start but don't submit appear here.
       </Tabs.Panel>
     </Tabs>

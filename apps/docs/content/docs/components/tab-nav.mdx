@@ -42,11 +42,11 @@ Links that don't fit move into the **More** panel. When the current page is one 
 
 <Preview name="tab-nav/overflow" />
 
-## Flush
+## Inset
 
-`variant="flush"` lines the links up with the content above and below, instead of insetting them.
+The links start at the container's edge, in line with the content above and below. `variant="inset"` adds space at both ends, for a container whose own content is inset, like a full-width page header.
 
-<Preview name="tab-nav/flush" />
+<Preview name="tab-nav/inset" />
 
 ## Router links
 
@@ -63,7 +63,7 @@ Renders a `<nav>` landmark with the list of links, and the More panel when links
 | Prop                  | Type                                                                   | Default    | Description                                                     |
 | --------------------- | ---------------------------------------------------------------------- | ---------- | --------------------------------------------------------------- |
 | `aria-label`          | `string`                                                               |            | Names the navigation. Required unless `aria-labelledby` is set. |
-| `variant`             | `"inset" \| "flush"`                                                   | `"inset"`  | Insets the links from the edges, or lines them up with them.    |
+| `variant`             | `"inset" \| "flush"`                                                   | `"flush"`  | Lines the links up with the edges, or insets them.              |
 | `loadingCounters`     | `boolean`                                                              | `false`    | Shows loading dots in every counter.                            |
 | `hideIconsBreakpoint` | `"xsmall" \| "small" \| "medium" \| "large" \| "xlarge" \| "xxlarge" \| null` | `"medium"` | Container width below which icons hide.                  |
 | `moreLabel`           | `string`                                                               | `"More"`   | The label of the button that holds overflowing links.           |
@@ -99,7 +99,9 @@ Kova adds:
 
 | Variable                 | Default                            |
 | ------------------------ | ---------------------------------- |
-| `--tabs-indicator-color` | `--color-kova-brand` |
+| `--tabs-indicator-color` | `--color-kova-contrast`: near-black, or near-white in dark mode |
+
+The indicator is neutral, so it doesn't follow your brand color. Set the variable to color it.
 
 ## Accessibility
 

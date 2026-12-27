@@ -56,7 +56,7 @@ export type TabNavProps = Omit<
   /**
    * `inset` offsets the links from the container's edges; `flush` lines them up with the content
    * above and below.
-   * @default "inset"
+   * @default "flush"
    */
   variant?: "inset" | "flush"
   /**
@@ -97,7 +97,7 @@ function useIsClipped(target: RefObject<Element | null>, root: RefObject<Element
 export function TabNav({
   className,
   children,
-  variant = "inset",
+  variant = "flush",
   loadingCounters = false,
   hideIconsBreakpoint = "medium",
   moreLabel = "More",

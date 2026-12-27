@@ -25,13 +25,13 @@ function Example() {
         </Tabs.Tab>
         <Tabs.Indicator />
       </Tabs.List>
-      <Tabs.Panel value="read" className="p-4 text-sm">
+      <Tabs.Panel value="read" className="px-3 py-4 text-sm">
         The story in 12 short parts, with the English beside the Shona.
       </Tabs.Panel>
-      <Tabs.Panel value="comments" className="p-4 text-sm">
+      <Tabs.Panel value="comments" className="px-3 py-4 text-sm">
         24 comments, 3 of them waiting for your reply.
       </Tabs.Panel>
-      <Tabs.Panel value="listen" className="p-4 text-sm">
+      <Tabs.Panel value="listen" className="px-3 py-4 text-sm">
         Told by Tafadzwa Marufu, 14 minutes long.
       </Tabs.Panel>
     </Tabs>

@@ -15,7 +15,7 @@ const pages = [
 
 function Example() {
   return (
-    <div className="max-w-sm">
+    <div className="w-full max-w-sm">
       <TabNav aria-label="AmaShona">
         {pages.map((page) => (
           <TabNav.Link

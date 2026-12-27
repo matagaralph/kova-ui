@@ -171,11 +171,13 @@ Kova adds:
 | Variable                                       | Default                              |
 | ---------------------------------------------- | ------------------------------------ |
 | `--radio-group-indicator-size`                 | `--font-text-md-size`                |
-| `--radio-group-indicator-background-color`     | `--color-kova-brand` |
-| `--radio-group-indicator-hole-background-color` | Near-black or white, whichever reads on the brand color        |
+| `--radio-group-indicator-background-color`     | `--color-kova-contrast`: near-black, or near-white in dark mode |
+| `--radio-group-indicator-hole-background-color` | `--text-color-kova-inverse` |
 | `--radio-group-indicator-border-color`         | The outline border color             |
 | `--radio-group-row-gap`                        | Space between radios in a row        |
 | `--radio-group-col-gap`                        | Space between radios in a column     |
+
+A checked radio is neutral, so it doesn't follow your brand color. Set both indicator background variables to color it.
 
 ## Accessibility
 

@@ -66,9 +66,8 @@
   }
 
   &[data-active] {
-    box-shadow:
-      0 0 0 1px var(--input-outline-border-color-focus, alpha(var(--color-kova-focus), 50%)) inset,
-      0 0 0 2px var(--color-kova-brand);
+    box-shadow: 0 0 0 1px
+      var(--input-outline-border-color-focus, alpha(var(--color-kova-focus), 50%)) inset;
   }
 
   :where(.OTPInput:has(> [aria-invalid="true"])) > .OTPInputGroup > & {

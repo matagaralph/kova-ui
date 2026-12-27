@@ -81,9 +81,11 @@ Both parts carry their state as data attributes, like `data-checked` while the s
 | `--switch-track-width`          | `32px`                          |
 | `--switch-track-height`         | `19px`                          |
 | `--switch-track-color`          | Gray                            |
-| `--switch-track-color-checked`  | `--color-kova-brand` |
+| `--switch-track-color-checked`  | `--color-kova-contrast`: near-black, or near-white in dark mode |
 | `--switch-thumb-size`           | Track height minus the offset   |
-| `--switch-thumb-color`          | Surface                         |
+| `--switch-thumb-color`          | White, or near-black while checked in dark mode |
+
+A checked switch is neutral, so it doesn't follow your brand color. Set `--switch-track-color-checked` to color it, and `--switch-thumb-color` if the thumb needs more contrast.
 
 ## Accessibility
 

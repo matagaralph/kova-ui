@@ -7,7 +7,7 @@ Kova UI is the lightweight, accessible design system behind AmaShona, an open pl
 - **Design tokens** for colors, typography, spacing, sizing, shadows, surfaces, and more.
 - **Tailwind 4 integration** pre-configured with Kova UI's design tokens.
 - **Accessible components**, built on [ui-sdk](https://ui-sdk.dev/docs) behaviors, with ui-sdk's composition and compound parts like `Select.Trigger`.
-- **Brandable** — set `--color-kova-brand` and every button, checkbox, switch and selection follows.
+- **Brandable** — set `--color-kova-brand` and every primary button, slider and focus ring follows.
 - **Utilities** for dark mode, responsive layouts, and more.
 - **Minimal boilerplate** — import styles, wrap with a provider, start building.
 

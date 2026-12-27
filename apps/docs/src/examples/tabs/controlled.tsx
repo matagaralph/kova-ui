@@ -13,13 +13,13 @@ function Example() {
           <Tabs.Tab value="published">Published</Tabs.Tab>
           <Tabs.Indicator />
         </Tabs.List>
-        <Tabs.Panel value="drafts" className="p-4 text-sm">
+        <Tabs.Panel value="drafts" className="px-3 py-4 text-sm">
           2 drafts, the last one edited yesterday at 4:12 PM.
         </Tabs.Panel>
-        <Tabs.Panel value="in-review" className="p-4 text-sm">
+        <Tabs.Panel value="in-review" className="px-3 py-4 text-sm">
           3 entries waiting for Chipo Ncube and Farai Mutasa to review.
         </Tabs.Panel>
-        <Tabs.Panel value="published" className="p-4 text-sm">
+        <Tabs.Panel value="published" className="px-3 py-4 text-sm">
           12 entries published this week, with 9 recordings.
         </Tabs.Panel>
       </Tabs>

@@ -84,7 +84,7 @@ describe("TabNav", () => {
 
   it("writes Kova props as data attributes and keeps state class names", () => {
     render(
-      <TabNav aria-label="Repository" variant="flush" hideIconsBreakpoint={null}>
+      <TabNav aria-label="Repository" variant="inset" hideIconsBreakpoint={null}>
         <TabNav.Link
           href="/code"
           current
@@ -96,7 +96,7 @@ describe("TabNav", () => {
     )
 
     const nav = screen.getByRole("navigation", { name: "Repository" })
-    expect(nav).toHaveAttribute("data-variant", "flush")
+    expect(nav).toHaveAttribute("data-variant", "inset")
     expect(nav).not.toHaveAttribute("data-hide-icons-breakpoint")
     const link = screen.getByRole("link", { name: "Code" })
     expect(link.className).toMatch(/TabNavLink/)

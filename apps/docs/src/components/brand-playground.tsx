@@ -1,4 +1,4 @@
-import { Button, Checkbox, Label, Switch, TextLink } from "kova-ui/components"
+import { Button, Field, Slider, TextLink } from "kova-ui/components"
 import { useTheme } from "kova-ui/theme"
 import { type CSSProperties, useId, useState } from "react"
 
@@ -107,20 +107,18 @@ export default function BrandPlayground() {
           <Button variant="secondary">Soft</Button>
           <Button variant="outline">Tab to me</Button>
         </div>
-        <div className="flex flex-wrap items-center gap-6">
-          <Label>
-            <Switch defaultChecked>
-              <Switch.Thumb />
-            </Switch>
-            Notifications
-          </Label>
-          <Label>
-            <Checkbox defaultChecked>
-              <Checkbox.Indicator />
-            </Checkbox>
-            Remember me
-          </Label>
-        </div>
+        <Field className="w-64 max-w-full">
+          <Slider defaultValue={60}>
+            <Field.Label>Volume</Field.Label>
+            <Slider.Value />
+            <Slider.Control>
+              <Slider.Track>
+                <Slider.Indicator />
+                <Slider.Thumb />
+              </Slider.Track>
+            </Slider.Control>
+          </Slider>
+        </Field>
         <p className="text-sm text-kova-subtle">
           Read the{" "}
           <TextLink href="#theming-with-css-variables" primary>

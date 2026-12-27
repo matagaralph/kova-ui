@@ -23,7 +23,7 @@
   }
 
   &[data-checked] {
-    background: var(--switch-track-color-checked, var(--color-kova-brand));
+    background: var(--switch-track-color-checked, var(--color-kova-contrast));
   }
 
   &[data-readonly] {
@@ -35,7 +35,7 @@
     cursor: not-allowed;
 
     &[data-checked] {
-      background: alpha(var(--switch-track-color-checked, var(--color-kova-brand)), 50%);
+      background: alpha(var(--switch-track-color-checked, var(--color-kova-contrast)), 50%);
     }
   }
 }
@@ -55,7 +55,9 @@
   border-radius: 9999px;
   background: var(--switch-thumb-color, oklch(100% 0 0deg));
   box-shadow: 0 1px 2px var(--color-kova-shadow-drop);
-  transition: transform 250ms var(--ease-kova-move);
+  transition:
+    transform 250ms var(--ease-kova-move),
+    background-color 250ms var(--ease-kova-move);
 
   &:dir(rtl) {
     right: 3px;
@@ -63,6 +65,8 @@
   }
 
   &[data-checked] {
+    /* Dark in dark mode, where the checked track is near-white */
+    background: var(--switch-thumb-color, var(--color-kova-base));
     transform: translateX(var(--switch-thumb-travel));
 
     &:dir(rtl) {

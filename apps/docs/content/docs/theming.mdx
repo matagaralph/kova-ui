@@ -1,9 +1,10 @@
 ---
 title: Theming
 description: Bring your brand colors to every component with a few CSS variables.
+icon: Sliders
 ---
 
-Kova ships a neutral palette, with blue primary controls, focus rings and links. To rebrand an app, override its brand tokens. Every component that shows a "primary" state, like a solid button, a checked switch or a selected tab, reads them.
+Kova ships a neutral palette, with blue primary controls, focus rings and links. To rebrand an app, override its brand tokens. Every component that shows a "primary" state, like a solid button, a slider's range or a selected day in a calendar, reads them. Checkboxes, radios, switches and tab indicators stay black, or white in dark mode, so the brand color stands out on actions.
 
 ## Try it
 
@@ -15,9 +16,9 @@ Pick a preset or your own colors. The components below use them, and the CSS und
 
 | Variable | Used for |
 | --- | --- |
-| `--color-kova-brand` | Solid primary buttons, checked switches and checkboxes, selected tabs, slider ranges and focus rings |
+| `--color-kova-brand` | Solid primary buttons, selected days and pages, slider ranges and focus rings |
 | `--color-kova-brand-hover` | Hovered and pressed primary controls |
-| `--text-color-kova-link` | Text links with `primary` |
+| `--text-color-kova-link` | Text links |
 
 Set them on `:root` and `[data-theme]`, after you import `kova-ui/css`. Every `data-theme` element starts from Kova's defaults, so the second selector carries your brand into nested themes.
 
@@ -38,7 +39,7 @@ Set them on `:root` and `[data-theme]`, after you import `kova-ui/css`. Every `d
 Set the brand color and its hover together, since neither is worked out from the other. Text and icons on the brand color need nothing: they're near-black on a light one and white on a dark one.
 
 <Callout type="warn" title="Check the contrast">
-  Focus rings should reach a 3:1 contrast ratio against the surfaces around them. Check both themes.
+  Kova picks white or near-black text for your brand color, but on a mid-tone color, like some greens, it can fall under 4.5:1. Focus rings should reach a 3:1 contrast ratio against the surfaces around them. Check both themes.
 </Callout>
 
 ## Light and dark values
@@ -76,7 +77,7 @@ Components also read variables of their own, which Kova leaves unset. Set one to
 
 ```css
 :root {
-  /* Every switch, whatever the brand */
+  /* Every checked switch */
   --switch-track-color-checked: oklch(62.12% 0.1797 148.01deg);
   --switch-track-width: 36px;
 }
