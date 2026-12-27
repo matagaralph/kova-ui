@@ -2,7 +2,7 @@ import { NavList } from "kova-ui/components"
 
 function Example() {
   return (
-    <div className="max-w-64">
+    <div className="w-full max-w-64">
       <NavList>
         <NavList.Heading>Contributions</NavList.Heading>
         <NavList.Item href="#in-review" aria-current="page">

@@ -31,7 +31,7 @@ function Example() {
   return (
     <NavigateContext value={setRoute}>
       <KovaProvider linkComponent={Link}>
-        <div className="max-w-64">
+        <div className="w-full max-w-64">
           <NavList aria-label="Main">
             {routes.map((page) => (
               <NavList.Item
